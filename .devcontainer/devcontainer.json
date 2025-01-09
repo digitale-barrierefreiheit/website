@@ -1,0 +1,25 @@
+{
+	"name": "Website - Digitale Barrierefreiheit e.V.",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:bookworm",
+
+	"features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": 22
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+
+	"customizations": {
+		"vscode": {
+			"settings": {},
+			"extensions": [
+				
+			]
+		}
+	},
+
+	"forwardPorts": [],
+
+	"postCreateCommand": "npm install"
+}
