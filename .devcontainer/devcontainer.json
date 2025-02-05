@@ -1,8 +1,8 @@
 {
-	"name": "Website - Digitale Barrierefreiheit e.V.",
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:bookworm",
+  "name": "Website - Digitale Barrierefreiheit e.V.",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:bookworm",
 
-	"features": {
+  "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": 22
     },
@@ -10,17 +10,19 @@
     "ghcr.io/devcontainers/features/azure-cli:1": {}
   },
 
-	"customizations": {
-		"vscode": {
-			"settings": {},
-			"extensions": [
-				"Vue.volar",
-				"bradlc.vscode-tailwindcss"
-			]
-		}
-	},
+  "customizations": {
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "Vue.volar",
+        "bradlc.vscode-tailwindcss",
+        "github.vscode-github-actions",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
 
-	"forwardPorts": [],
+  "forwardPorts": [],
 
-	"postCreateCommand": "npm install"
+  "postCreateCommand": "npm install"
 }
