@@ -19,7 +19,7 @@ import Footer from './components/FooterComponent.vue'
 
 <style scoped>
 div.main-container {
-  @apply bg-white w-full m-0 pt-7 pb-11;
+  @apply bg-white text-black w-full m-0 pt-7 pb-11;
 }
 
 main {
