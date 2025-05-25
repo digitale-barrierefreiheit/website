@@ -11,11 +11,21 @@ const router = createRouter({
     },
     {
       path: '/kb',
-      name: 'kb',
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/KnowledgeBaseView.vue'),
+      children: [
+        {
+          path: '',
+          name: 'kb-home',
+          component: () => import('../views/KnowledgeBaseView.vue'),
+        },
+        {
+          path: 'accessibility',
+          name: 'kb-accessibility',
+          component: () => import('../views/KnowledgeBase/AboutAccessibilityView.vue'),
+        },
+      ],
     },
   ],
 })

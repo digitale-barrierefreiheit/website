@@ -8,6 +8,22 @@ h1 {
   @apply text-3xl font-bold;
 }
 
+h2 {
+  @apply text-2xl font-bold;
+}
+
 p {
   @apply my-2;
+}
+
+dl {
+  @apply my-4 ml-1 space-y-2;
+}
+
+dt {
+  @apply font-semibold;
+}
+
+dd {
+  @apply ml-3;
 }
