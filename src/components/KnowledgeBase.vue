@@ -3,15 +3,12 @@
   <nav>
     <ul>
       <li><RouterLink to="/kb/accessibility">&Uuml;ber Barrierefreiheit</RouterLink></li>
+      <li><RouterLink to="/kb/overlay-tools">Overlay-Tools sind keine L&ouml;sung</RouterLink></li>
     </ul>
   </nav>
 </template>
 
-<style>
-nav ul {
-  @apply ml-5 list-disc;
-}
-
+<style scoped>
 nav a {
   @apply underline;
 }

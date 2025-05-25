@@ -16,6 +16,14 @@ p {
   @apply my-2;
 }
 
+main ul {
+  @apply list-disc ml-6 my-4 space-y-2;
+}
+
+main ol {
+  @apply list-decimal ml-6 my-4 space-y-2;
+}
+
 dl {
   @apply my-4 ml-1 space-y-2;
 }
@@ -26,4 +34,8 @@ dt {
 
 dd {
   @apply ml-3;
+}
+
+main blockquote {
+  @apply border-l-4 border-gray-700 pl-4 italic my-4;
 }
