@@ -21,10 +21,7 @@
           eingetragen im <strong>Vereinsregister</strong> des<br />
           Amtsgericht Nürnberg
         </p>
-        <p class="mt-2"><strong>Registernummer:</strong> VR XXXX*<br /></p>
-        <p class="mt-2 text-xs">
-          *Notartermin erfolgte am 3.2.2025;<br />Nummer in Kürze verfügbar
-        </p>
+        <p class="mt-2"><strong>Registernummer:</strong> VR 203143<br /></p>
       </div>
       <div>
         <p><strong>Sitz:</strong> N&uuml;rnberg</p>
