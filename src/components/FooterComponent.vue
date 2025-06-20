@@ -49,4 +49,8 @@ footer > div {
 footer > div > * {
   @apply m-3;
 }
+
+footer a {
+  @apply text-white;
+}
 </style>

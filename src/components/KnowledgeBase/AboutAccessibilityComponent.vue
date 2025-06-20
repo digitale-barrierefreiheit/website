@@ -16,8 +16,11 @@
       <dt>Altersbedingte Makuladegeneration (AMD):</dt>
       <dd>
         In Deutschland sind laut einer Studie im Deutschen &Auml;rzteblatt etwa sieben Millionen
-        Menschen betroffen.
-        <!-- Quelle: https://www.aerzteblatt.de/archiv/217623 -->
+        Menschen betroffen. Quelle:
+        <a href="https://doi.org/10.1007/s00417-014-2591-9">
+          Prevalence of age-related macular degeneration in a large European cohort: Results from
+          the population-based Gutenberg Health Study - DOI: 10.1007/s00417-014-2591-9
+        </a>
       </dd>
       <dt>Diabetische Retinopathie:</dt>
       <dd>
@@ -47,8 +50,11 @@
       </dd>
       <dt>Kurz- und Weitsichtigkeit:</dt>
       <dd>
-        Mehr als 60% der Erwachsenen in Deutschland tragen eine Brille oder Kontaktlinsen.
-        <!-- Quelle:https://www.zva.de/presse/presseinformationen/detailansicht/news/mehr-als-60-prozent-traegt-eine-brille-oder-kontaktlinsen -->
+        Mehr als 60% der Erwachsenen in Deutschland tragen eine Brille oder Kontaktlinsen. Quelle:
+        <a href="https://doi.org/10.1136/bjophthalmol-2013-304228">
+          Prevalence of refractive errors in the European adult population: the Gutenberg Health
+          Study - DOI: 10.1136/bjophthalmol-2013-304228
+        </a>
       </dd>
     </dl>
     <h2>2. Motorische Einschränkungen</h2>
@@ -62,13 +68,22 @@
       </dd>
       <dt>Parkinson-Krankheit:</dt>
       <dd>
-        Etwa 0,65% der Bev&ouml;lkerung leiden daran - rund 500.000 Menschen in Deutschland.
-        <!-- Quelle: https://www.parkinson-vereinigung.de/parkinson/was-ist-parkinson/ -->
+        Gesamtpr&auml;valenz &uuml;ber alle Altersgruppen 0,35% - circa 300000 Betroffene in
+        Deutschland. Quelle:
+        <a
+          href="https://edoc.rki.de/bitstream/handle/176904/12464/JHealthMonit_2025_01_Parkinson-1.pdf?isAllowed=y&sequence=1"
+        >
+          Parkinson disease - Prevalence, trends and regional patterns in Germany. An analysis based
+          on routine data from the statutory health insurance.
+        </a>
       </dd>
       <dt>Polyneuropathien:</dt>
       <dd>
-        Betreffen etwa ein Prozent der Bev&ouml;lkerung - also ca. 800.000 Menschen.
-        <!--Quelle: https://www.dgm.org/diagnosegruppe/polyneuropathien/-->
+        Betreffen etwa ein Prozent der Bev&ouml;lkerung - also ca. 800.000 Menschen. Quelle:
+        <a href="https://doi.org/10.1007/s10654-015-0094-6">
+          The epidemiology and risk factors of chronic polyneuropathy - DOI:
+          10.1007/s10654-015-0094-6
+        </a>
       </dd>
       <dt>Schlaganfall-Folgen:</dt>
       <dd>
@@ -82,23 +97,25 @@
     <dl>
       <dt>Demenz und Alzheimer:</dt>
       <dd>
-        Rund 1,8 Millionen Menschen in Deutschland sind betroffen.
-        <!--Quelle: https://www.deutsche-alzheimer.de/die-krankheit/was-ist-demenz-->
+        Rund 1,8 Millionen Menschen in Deutschland sind betroffen. Quelle:
+        <a href="https://www.aerzteblatt.de/int/archive/article/229227">
+          Dementia in Germany: Epidemiology and Prevention Potential - 10.3238/arztebl.m2023.0100
+        </a>
       </dd>
       <dt>ADHS im Erwachsenenalter:</dt>
       <dd>
-        Etwa zwei Prozent der Erwachsenen sind betroffen.
-        <!--Quelle: https://www.adhs.info/erwachsene/was-ist-adhs.html-->
-      </dd>
-      <dt>Lernbehinderungen:</dt>
-      <dd>
-        Rund 550.000 Menschen in Deutschland leben mit einer geistigen Behinderung.
-        <!--Quelle: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Pflege/Publikationen/Downloads-Pflege/pflegeheime-5224001177004.pdf -->
+        Etwa zwei Prozent der Erwachsenen sind betroffen. Quelle:
+        <a href="https://doi.org/10.1007/s00406-011-0211-9">
+          The estimated prevalence and correlates of adult ADHD in a German community sample - DOI:
+          10.1007/s00406-011-0211-9
+        </a>
       </dd>
       <dt>Epilepsie:</dt>
       <dd>
-        Rund 1% der Bev&ouml;lkerung - etwa 800.000 Menschen - sind betroffen.
-        <!--Quelle: https://www.epilepsie-vereinigung.de/epilepsie/zahlen-fakten.html-->
+        Rund 1% der Bev&ouml;lkerung - etwa 800.000 Menschen - sind betroffen. Quelle:
+        <a href="https://doi.org/10.1007/s10309-022-00487-8">
+          Epidemiologie der Epilepsie im h&ouml;heren Lebensalter - DOI: 10.1007/s10309-022-00487-8
+        </a>
       </dd>
     </dl>
     <h2>4. H&ouml;rbehinderungen</h2>
@@ -113,12 +130,19 @@
       <dt>Geh&ouml;rlosigkeit:</dt>
       <dd>
         Rund 0,1% der Bev&ouml;lkerung - etwa 80.000 Menschen - sind vollst&auml;ndig geh&ouml;rlos.
-        <!-- Quelle: https://www.deafservice.de/hoerbehindert/  -->
+        Quelle:
+        <a href="https://doi.org/10.1515/9783839473146-011">
+          Der Deutsche Geh&ouml;rlosen-Bund nimmt Stellung zu den Zahlen der
+          Schwerbehindertenstatistik - 0,1 Prozent der Gesamtbev&ouml;lkerung sind geh&ouml;rlos,
+          also circa 83000 Menschen in Deutschland
+        </a>
       </dd>
       <dt>Altersschwerh&ouml;rigkeit:</dt>
       <dd>
-        &Uuml;ber 50% der &uuml;ber 70-J&auml;hrigen sind betroffen.
-        <!-- Quelle: https://www.apotheken-umschau.de/krankheiten-symptome/ohren/altersschwerhoerigkeit-schwerhoerigkeit-im-alter-727135.html -->
+        &Uuml;ber 50% der &uuml;ber 70-J&auml;hrigen sind betroffen. Quelle:
+        <a href="https://doi.org/10.1055/s-0042-106918">
+          Presbyakusis - Altersschwerh&ouml;rigkeit
+        </a>
       </dd>
     </dl>
     <h2>Weitere Betroffene und Situationen</h2>

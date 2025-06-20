@@ -47,6 +47,10 @@ header nav {
   @apply flex-1;
 }
 
+header nav a {
+  @apply text-white no-underline;
+}
+
 header nav ul {
   @apply flex;
 }
