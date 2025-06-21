@@ -30,6 +30,11 @@ const router = createRouter({
           name: 'kb-overlay-tools',
           component: () => import('../views/KnowledgeBase/OverlayToolsView.vue'),
         },
+        {
+          path: 'accessibility-providers',
+          name: 'kb-accessibility-providers',
+          component: () => import('../views/KnowledgeBase/AccessibilityProvidersView.vue'),
+        },
       ],
     },
   ],

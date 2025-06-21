@@ -12,12 +12,30 @@ h2 {
   @apply text-2xl font-bold;
 }
 
+h3 {
+  @apply text-xl font-bold;
+}
+
 p {
   @apply my-2;
 }
 
 a {
   @apply text-blue-500 hover:text-blue-700 underline;
+}
+
+table,
+table td,
+table th {
+  @apply border border-gray-900 border-collapse border-solid p-2;
+}
+
+table th {
+  @apply bg-gray-700 text-white font-bold;
+}
+
+table th a {
+  @apply text-white hover:text-gray-300;
 }
 
 main ul {

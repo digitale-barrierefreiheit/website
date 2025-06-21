@@ -44,9 +44,7 @@
       <dd>
         Etwa jeder zw&ouml;lfte Mann ist betroffen – in Deutschland betrifft das mehr als 3
         Millionen Menschen. Quelle:
-        <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8473000/">
-          Large Evolutionary Rate Heterogeneity among and within HIV-1 Subtypes and CRFs
-        </a>
+        <a href="https://gesund.bund.de/farbenblindheit"> Farbenblindheit </a>
       </dd>
       <dt>Kurz- und Weitsichtigkeit:</dt>
       <dd>

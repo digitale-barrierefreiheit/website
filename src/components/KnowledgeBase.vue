@@ -4,6 +4,11 @@
     <ul>
       <li><RouterLink to="/kb/accessibility">&Uuml;ber Barrierefreiheit</RouterLink></li>
       <li><RouterLink to="/kb/overlay-tools">Overlay-Tools sind keine L&ouml;sung</RouterLink></li>
+      <li>
+        <RouterLink to="/kb/accessibility-providers"
+          >Websites nachhaltig barrierefrei machen (inklusive Anbietervergleich)</RouterLink
+        >
+      </li>
     </ul>
   </nav>
 </template>
