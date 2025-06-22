@@ -21,7 +21,7 @@ p {
 }
 
 a {
-  @apply text-blue-500 hover:text-blue-700 underline;
+  @apply text-blue-700 hover:text-blue-900 underline;
 }
 
 table,
