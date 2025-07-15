@@ -1,0 +1,63 @@
+@reference "tailwindcss";
+
+body {
+  @apply bg-gray-900;
+}
+
+h1 {
+  @apply text-3xl font-bold;
+}
+
+h2 {
+  @apply text-2xl font-bold;
+}
+
+h3 {
+  @apply text-xl font-bold;
+}
+
+p {
+  @apply my-2;
+}
+
+a {
+  @apply text-blue-700 hover:text-blue-900 underline;
+}
+
+table,
+table td,
+table th {
+  @apply border border-gray-900 border-collapse border-solid p-2;
+}
+
+table th {
+  @apply bg-gray-700 text-white font-bold;
+}
+
+table th a {
+  @apply text-white hover:text-gray-300;
+}
+
+main ul {
+  @apply list-disc ml-6 my-4 space-y-2;
+}
+
+main ol {
+  @apply list-decimal ml-6 my-4 space-y-2;
+}
+
+dl {
+  @apply my-4 ml-1 space-y-2;
+}
+
+dt {
+  @apply font-semibold;
+}
+
+dd {
+  @apply ml-3;
+}
+
+main blockquote {
+  @apply border-l-4 border-gray-700 pl-4 italic my-4;
+}

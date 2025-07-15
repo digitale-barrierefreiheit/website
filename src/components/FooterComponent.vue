@@ -38,6 +38,8 @@
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 footer {
   @apply bg-gray-900 text-white text-xs mx-auto max-w-screen-md;
 }

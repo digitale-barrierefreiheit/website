@@ -30,7 +30,9 @@ import { RouterLink } from 'vue-router'
   </header>
 </template>
 
-<style scoped>
+<style>
+@reference "tailwindcss";
+
 header {
   @apply sticky left-0 top-0 right-0 w-full bg-gray-700 flex text-white items-center;
 }
