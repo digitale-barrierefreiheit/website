@@ -33,14 +33,14 @@ import { RouterLink } from 'vue-router'
           <div class="header-wrap">
             <div class="header-row">
               <div class="section">
-                <div class="logo" itemtype="https://schema.org/Organization" itemscope="itemscope">
+                <div class="logo" itemtype="https://schema.org/Organization" itemscope="true">
                   <a href="https://digitalebarrierefreiheit.org/" class="custom-logo-link" rel="home" aria-current="page">
                     <img src="https://digitalebarrierefreiheit.org/wp-content/uploads/2025/07/logo_digitalebarrierefreiheit_.svg" class="custom-logo" alt="Logo des Vereins Digitale Barrierefreiheit e.V." decoding="async" fetchpriority="high">
                   </a>
                 </div>
               </div>
               <div class="section end">
-                <nav aria-label="Primäre Website-Navigation" itemtype="https://schema.org/SiteNavigationElement" itemscope="itemscope">
+                <nav aria-label="Primäre Website-Navigation" itemtype="https://schema.org/SiteNavigationElement" itemscope="true">
                   <ul>
                     <li>
                       <RouterLink to="/">Der Verein</RouterLink>

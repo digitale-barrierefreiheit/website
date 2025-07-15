@@ -309,6 +309,8 @@
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .call-to-action {
   @apply text-gray-700 italic;
 }
