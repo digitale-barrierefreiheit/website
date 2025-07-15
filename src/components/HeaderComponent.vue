@@ -4,29 +4,6 @@ import { RouterLink } from 'vue-router'
 
 <template>
   <header>
-    <!--<div class="logo">
-      <img src="@/assets/site_logo.svg" alt="Digitale Barrierefreiheit e.V." />
-    </div>
-    <nav>
-      <ul>
-        <li>
-          <RouterLink to="/">Der Verein</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/kb">Wissenswertes</RouterLink>
-        </li>
-        <li>
-          <a
-            href="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=hMsVrIyAaUO-QDXR3394JG6n0dqFdjxBt6VUfx2tpABUNElPNTgwUzk0MEZZNThIRFdVUVA0SlBZTC4u"
-          >
-            Mitglied werden
-          </a>
-        </li>
-        <li>
-          <a href="https://digitalebarrierefreiheit.sharepoint.com/">Login</a>
-        </li>
-      </ul>
-    </nav> -->
     <div id="desktop-header">
       <div class="bar-wrap">
         <div class="bar">
@@ -129,7 +106,7 @@ header nav ul li .router-link-active {
 }
 
 nav ul li.button {
-  @apply bg-blue-500 text-white;
+  @apply bg-blue-900 text-white;
 }
 
 nav ul li.button a {
