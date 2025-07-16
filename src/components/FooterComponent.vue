@@ -38,14 +38,14 @@
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "../assets/main.css";
 
 footer {
-  @apply bg-gray-900 text-white text-xs mx-auto max-w-screen-md;
+  @apply bg-gray-900 text-white text-xs;
 }
 
 footer > div {
-  @apply container mx-auto flex;
+  @apply container screen-centered px-9 flex;
 }
 
 footer > div > * {

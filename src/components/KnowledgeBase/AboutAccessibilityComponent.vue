@@ -166,3 +166,11 @@
     </p>
   </article>
 </template>
+
+<style scoped>
+@reference "../../assets/main.css";
+
+article {
+  @apply screen-centered px-9;
+}
+</style>

@@ -56,7 +56,7 @@ import { RouterLink } from 'vue-router'
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "../assets/main.css";
 
 header {
   @apply block bg-white;
@@ -71,7 +71,7 @@ header {
 }
 
 .header-wrap {
-  @apply grid mx-auto px-5 min-h-14 max-w-7xl content-center;
+  @apply grid screen-centered px-5 min-h-30 content-center;
 }
 
 .header-row {
@@ -95,7 +95,7 @@ header {
 }
 
 nav {
-  @apply block h-full m-0 inline-flex mt-4;
+  @apply inline-flex h-full m-0 mt-4;
 }
 
 nav ul {
@@ -111,11 +111,11 @@ nav ul li a {
 }
 
 header nav ul li .router-link-active {
-  @apply border-b-2 border-blue-500;
+  @apply border-b-3 border-sky-900;
 }
 
 nav ul li.button {
-  @apply bg-blue-900 text-white;
+  @apply bg-sky-900 text-white mx-2;
 }
 
 nav ul li.button a {

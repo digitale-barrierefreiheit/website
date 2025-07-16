@@ -1,9 +1,5 @@
 @reference "tailwindcss";
 
-body {
-  @apply bg-gray-900;
-}
-
 h1 {
   @apply text-3xl font-bold;
 }

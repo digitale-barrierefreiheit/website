@@ -18,13 +18,13 @@ import Footer from './components/FooterComponent.vue'
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "./assets/main.css";
 
-div.main-container {
+/**div.main-container {
   @apply bg-white text-black w-full m-0 pt-7 pb-11;
 }
 
 main {
   @apply mx-auto max-w-screen-md;
-}
+}**/
 </style>

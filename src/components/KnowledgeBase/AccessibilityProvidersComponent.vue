@@ -309,7 +309,11 @@
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "../../assets/main.css";
+
+article {
+  @apply screen-centered px-9;
+}
 
 .call-to-action {
   @apply text-gray-700 italic;
