@@ -11,12 +11,7 @@ import { RouterLink } from 'vue-router'
             <div class="header-row">
               <div class="section">
                 <div class="logo" itemtype="https://schema.org/Organization" itemscope="true">
-                  <a
-                    href="https://digitalebarrierefreiheit.org/"
-                    class="custom-logo-link"
-                    rel="home"
-                    aria-current="page"
-                  >
+                  <a href="/" class="custom-logo-link" rel="home" aria-current="page">
                     <img
                       src="https://digitalebarrierefreiheit.org/wp-content/uploads/2025/07/logo_digitalebarrierefreiheit_.svg"
                       class="custom-logo"
