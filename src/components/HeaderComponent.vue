@@ -11,13 +11,28 @@ import { RouterLink } from 'vue-router'
             <div class="header-row">
               <div class="section">
                 <div class="logo" itemtype="https://schema.org/Organization" itemscope="true">
-                  <a href="https://digitalebarrierefreiheit.org/" class="custom-logo-link" rel="home" aria-current="page">
-                    <img src="https://digitalebarrierefreiheit.org/wp-content/uploads/2025/07/logo_digitalebarrierefreiheit_.svg" class="custom-logo" alt="Logo des Vereins Digitale Barrierefreiheit e.V." decoding="async" fetchpriority="high">
+                  <a
+                    href="https://digitalebarrierefreiheit.org/"
+                    class="custom-logo-link"
+                    rel="home"
+                    aria-current="page"
+                  >
+                    <img
+                      src="https://digitalebarrierefreiheit.org/wp-content/uploads/2025/07/logo_digitalebarrierefreiheit_.svg"
+                      class="custom-logo"
+                      alt="Logo des Vereins Digitale Barrierefreiheit e.V."
+                      decoding="async"
+                      fetchpriority="high"
+                    />
                   </a>
                 </div>
               </div>
               <div class="section end">
-                <nav aria-label="Primäre Website-Navigation" itemtype="https://schema.org/SiteNavigationElement" itemscope="true">
+                <nav
+                  aria-label="Primäre Website-Navigation"
+                  itemtype="https://schema.org/SiteNavigationElement"
+                  itemscope="true"
+                >
                   <ul>
                     <li>
                       <RouterLink to="/">Der Verein</RouterLink>
@@ -26,11 +41,10 @@ import { RouterLink } from 'vue-router'
                       <RouterLink to="/kb">Wissenswertes</RouterLink>
                     </li>
                     <li class="button">
-                      <a
+                      <!--<a
                         href="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=hMsVrIyAaUO-QDXR3394JG6n0dqFdjxBt6VUfx2tpABUNElPNTgwUzk0MEZZNThIRFdVUVA0SlBZTC4u"
-                      >
-                        Mitglied werden
-                      </a>
+                      >-->
+                      <a href="/files/mitgliedschaft.pdf"> Mitglied werden </a>
                     </li>
                     <li>
                       <a href="https://digitalebarrierefreiheit.sharepoint.com/">Login</a>
@@ -112,5 +126,4 @@ nav ul li.button {
 nav ul li.button a {
   @apply text-white;
 }
-
 </style>
