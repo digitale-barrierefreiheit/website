@@ -39,7 +39,7 @@ import { RouterLink } from 'vue-router'
                       <!--<a
                         href="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=hMsVrIyAaUO-QDXR3394JG6n0dqFdjxBt6VUfx2tpABUNElPNTgwUzk0MEZZNThIRFdVUVA0SlBZTC4u"
                       >-->
-                      <a href="/files/mitgliedschaft.pdf"> Mitglied werden </a>
+                      <a href="/files/mitgliedsantrag.pdf">Mitglied werden</a>
                     </li>
                     <li>
                       <a href="https://digitalebarrierefreiheit.sharepoint.com/">Login</a>
