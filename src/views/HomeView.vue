@@ -1,7 +1,15 @@
-<script setup lang="ts">
-import Home from '../components/content/home/HomeComponent.vue'
+<script lang="ts" setup>
+import Intro from '@/components/content/home/IntroComponent.vue'
+import WhatDrivesUs from '@/components/content/home/WhatDrivesUsComponent.vue'
+import OurVision from '@/components/content/home/OurVisionComponent.vue'
+
+import BlueBar from '@/components/layout/BlueBarComponent.vue'
 </script>
 
 <template>
-  <Home />
+  <Intro />
+  <BlueBar>
+    <WhatDrivesUs />
+  </BlueBar>
+  <OurVision />
 </template>
