@@ -1,0 +1,13 @@
+<template>
+  <section class="content">
+    <slot></slot>
+  </section>
+</template>
+
+<style scoped>
+@reference "../../assets/main.css";
+
+.content {
+  @apply screen-centered px-9;
+}
+</style>
