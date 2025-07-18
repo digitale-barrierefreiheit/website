@@ -27,8 +27,9 @@ const slots = computed(() => {
 </script>
 
 <template>
-  <template v-for="child in slots.header" :key="child.key">
-    <component :is="child" />
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+  <template v-for="(child, index) in slots.header" :key="child.key">
+    <component :is="child" :id="index === 0 ? 'main' : null" />
   </template>
   <template v-for="child in slots.default" :key="child.key">
     <component :is="child" />
@@ -37,3 +38,11 @@ const slots = computed(() => {
     <component :is="child" />
   </template>
 </template>
+
+<style scoped>
+@reference "../../assets/main.css";
+
+a.skip-link {
+  @apply block absolute -left-100 -top-100 h-0 w-0 overflow-hidden;
+}
+</style>
