@@ -35,7 +35,7 @@
       </div>
       <aside>
         <img
-          src="@/assets/images/home/inklusion-1.webp"
+          src="@/assets/images/home/inklusion.webp"
           alt="Symbolbild: Zwei Hände umfassen bunte Spielsteine, die Menschen symbolisieren."
         />
       </aside>
@@ -64,7 +64,7 @@
 @reference "../assets/main.css";
 
 .intro {
-  @apply -mt-30 pt-30 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] bg-cover bg-center bg-no-repeat;
+  @apply -mt-30 pt-30 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
 }
 
 .intro header {
@@ -73,10 +73,12 @@
 
 .intro header h1 {
   @apply text-8xl font-bold leading-relaxed text-sky-800;
+  @apply dark:text-white dark:[text-shadow:-3px_-3px_0_#000,3px_-3px_0_#000,-3px_3px_0_#000,3px_3px_0_#000];
 }
 
 .intro header .subtitle {
   @apply text-2xl font-bold text-sky-800;
+  @apply dark:text-white;
 }
 
 .blue-bar {
