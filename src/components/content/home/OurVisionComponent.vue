@@ -68,13 +68,13 @@ import Content from '@/components/layout/ContentComponent.vue'
 }
 
 .our-vision dl > div {
-  @apply p-9 bg-sky-900 text-white m-0;
+  @apply p-9 bg-sky-900 dark:bg-sky-950 text-white m-0;
   @apply sm:max-w-1/2 md:max-w-1/3 lg:max-w-1/4;
   @apply sm:border-b-1 sm:border-b-white md:border-b-0;
 }
 
 .our-vision dl > div:nth-child(odd) {
-  @apply bg-sky-700;
+  @apply bg-sky-700 dark:bg-sky-900;
 }
 
 .our-vision dl > div > dt {

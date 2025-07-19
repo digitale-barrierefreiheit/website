@@ -75,7 +75,7 @@ header {
 }
 
 .header-row {
-  @apply grid grid-cols-[auto_auto] items-center gap-5 wrap-anywhere;
+  @apply grid grid-rows-2 lg:grid-cols-2 items-center gap-5 wrap-anywhere;
 }
 
 .header-row .section {
@@ -107,15 +107,15 @@ nav ul li {
 }
 
 nav ul li a {
-  @apply no-underline my-2 leading-8;
+  @apply no-underline my-2 leading-8 text-sky-900 dark:text-white;
 }
 
 header nav ul li .router-link-active {
-  @apply border-b-3 border-sky-900;
+  @apply border-b-3 border-sky-900 dark:border-white;
 }
 
 nav ul li.button {
-  @apply bg-sky-900 text-white mx-2;
+  @apply bg-sky-900 dark:bg-sky-950 dark:border-2 dark:border-white text-white mx-2;
 }
 
 nav ul li.button a {

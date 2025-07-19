@@ -11,7 +11,7 @@
 @reference "../../../assets/main.css";
 
 .intro {
-  @apply -mt-30 pt-30 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
+  @apply -mt-60 pt-35 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
 }
 
 .intro header {

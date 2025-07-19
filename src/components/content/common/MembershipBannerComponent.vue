@@ -35,6 +35,6 @@ strong {
 }
 
 .button {
-  @apply block text-sky-800 text-center border-1 bg-white py-3 px-7 font-bold;
+  @apply block text-sky-800 dark:text-white text-center border-1 bg-white dark:bg-black dark:border-2 dark:border-white py-3 px-7 font-bold;
 }
 </style>

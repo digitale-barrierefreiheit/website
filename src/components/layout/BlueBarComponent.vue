@@ -8,6 +8,6 @@
 @reference "../../assets/main.css";
 
 .blue-bar {
-  @apply bg-sky-900 text-white;
+  @apply bg-sky-900 dark:bg-sky-950 text-white;
 }
 </style>

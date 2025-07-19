@@ -8,6 +8,6 @@
 @reference "../../assets/main.css";
 
 .content {
-  @apply screen-centered px-9;
+  @apply screen-centered px-9 dark:text-white;
 }
 </style>

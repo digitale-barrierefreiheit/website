@@ -56,11 +56,11 @@ aside {
 }
 
 aside p {
-  @apply block font-semibold border-b-1 border-b-sky-800;
+  @apply block font-semibold border-b-1 border-b-sky-800 dark:border-b-white;
 }
 
 aside p em {
-  @apply block text-3xl font-bold text-sky-800 text-nowrap;
+  @apply block text-3xl font-bold text-sky-800 dark:text-sky-300 text-nowrap;
 }
 
 aside p em abbr {
