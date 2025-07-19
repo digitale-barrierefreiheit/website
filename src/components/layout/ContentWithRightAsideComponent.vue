@@ -41,6 +41,6 @@ const slots = computed(() => {
 @reference "../../assets/main.css";
 
 .content-with-right-aside {
-  @apply flex gap-10;
+  @apply flex flex-col md:flex-row gap-10;
 }
 </style>

@@ -19,7 +19,7 @@
 }
 
 .intro header h1 {
-  @apply text-8xl font-bold leading-relaxed text-sky-800;
+  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800;
   @apply dark:text-white dark:[text-shadow:-3px_-3px_0_#000,3px_-3px_0_#000,-3px_3px_0_#000,3px_3px_0_#000];
 }
 

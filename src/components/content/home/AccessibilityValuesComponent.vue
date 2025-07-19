@@ -44,7 +44,7 @@ import Content from '@/components/layout/ContentComponent.vue'
 @reference "../../../assets/main.css";
 
 .accessibility-values {
-  @apply pt-5 pb-20;
+  @apply pt-5 pb-20 md:flex-col lg:flex-row;
 }
 
 header h2 {
