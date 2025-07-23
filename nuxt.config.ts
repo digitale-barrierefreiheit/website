@@ -15,6 +15,9 @@ export default defineNuxtConfig({
     '@nuxt/scripts',
     '@nuxt/test-utils',
   ],
+  nitro: {
+    preset: 'azure',
+  },
   postcss: {
     plugins: {
       '@tailwindcss/postcss': {},
