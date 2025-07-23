@@ -17,6 +17,18 @@ export default defineNuxtConfig({
   ],
   nitro: {
     preset: 'azure',
+    azure: {
+      config: {
+        routes: [
+          {
+            route: '/MFASetup',
+            methods: ['get'],
+            redirect: 'https://aka.ms/MFASetup?tenantId=ac15cb84-808c-4369-be40-35d1df7f7824',
+            statusCode: 301,
+          },
+        ],
+      },
+    },
   },
   postcss: {
     plugins: {
