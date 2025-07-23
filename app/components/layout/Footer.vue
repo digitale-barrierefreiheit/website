@@ -1,0 +1,58 @@
+<template>
+  <footer>
+    <div>
+      <div>
+        <address>
+          <p>
+            <strong> Digitale Barrierefreiheit e.V. </strong><br />
+            Postfach 4104<br />
+            D-90021 N&uuml;rnberg
+          </p>
+          <p>
+            E-Mail:
+            <a href="mailto:verein@digitale-barrierefreiheit.org">
+              verein@digitale-barrierefreiheit.org
+            </a>
+          </p>
+        </address>
+      </div>
+      <div id="registerinfo">
+        <p>
+          eingetragen im <strong>Vereinsregister</strong> des<br />
+          Amtsgericht Nürnberg
+        </p>
+        <p class="mt-2"><strong>Registernummer:</strong> VR 203143<br /></p>
+      </div>
+      <div>
+        <p><strong>Sitz:</strong> N&uuml;rnberg</p>
+        <p class="mt-2">
+          <strong>Vertretungsberechtigte Vorst&auml;nde:</strong>
+        </p>
+        <ul class="my-2">
+          <li>Herr Thomas Emanuell Josef Worm</li>
+          <li>Herr Markus Wilfinger</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+@reference "../../assets/css/main.css";
+
+footer {
+  @apply bg-gray-900 text-white text-xs;
+}
+
+footer > div {
+  @apply container screen-centered px-9 flex;
+}
+
+footer > div > * {
+  @apply m-3;
+}
+
+footer a {
+  @apply text-white;
+}
+</style>

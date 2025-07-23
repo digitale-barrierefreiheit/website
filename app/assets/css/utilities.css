@@ -1,0 +1,3 @@
+@utility screen-centered {
+  @apply mx-auto max-w-screen-xl;
+}
