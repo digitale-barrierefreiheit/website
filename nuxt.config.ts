@@ -57,6 +57,12 @@ export default defineNuxtConfig({
         ],
       },
     },
+    routeRules: {
+      '/**': { prerender: true },
+      '/MFASetup': {
+        redirect: 'https://aka.ms/MFASetup?tenantId=ac15cb84-808c-4369-be40-35d1df7f7824',
+      },
+    },
   },
   postcss: {
     plugins: {

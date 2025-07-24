@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/",
+      "rewrite": "/index.html"
+    },
+    {
       "route": "/MFASetup",
       "methods": [
         "get"
@@ -9,12 +13,20 @@
       "statusCode": 301
     },
     {
-      "route": "/index.html",
-      "redirect": "/"
+      "route": "/kb/overlay-tools",
+      "rewrite": "/kb/overlay-tools/index.html"
     },
     {
-      "route": "/",
-      "rewrite": "/api/server"
+      "route": "/kb",
+      "rewrite": "/kb/index.html"
+    },
+    {
+      "route": "/kb/accessibility-providers",
+      "rewrite": "/kb/accessibility-providers/index.html"
+    },
+    {
+      "route": "/kb/accessibility",
+      "rewrite": "/kb/accessibility/index.html"
     }
   ],
   "platform": {
