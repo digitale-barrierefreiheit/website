@@ -7,6 +7,34 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['./app/assets/css/main.css'],
 
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'de',
+      },
+      title: 'Digitale Barrierefreiheit e.V.',
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/svg+xml',
+          href: '/favicon.svg',
+        },
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          href: '/favicon.ico',
+        },
+      ],
+      meta: [
+        {
+          name: 'description',
+          content:
+            'Digitale Barrierefreiheit e.V. - Wir setzen uns f&uuml;r digitale Inklusion ein!',
+        },
+      ],
+    },
+  },
+
   modules: [
     '@nuxt/eslint',
     '@nuxt/fonts',
