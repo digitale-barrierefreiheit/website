@@ -1,6 +1,6 @@
 {
   "name": "Website - Digitale Barrierefreiheit e.V.",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:bookworm",
+  "dockerFile": "Dockerfile",
 
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
