@@ -1,9 +1,9 @@
 {
+  "platform": {
+    "apiRuntime": "node:22",
+    "os": "linux"
+  },
   "routes": [
-    {
-      "route": "/",
-      "rewrite": "/index.html"
-    },
     {
       "route": "/MFASetup",
       "methods": [
@@ -13,25 +13,26 @@
       "statusCode": 301
     },
     {
-      "route": "/kb/overlay-tools",
-      "rewrite": "/kb/overlay-tools/index.html"
-    },
-    {
-      "route": "/kb",
-      "rewrite": "/kb/index.html"
-    },
-    {
       "route": "/kb/accessibility-providers",
       "rewrite": "/kb/accessibility-providers/index.html"
     },
     {
+      "route": "/kb/overlay-tools",
+      "rewrite": "/kb/overlay-tools/index.html"
+    },
+    {
       "route": "/kb/accessibility",
       "rewrite": "/kb/accessibility/index.html"
+    },
+    {
+      "route": "/",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/kb",
+      "rewrite": "/kb/index.html"
     }
   ],
-  "platform": {
-    "apiRuntime": "node:18"
-  },
   "navigationFallback": {
     "rewrite": "/api/server"
   }

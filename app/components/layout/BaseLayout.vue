@@ -2,8 +2,8 @@
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
   <slot name="header" />
   <div class="main-container" id="main">
-    <slot name="main" id="main">
-      <slot id="main" />
+    <slot name="main">
+      <slot />
     </slot>
   </div>
   <slot name="footer" />

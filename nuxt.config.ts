@@ -1,5 +1,7 @@
+import { defineNuxtConfig } from 'nuxt/config'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import type { NuxtConfigSchema } from 'nuxt/schema'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -42,11 +44,16 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/scripts',
     '@nuxt/test-utils',
+    '@nuxt/test-utils/module',
   ],
   nitro: {
     preset: 'azure',
     azure: {
       config: {
+        platform: {
+          os: 'linux',
+          apiRuntime: 'node:22',
+        },
         routes: [
           {
             route: '/MFASetup',

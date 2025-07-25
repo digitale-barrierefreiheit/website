@@ -5,7 +5,7 @@ import MembershipBanner from '~/components/content/common/MembershipBanner.vue'
 
 <template>
   <main>
-    <NuxtPage />
+    <slot />
   </main>
   <MembershipBanner />
 </template>

@@ -6,15 +6,7 @@ import Footer from '~/components/layout/Footer.vue'
 </script>
 
 <template>
-  <BaseLayout>
-    <template #header>
-      <Header />
-    </template>
-    <template #main>
-      <Main />
-    </template>
-    <template #footer>
-      <Footer />
-    </template>
-  </BaseLayout>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>
