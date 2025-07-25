@@ -15,7 +15,7 @@ const SERVER_STARTUP_TIMEOUT = 30000 // 30 seconds
 // URLs to test with Lighthouse
 const TEST_URLS = ['/', '/kb']
 
-describe('Lighthouse Performance Tests with Azure SWA Emulator', () => {
+describe('Lighthouse Accessibility Tests', () => {
   let swaProcess: ChildProcessWithoutNullStreams
   let chrome: chromeLauncher.LaunchedChrome
 
@@ -89,7 +89,7 @@ describe('Lighthouse Performance Tests with Azure SWA Emulator', () => {
   // Generate a test for each URL
   TEST_URLS.forEach((path) => {
     test(
-      `Lighthouse test for ${path}`,
+      `should have score of 1.0 for path ${path}`,
       async () => {
         const url = `${BASE_URL}${path}`
         console.log(`Running Lighthouse for: ${url}`)
