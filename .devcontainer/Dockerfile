@@ -6,6 +6,8 @@ RUN (curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > mi
     && sudo apt update \ 
     && sudo apt install -y azure-functions-core-tools-4
 
+ENV FUNCTIONS_WORKER_RUNTIME node
+
 RUN sudo apt update \ 
     && sudo apt install -y chromium
 
