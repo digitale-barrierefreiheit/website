@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { ClientOnly } from '#components'
+
 import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue'
 import Content from '@/components/layout/Content.vue'
 </script>
@@ -33,11 +35,13 @@ import Content from '@/components/layout/Content.vue'
       </p>
     </aside>
   </ContentWithRightAside>
-  <Content class="accessibility-images">
-    <img src="@/assets/images/home/downsyndrome.webp" alt="Junge an einem Tablet." />
-    <img src="@/assets/images/home/braille.webp" alt="Eine Hand, die Braille abtastet." />
-    <img src="@/assets/images/home/motorik.webp" alt="Ein Rollstuhlfahrer an einem Laptop." />
-  </Content>
+  <ClientOnly>
+    <Content class="accessibility-images">
+      <img src="@/assets/images/home/downsyndrome.webp" alt="Junge an einem Tablet." />
+      <img src="@/assets/images/home/braille.webp" alt="Eine Hand, die Braille abtastet." />
+      <img src="@/assets/images/home/motorik.webp" alt="Ein Rollstuhlfahrer an einem Laptop." />
+    </Content>
+  </ClientOnly>
 </template>
 
 <style scoped>

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { NuxtLink } from '#components'
+import { NuxtLink, ClientOnly } from '#components'
+import navigation from '~/navigation'
 </script>
 
 <template>
@@ -21,14 +22,16 @@ import { NuxtLink } from '#components'
                 </a>
               </div>
             </div>
-            <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" />
-            <div class="section end lg:hidden">
-              <label for="mobile-menu-toggle" class="hamburger-button">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-              </label>
-            </div>
+            <ClientOnly>
+              <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" />
+              <div class="section end lg:hidden">
+                <label for="mobile-menu-toggle" class="hamburger-button">
+                  <span class="hamburger-line"></span>
+                  <span class="hamburger-line"></span>
+                  <span class="hamburger-line"></span>
+                </label>
+              </div>
+            </ClientOnly>
             <div class="section end mobile-nav-container">
               <nav
                 aria-label="Primäre Website-Navigation"
@@ -36,20 +39,8 @@ import { NuxtLink } from '#components'
                 itemscope="true"
               >
                 <ul>
-                  <li>
-                    <NuxtLink to="/">Der Verein</NuxtLink>
-                  </li>
-                  <li>
-                    <NuxtLink to="/kb">Wissenswertes</NuxtLink>
-                  </li>
-                  <li class="button">
-                    <!--<a
-                      href="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=hMsVrIyAaUO-QDXR3394JG6n0dqFdjxBt6VUfx2tpABUNElPNTgwUzk0MEZZNThIRFdVUVA0SlBZTC4u"
-                    >-->
-                    <a href="/files/mitgliedsantrag.pdf">Mitglied werden</a>
-                  </li>
-                  <li>
-                    <a href="https://digitalebarrierefreiheit.sharepoint.com/">Login</a>
+                  <li v-for="item in navigation" :class="item.isButton ? 'button' : ''">
+                    <NuxtLink :to="item.to">{{ item.name }}</NuxtLink>
                   </li>
                 </ul>
               </nav>
