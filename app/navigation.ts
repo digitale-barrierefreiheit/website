@@ -4,6 +4,10 @@ export default [
     to: '/',
   },
   {
+    name: 'Barrierefreiheit',
+    to: '/accessibility',
+  },
+  {
     name: 'Wissenswertes',
     to: '/kb',
   },

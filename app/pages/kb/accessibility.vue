@@ -1,7 +1,13 @@
 <script lang="ts" setup>
-import AboutAccessibility from '~/components/content/knowledge-base/AboutAccessibility.vue'
+import Heading from '~/components/content/knowledge-base/accessibility/Heading.vue'
+import AccessibilityConcernsUs from '~/components/content/knowledge-base/accessibility/AccessibilityConcernsUs.vue'
+import WhyItAffectsSoMany from '~/components/content/knowledge-base/accessibility/WhyItAffectsSoMany.vue'
 </script>
 
 <template>
-  <AboutAccessibility />
+  <article>
+    <Heading />
+    <AccessibilityConcernsUs />
+    <WhyItAffectsSoMany />
+  </article>
 </template>

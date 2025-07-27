@@ -57,3 +57,7 @@ dd {
 main blockquote {
   @apply border-l-4 border-gray-700 pl-4 italic my-4;
 }
+
+span.decimal-point {
+  @apply before:content-['.'];
+}

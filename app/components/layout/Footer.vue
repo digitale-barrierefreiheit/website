@@ -42,6 +42,7 @@
 
 footer {
   @apply bg-gray-900 text-white text-xs;
+  @apply print:hidden;
 }
 
 footer > div {

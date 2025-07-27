@@ -24,6 +24,7 @@ import Content from '~/components/layout/Content.vue'
 
 .membership-banner {
   @apply py-20 flex flex-col items-center gap-5;
+  @apply print:hidden;
 }
 
 p {

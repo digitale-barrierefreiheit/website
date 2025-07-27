@@ -1,3 +1,11 @@
 @utility screen-centered {
   @apply mx-auto max-w-screen-xl;
 }
+
+@utility text-outline-3-black {
+  @apply [text-shadow:-3px_-3px_0_#000,3px_-3px_0_#000,-3px_3px_0_#000,3px_3px_0_#000];
+}
+
+@utility text-no-outline {
+  @apply [text-shadow:none];
+}
