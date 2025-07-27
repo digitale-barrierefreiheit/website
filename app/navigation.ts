@@ -15,9 +15,11 @@ export default [
     name: 'Mitglied werden',
     to: '/files/mitgliedsantrag.pdf',
     isButton: true,
+    static: true,
   },
   {
     name: 'Login',
     to: 'https://digitalebarrierefreiheit.sharepoint.com/',
+    external: true,
   },
 ]

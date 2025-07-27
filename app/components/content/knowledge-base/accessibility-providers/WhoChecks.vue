@@ -28,19 +28,19 @@ import Content from '@/components/layout/Content.vue'
     </div>
     <div class="comparison">
       <h3>Tabellarische Gegen&uuml;berstellung</h3>
-      <table>
+      <table class="table-fixed">
         <thead>
           <tr>
-            <th class="hide"></th>
-            <th>
+            <th class="hide w-1/4 md:w-1/3">Kriterium</th>
+            <th class="w-1/4 md:w-2/9">
               <a href="https://anatom5.de/leistungen/barrierefreiheit-bitv/testen-bitv-wcag">
                 Anatom5
               </a>
             </th>
-            <th>
+            <th class="w-1/4 md:w-2/9">
               <a href="https://www.digiaccess.org/produkte/digi-scan/"> Digiaccess</a>
             </th>
-            <th>
+            <th class="w-1/4 md:w-2/9">
               <a href="https://gsp-software.eu/hurdenlosaudit/"> GSP Software</a>
             </th>
           </tr>
@@ -176,7 +176,7 @@ import Content from '@/components/layout/Content.vue'
             <td class="good">Ja</td>
           </tr>
           <tr>
-            <th class="text-start">
+            <th class="text-start wrap-break-word">
               Pr&uuml;fbericht enth&auml;lt Korrekturvorschl&auml;ge sowie Handlungsempfehlungen
             </th>
             <td class="neutral">Nicht bekannt</td>
@@ -256,7 +256,7 @@ import Content from '@/components/layout/Content.vue'
         </dt>
         <dd>Der Pr&uuml;fbericht kann nach verschiedenen Kriterien aggregiert werden.</dd>
         <dt>
-          <a name="dt-beratung"> Beratung</a>
+          <a name="dt-beratung">Beratung</a>
         </dt>
         <dd>
           Der Dienstleister bietet neben den Audits auch Beratung zum Thema digitale
@@ -293,6 +293,10 @@ table th {
 
 table thead th {
   @apply bg-sky-900;
+}
+
+table th.hide {
+  @apply hidden border-0 bg-transparent;
 }
 
 table td.neutral {

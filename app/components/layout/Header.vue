@@ -40,7 +40,9 @@ import navigation from '~/navigation'
               >
                 <ul>
                   <li v-for="item in navigation" :class="item.isButton ? 'button' : ''">
-                    <NuxtLink :to="item.to">{{ item.name }}</NuxtLink>
+                    <NuxtLink :to="item.to" :external="item.static || item.external || false">{{
+                      item.name
+                    }}</NuxtLink>
                   </li>
                 </ul>
               </nav>
