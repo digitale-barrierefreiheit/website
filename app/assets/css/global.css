@@ -61,3 +61,7 @@ main blockquote {
 span.decimal-point {
   @apply before:content-['.'];
 }
+
+span.gender-colon {
+  @apply before:content-[':'];
+}
