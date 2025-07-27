@@ -12,6 +12,7 @@
 
 .intro {
   @apply -mt-60 pt-50 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
+  @apply print:m-0 print:p-0 print:h-auto print:min-h-0 print:bg-transparent;
 }
 
 .intro header {

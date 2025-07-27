@@ -42,14 +42,17 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
 
 .what-drives-us {
   @apply py-25;
+  @apply print:p-0;
 }
 
 .what-drives-us header h2 {
   @apply text-6xl font-bold my-5;
+  @apply print:text-4xl;
 }
 
 .what-drives-us header strong {
   @apply text-2xl font-bold my-5;
+  @apply print:text-lg;
 }
 
 .what-drives-us .content p {
@@ -62,5 +65,6 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
 
 .what-drives-us aside {
   @apply content-center justify-center align-middle p-5;
+  @apply print:hidden;
 }
 </style>

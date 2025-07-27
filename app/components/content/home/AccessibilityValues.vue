@@ -18,7 +18,7 @@ import Content from '@/components/layout/Content.vue'
     </p>
     <aside>
       <p>
-        <em>10670</em>
+        <em>10<span class="decimal-point"></span>670</em>
         Kommunale Websites sind nicht barrierefrei.
       </p>
       <p>
@@ -49,10 +49,12 @@ import Content from '@/components/layout/Content.vue'
 
 .accessibility-values {
   @apply pt-5 pb-20 md:flex-col lg:flex-row;
+  @apply print:m-0 print:mt-15 print:p-0 print:px-9;
 }
 
 header h2 {
   @apply text-6xl font-bold mb-10;
+  @apply print:text-4xl print:mb-5;
 }
 
 aside {
@@ -73,6 +75,7 @@ aside p em abbr {
 
 .accessibility-images {
   @apply grid grid-cols-3 grid-rows-1 gap-5 my-10;
+  @apply print:hidden;
 }
 
 .accessibility-images img {
