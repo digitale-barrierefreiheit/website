@@ -5,7 +5,7 @@ import Content from '@/components/layout/Content.vue'
 <template>
   <Content class="steps-to-accessibility">
     <header>
-      <h3>In 6 Schritten zur digitalen Barrierefreiheit</h3>
+      <h2>In 6 Schritten zur digitalen Barrierefreiheit</h2>
     </header>
     <p>
       Barrierefreiheit ist kein Haken im System, sondern ein Prozess. Wer digitale Angebote
@@ -75,7 +75,7 @@ import Content from '@/components/layout/Content.vue'
   @apply print:py-0;
 }
 
-h3 {
+h2 {
   @apply my-5 text-5xl;
   @apply print:text-2xl;
 }

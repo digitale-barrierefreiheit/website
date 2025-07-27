@@ -28,10 +28,16 @@ table th {
 
 table th {
   @apply bg-gray-700 text-white font-bold;
+  @apply print:bg-gray-300 print:text-black;
+}
+
+table thead th {
+  @apply print:bg-gray-400 print:text-black;
 }
 
 table th a {
   @apply text-white hover:text-gray-300;
+  @apply print:text-black;
 }
 
 main ul {

@@ -13,7 +13,7 @@ const BASE_URL = `http://localhost:${SWA_PORT}`
 const SERVER_STARTUP_TIMEOUT = 30000 // 30 seconds
 
 // URLs to test with Lighthouse
-const TEST_URLS = ['/', '/accessibility', '/kb', '/kb/accessibility']
+const TEST_URLS = ['/', '/accessibility', '/kb', '/kb/accessibility', '/kb/accessibility-providers']
 
 describe('Lighthouse Accessibility Tests', () => {
   let swaProcess: ChildProcessWithoutNullStreams
