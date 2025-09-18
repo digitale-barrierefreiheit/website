@@ -14,6 +14,11 @@
               verein@digitale-barrierefreiheit.org
             </a>
           </p>
+          <p>
+            Telefon:
+            <a href="tel:+4991147794240"> 0911 477 94 24 - 0 </a><br />
+            <small>(Freitags von 12 - 16 Uhr)</small>
+          </p>
         </address>
       </div>
       <div id="registerinfo">
