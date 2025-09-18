@@ -10,7 +10,7 @@ const execAsync = promisify(exec)
 // Configuration
 const SWA_PORT = 3000 // Default SWA CLI port
 const BASE_URL = `http://localhost:${SWA_PORT}`
-const SERVER_STARTUP_TIMEOUT = 30000 // 30 seconds
+const SERVER_STARTUP_TIMEOUT = 120000 // 2 minutes
 
 // URLs to test with Lighthouse
 const TEST_URLS = [
