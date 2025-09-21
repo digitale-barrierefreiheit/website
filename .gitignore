@@ -38,6 +38,7 @@ coverage
 *.local
 /cypress/videos/
 /cypress/screenshots/
+test-results.xml
 
 # Editor directories and files
 .vscode/*

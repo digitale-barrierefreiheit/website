@@ -49,31 +49,31 @@ jobs:
           sudo apt-get update
           sudo apt-get install azure-functions-core-tools-4
 
-      #- name: Run tests
-      #  run: |
-      #    # Run tests with JUnit reporter for GitHub Actions
-      #    npm run test -- --reporter=verbose --reporter=junit --outputFile=test-results.xml
-      #  env:
-      #    CHROME_PATH: /usr/bin/chromium-browser
-      #    # Disable Chrome sandbox for CI environment
-      #    CHROME_FLAGS: '--no-sandbox --disable-dev-shm-usage --disable-gpu'
-      #- name: Publish test results
-      #  uses: dorny/test-reporter@v1
-      #  if: always() # This ensures test results are published even if tests fail
-      #  with:
-      #    name: 'Test Results'
-      #    path: 'test-results.xml'
-      #    reporter: 'jest-junit'
-      #    fail-on-error: true
-      #- name: Upload test artifacts
-      #  uses: actions/upload-artifact@v4
-      #  if: always()
-      #  with:
-      #    name: test-results
-      #    path: |
-      #      test-results.xml
-      #      coverage/
-      #    retention-days: 30
+      - name: Run tests
+        run: |
+          # Run tests with JUnit reporter for GitHub Actions
+          npm run test -- --reporter=verbose --reporter=junit --outputFile=test-results.xml
+        env:
+          CHROME_PATH: /usr/bin/chromium-browser
+          # Disable Chrome sandbox for CI environment
+          CHROME_FLAGS: '--no-sandbox --disable-dev-shm-usage --disable-gpu'
+      - name: Publish test results
+        uses: dorny/test-reporter@v1
+        if: always() # This ensures test results are published even if tests fail
+        with:
+          name: 'Test Results'
+          path: 'test-results.xml'
+          reporter: 'jest-junit'
+          fail-on-error: true
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            test-results.xml
+            coverage/
+          retention-days: 30
 
       - name: Install OIDC Client from Core Package
         run: npm install @actions/core@1.6.0 @actions/http-client
