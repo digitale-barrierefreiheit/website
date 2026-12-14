@@ -75,7 +75,8 @@ app/
   __tests__/images.ts       Shared end-to-end assertion that an image has loaded
   __tests__/accessibility/  WCAG, page title, reflow, word-break and reduced-motion tests of all
                             routes; target-size.ts: shared end-to-end assertion of the 44 × 44 CSS
-                            pixel target size
+                            pixel target size; contrast.ts: shared measurement of the contrast of
+                            text over images
   __tests__/privacy/        Test that no route loads resources from third-party servers
   __tests__/performance/    Test that no route loads more than its page weight budget
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its

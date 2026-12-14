@@ -25,12 +25,12 @@
 }
 
 .intro header h1 {
-  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800;
-  @apply dark:text-white dark:text-outline-3-black;
+  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800 text-halo-white;
+  @apply dark:text-white dark:text-halo-black;
 }
 
 .intro header .subtitle {
-  @apply text-2xl font-bold text-sky-800;
-  @apply dark:text-white;
+  @apply text-2xl font-bold text-sky-800 text-halo-white;
+  @apply dark:text-white dark:text-halo-black;
 }
 </style>
