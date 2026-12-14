@@ -1,3 +1,9 @@
+/**
+ * Vitest configuration for the unit and component tests. The end-to-end tests of the built site
+ * (`*.e2e.spec.ts`) run with Playwright instead.
+ *
+ * @module
+ */
 import { fileURLToPath } from 'node:url'
 import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
 import nuxtConfig from './nuxt.config'
@@ -7,15 +13,11 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
-      exclude: [...configDefaults.exclude, 'e2e/**'],
+      exclude: [...configDefaults.exclude, '**/*.e2e.spec.ts'],
       root: fileURLToPath(new URL('./', import.meta.url)),
-      reporter: process.env.CI ? ['verbose', 'junit'] : ['verbose'],
+      reporters: process.env.CI ? ['default', 'junit'] : ['default'],
       outputFile: {
-        junit: './test-results.xml',
-      },
-      env: {
-        CHROME_PATH: process.env.CHROME_PATH,
-        CHROME_FLAGS: process.env.CHROME_FLAGS,
+        junit: './junit/unit.xml',
       },
     },
   }),

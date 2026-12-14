@@ -1,13 +1,17 @@
+/**
+ * Nuxt configuration of the website: head, modules, styles and the Nitro build for Azure Static
+ * Web Apps with prerendering of all routes. See https://nuxt.com/docs/api/configuration/nuxt-config.
+ *
+ * @module
+ */
 import { defineNuxtConfig } from 'nuxt/config'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
-import type { NuxtConfigSchema } from 'nuxt/schema'
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['./app/assets/css/main.css'],
+  css: ['~/assets/css/main.css'],
 
   app: {
     head: {
@@ -37,15 +41,7 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/fonts',
-    '@nuxt/icon',
-    '@nuxt/image',
-    '@nuxt/scripts',
-    '@nuxt/test-utils',
-    '@nuxt/test-utils/module',
-  ],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/test-utils/module'],
   nitro: {
     preset: 'azure',
     azure: {
@@ -69,11 +65,6 @@ export default defineNuxtConfig({
       '/MFASetup': {
         redirect: 'https://aka.ms/MFASetup?tenantId=ac15cb84-808c-4369-be40-35d1df7f7824',
       },
-    },
-  },
-  postcss: {
-    plugins: {
-      '@tailwindcss/postcss': {},
     },
   },
   vite: {

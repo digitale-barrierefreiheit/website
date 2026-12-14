@@ -53,7 +53,7 @@ header {
 }
 
 h1 {
-  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-5xl font-extrabold leading-normal;
+  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-2xl sm:text-5xl font-extrabold leading-normal;
   @apply print:text-4xl print:py-5;
 }
 

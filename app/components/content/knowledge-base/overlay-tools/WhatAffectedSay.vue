@@ -28,8 +28,8 @@ import Content from '@/components/layout/Content.vue'
       </figure>
       <figure>
         <blockquote>
-          Nachdem das Overlay geladen ist, kann ich nicht mehr &uuml;ber die Tastatur zum Men&auml;
-          navigieren. Es ist, als w&uml;rde die Seite meine Befehle ignorieren.
+          Nachdem das Overlay geladen ist, kann ich nicht mehr &uuml;ber die Tastatur zum Men&uuml;
+          navigieren. Es ist, als w&uuml;rde die Seite meine Befehle ignorieren.
         </blockquote>
         <figcaption>Screenreader-Nutzer auf WebAIM</figcaption>
       </figure>
@@ -55,11 +55,11 @@ header {
 }
 
 header h2 {
-  @apply text-6xl leading-normal font-bold mb-5;
+  @apply text-3xl sm:text-6xl leading-normal font-bold mb-5;
 }
 
 .quotes {
-  @apply grid grid-cols-3 gap-5;
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-5;
   @apply print:block;
 }
 

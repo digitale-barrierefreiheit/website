@@ -24,25 +24,31 @@ This repository contains the website of **Digitale Barrierefreiheit e.V.**, a Ge
 
 - **Nuxt** with **Vue 3** single-file components and **TypeScript**.
 - **Tailwind CSS** v4, configured CSS-first in `app/assets/css/`. There is no `tailwind.config.js`.
-- **Vitest** for unit and component tests, **Lighthouse** for automated accessibility audits of the built site.
+- **Vitest** for unit and component tests, **Playwright** with **axe-core** for end-to-end tests of the built site.
 - **Azure Static Web Apps** hosting via the Nitro `azure` preset, Node.js 22.
 
-Nuxt and Tailwind CSS SHOULD be kept at their latest stable versions. `package.json` states the versions in use; follow the official documentation of exactly these versions rather than memory, because Nuxt 4 and Tailwind CSS 4 differ substantially from their predecessors. Add a dependency only if Nuxt, Vue or the web platform cannot reasonably do the job.
+Nuxt and Tailwind CSS SHOULD be kept at their latest stable versions; Dependabot (`.github/dependabot.yml`) proposes updates every week. `package.json` states the versions in use; follow the official documentation of exactly these versions rather than memory, because Nuxt 4 and Tailwind CSS 4 differ substantially from their predecessors. Add a dependency only if Nuxt, Vue or the web platform cannot reasonably do the job.
+
+Two major versions are held back on purpose:
+
+- **Node.js 22**, because Azure Static Web Apps supports no newer version yet. The Azure build uses the newest Node.js version that `engines.node` in `package.json` allows. Move to the next LTS version as soon as Azure supports it, at the latest before Node.js 22 reaches its end of life on 30 April 2027.
+- **TypeScript 6**, because TypeScript 7, the native port, offers no compiler API yet, which typescript-eslint needs. Dependabot ignores major updates of TypeScript.
 
 ## Commands
 
-| Purpose                                                          | Command                                       |
-| ---------------------------------------------------------------- | --------------------------------------------- |
-| Install dependencies                                             | `npm ci`                                      |
-| Start the development server on http://localhost:3000            | `npm run dev`                                 |
-| Run unit and component tests (fast, for the TDD cycle)           | `npx vitest run --exclude "**/*.e2e.spec.ts"` |
-| Run a single test file                                           | `npx vitest run <path>`                       |
-| Build for production (prerenders all routes to `.output/public`) | `npm run build`                               |
-| Run all tests, including the Lighthouse audit of the built site  | `npm run build && npm test`                   |
-| Serve the built site in the Azure Static Web Apps emulator       | `npm run swa`                                 |
-| Format files                                                     | `npx prettier --write <files>`                |
+| Purpose                                                          | Command                        |
+| ---------------------------------------------------------------- | ------------------------------ |
+| Install dependencies                                             | `npm ci`                       |
+| Start the development server on http://localhost:3000            | `npm run dev`                  |
+| Run unit and component tests (fast, for the TDD cycle)           | `npx vitest run`               |
+| Run a single unit or component test file                         | `npx vitest run <path>`        |
+| Build for production (prerenders all routes to `.output/public`) | `npm run build`                |
+| Run all tests, including the end-to-end tests of the built site  | `npm run build && npm test`    |
+| Run a single end-to-end test file against the built site         | `npx playwright test <path>`   |
+| Serve the built site in the Azure Static Web Apps emulator       | `npm run swa`                  |
+| Format files                                                     | `npx prettier --write <files>` |
 
-`npm test` starts the emulator on port 3000, so stop the development server first. It needs Chromium (`CHROME_PATH`) and the Azure Functions Core Tools; the devcontainer provides both.
+`npm test` runs Vitest and then Playwright. Playwright serves `.output/public` on port 4280 and stops with an error if the port is taken, so it never tests another server. It uses the Chromium at `CHROME_PATH`, which the devcontainer provides; without it, install a browser once with `npx playwright install chromium`. Only `npm run swa` needs the Azure Functions Core Tools.
 
 **Known gaps in the tooling:**
 
@@ -65,10 +71,15 @@ app/
                             styles), utilities.css (custom utilities) and global.css (element styles)
   assets/images/<area>/     Images, grouped like the content components
   navigation.ts             Entries of the primary navigation
-  __tests__/accessibility/  Lighthouse audit of all routes
+  __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
+  __tests__/accessibility/  WCAG, reflow and word-break tests of all routes
+  __tests__/privacy/        Test that no route loads resources from third-party servers
 public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
+vitest.config.ts            Unit and component tests
+playwright.config.ts        End-to-end tests (*.e2e.spec.ts) of the built site in .output/public
 .github/workflows/          CI/CD: build, test and deploy to Azure
+.github/dependabot.yml      Weekly updates of npm packages and GitHub Actions
 ```
 
 Tests live in `__tests__` folders next to the code they test. `.output/`, `.nuxt/` and `staticwebapp.config.json` are generated by the build and MUST NOT be edited; configure routes and redirects in `nuxt.config.ts`.
@@ -104,10 +115,10 @@ Everything MUST be tested, and the tests come first:
 2. Write the simplest implementation that makes it pass.
 3. Refactor while all tests stay green.
 
-- Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests, `<topic>.e2e.spec.ts` for tests against the built site.
+- Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/accessibility/lighthouse.e2e.spec.ts`, and its Lighthouse accessibility score MUST be 100.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A and AA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for horizontal scrolling at 320 CSS pixels, for words broken apart at the narrowest width of every breakpoint and for requests to third-party servers. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
@@ -136,6 +147,7 @@ Everything MUST be tested, and the tests come first:
 - Component styles live in the component's `<style scoped>` block, which starts with `@reference` to `app/assets/css/main.css` (relative path).
 - Site-wide styles of plain HTML elements belong in `global.css`, custom utilities (`@utility`) in `utilities.css` and theme variables in `base.css`.
 - Every component MUST work in light mode, dark mode (`dark:`, following `prefers-color-scheme`) and print (`print:`).
+- Words stay whole at every screen width: no automatic hyphenation (`hyphens: auto`). Where a long word does not fit, give it room with fewer columns or a smaller font size at that breakpoint; `overflow-wrap: break-word` on `body` is only the last resort against horizontal scrolling.
 
 Example `app/components/patterns/Quotation.vue`:
 
@@ -214,6 +226,7 @@ A task is done when:
 ## Git and deployment
 
 - `dev` is the main branch. Every push to `dev` builds, tests and deploys the website to Azure; pull requests into `dev` get a preview environment.
+- Dependabot opens update pull requests into `dev`. They are built and tested, but get no preview environment, because workflows started by Dependabot cannot read the repository secrets.
 - **Agents MUST NOT commit to `dev`**, merges included. Bigger tasks that need commits are done on a separate feature branch, e.g. `feature/page-titles`, which reaches `dev` only through a pull request. Smaller changes stay uncommitted for the requester to review.
 - Push branches and open pull requests only when asked.
 - Commit messages are one English sentence in the past tense ending with a period, e.g. `Added telephone number.`

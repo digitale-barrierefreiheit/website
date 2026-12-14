@@ -65,13 +65,13 @@ header {
 }
 
 h1 {
-  @apply px-9 py-15 text-6xl lg:text-8xl;
+  @apply px-9 py-15 text-3xl sm:text-6xl lg:text-8xl;
   @apply print:p-0 print:text-6xl;
 }
 
 .navsection {
-  @apply grid grid-cols-3 gap-10 p-10 align-middle items-center;
-  @apply print:block p-0;
+  @apply grid grid-cols-1 md:grid-cols-3 gap-10 py-10 align-middle items-center;
+  @apply print:block print:p-0;
 }
 
 .navsection img {
@@ -80,11 +80,11 @@ h1 {
 }
 
 .navsection > div {
-  @apply col-span-2;
+  @apply md:col-span-2;
 }
 
 .navsection h2 {
-  @apply py-10 text-6xl leading-normal font-bold;
+  @apply py-10 text-3xl sm:text-6xl leading-normal font-bold;
   @apply print:py-5 print:text-4xl;
 }
 

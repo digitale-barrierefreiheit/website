@@ -72,7 +72,7 @@ header {
 }
 
 header h2 {
-  @apply mx-auto text-6xl leading-normal font-bold;
+  @apply mx-auto text-3xl sm:text-6xl leading-normal font-bold;
 }
 
 dl {

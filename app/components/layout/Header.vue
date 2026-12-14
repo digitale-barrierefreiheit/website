@@ -1,6 +1,10 @@
 <script lang="ts" setup>
+/**
+ * Header of every page with the logo of the association and the primary navigation.
+ */
 import { NuxtLink, ClientOnly } from '#components'
 import navigation from '~/navigation'
+import SiteLogo from '~/components/layout/SiteLogo.vue'
 </script>
 
 <template>
@@ -11,15 +15,7 @@ import navigation from '~/navigation'
           <div class="header-row">
             <div class="section">
               <div class="logo" itemtype="https://schema.org/Organization" itemscope="true">
-                <a href="/" class="custom-logo-link" rel="home" aria-current="page">
-                  <img
-                    src="https://digitalebarrierefreiheit.org/wp-content/uploads/2025/07/logo_digitalebarrierefreiheit_.svg"
-                    class="custom-logo"
-                    alt="Logo des Vereins Digitale Barrierefreiheit e.V."
-                    decoding="async"
-                    fetchpriority="high"
-                  />
-                </a>
+                <SiteLogo />
               </div>
             </div>
             <ClientOnly>
@@ -58,7 +54,7 @@ import navigation from '~/navigation'
 @reference "../../assets/css/main.css";
 
 header {
-  @apply block bg-white;
+  @apply block bg-white dark:bg-gray-900 print:bg-transparent;
 }
 
 .bar-wrap {
@@ -87,10 +83,6 @@ header {
 
 .logo {
   @apply inline-flex align-middle items-center p-4;
-}
-
-.logo img {
-  @apply max-w-50 w-50 border-0 align-middle;
 }
 
 nav {

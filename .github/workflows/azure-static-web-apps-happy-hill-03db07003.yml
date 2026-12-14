@@ -20,72 +20,53 @@ jobs:
       checks: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           submodules: true
           lfs: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version-file: package.json
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
       - name: Build application
         run: npm run build
 
-      - name: Install Chromium
-        run: |
-          # Install Chromium via apt
-          sudo apt-get update
-          sudo apt-get install -y chromium-browser
-          # Verify installation
-          chromium-browser --version
-      - name: Install Azure Functions Core Tools
-        run: |
-          curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-          sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
-          sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-ubuntu-$(lsb_release -cs 2>/dev/null)-prod $(lsb_release -cs 2>/dev/null) main" > /etc/apt/sources.list.d/dotnetdev.list'
-          sudo apt-get update
-          sudo apt-get install azure-functions-core-tools-4
-
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Run tests
-        run: |
-          # Run tests with JUnit reporter for GitHub Actions
-          npm run test -- --reporter=verbose --reporter=junit --outputFile=test-results.xml
-        env:
-          CHROME_PATH: /usr/bin/chromium-browser
-          # Disable Chrome sandbox for CI environment
-          CHROME_FLAGS: '--no-sandbox --disable-dev-shm-usage --disable-gpu'
+        run: npm test
       - name: Publish test results
-        uses: dorny/test-reporter@v1
-        if: always() # This ensures test results are published even if tests fail
+        uses: dorny/test-reporter@v3
+        if: always()
         with:
           name: 'Test Results'
-          path: 'test-results.xml'
+          path: 'junit/*.xml'
           reporter: 'jest-junit'
           fail-on-error: true
       - name: Upload test artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results
           path: |
-            test-results.xml
-            coverage/
+            junit/
+            test-results/
           retention-days: 30
 
-      - name: Install OIDC Client from Core Package
-        run: npm install @actions/core@1.6.0 @actions/http-client
       - name: Get Id Token
-        uses: actions/github-script@v6
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        uses: actions/github-script@v9
         id: idtoken
         with:
           script: |
-            const coredemo = require('@actions/core')
-            return await coredemo.getIDToken()
+            return await core.getIDToken()
           result-encoding: string
       - name: Deploy
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -99,7 +80,7 @@ jobs:
           github_id_token: ${{ steps.idtoken.outputs.result }}
 
   close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     name: Close Pull Request Job
     steps:

@@ -275,7 +275,7 @@ header {
 }
 
 header h2 {
-  @apply text-4xl font-bold;
+  @apply text-3xl sm:text-4xl font-bold;
 }
 
 h3 {
@@ -299,23 +299,27 @@ table th.hide {
   @apply hidden border-0 bg-transparent;
 }
 
+.comparison {
+  @apply overflow-x-auto;
+}
+
 table td.neutral {
-  @apply bg-gray-100;
+  @apply bg-gray-100 dark:bg-gray-800;
 }
 
 table td.bad {
-  @apply bg-red-100;
+  @apply bg-red-100 dark:bg-red-950;
 }
 
 table td.tolerable {
-  @apply bg-yellow-100;
+  @apply bg-yellow-100 dark:bg-yellow-950;
 }
 
 table td.good {
-  @apply bg-green-100;
+  @apply bg-green-100 dark:bg-green-950;
 }
 
 dt a {
-  @apply font-bold text-gray-900 no-underline;
+  @apply font-bold text-gray-900 no-underline dark:text-white;
 }
 </style>

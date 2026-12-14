@@ -65,7 +65,7 @@ header {
 }
 
 h2 {
-  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-5xl font-extrabold leading-normal;
+  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-3xl sm:text-5xl font-extrabold leading-normal;
   @apply print:text-4xl print:py-5;
 }
 
@@ -85,8 +85,8 @@ div.cards {
 
 div.cards > div {
   @apply p-9 bg-sky-900 dark:bg-sky-950 text-white m-0;
-  @apply sm:max-w-1/2 md:max-w-1/3 lg:max-w-1/3;
-  @apply sm:border-b-1 sm:border-b-white md:border-b-0;
+  @apply sm:max-w-1/2 lg:max-w-1/3;
+  @apply sm:border-b-1 sm:border-b-white lg:border-b-0;
   @apply print:w-auto print:max-w-full print:text-black print:p-0;
 }
 

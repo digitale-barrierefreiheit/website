@@ -46,7 +46,7 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
 }
 
 .what-drives-us header h2 {
-  @apply text-6xl font-bold my-5;
+  @apply text-3xl sm:text-6xl font-bold my-5;
   @apply print:text-4xl;
 }
 
