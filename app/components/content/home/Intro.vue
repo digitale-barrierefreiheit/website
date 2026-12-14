@@ -7,7 +7,7 @@
   </section>
 </template>
 
-<style scroped>
+<style scoped>
 @reference "../../../assets/css/main.css";
 
 .intro {

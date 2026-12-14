@@ -76,6 +76,8 @@ app/
   __tests__/accessibility/  WCAG, reflow and word-break tests of all routes; target-size.ts: shared
                             end-to-end assertion of the 44 × 44 CSS pixel target size
   __tests__/privacy/        Test that no route loads resources from third-party servers
+  __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
+                            styles
 public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
 vitest.config.ts            Unit and component tests
