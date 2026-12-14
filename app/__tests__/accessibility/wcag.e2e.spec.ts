@@ -1,6 +1,6 @@
 /**
- * Checks every page of the built site against the WCAG rules of axe-core in light and dark mode,
- * on a wide and on a narrow screen.
+ * Checks every page of the built site against the WCAG rules of axe-core of levels A, AA and AAA in
+ * light and dark mode, on a wide and on a narrow screen.
  *
  * @module
  */
@@ -10,9 +10,18 @@ import { TEST_URLS } from '../routes'
 
 /**
  * Tags of the axe-core rules that every page MUST pass: the WCAG 2.0, 2.1 and 2.2 success criteria
- * of levels A and AA, and the best practices for the page structure, such as exactly one `<h1>`.
+ * of levels A and AA, the success criteria of level AAA that axe-core checks, such as a contrast of
+ * at least 7:1, and the best practices for the page structure, such as exactly one `<h1>`.
  */
-const REQUIRED_RULE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
+const REQUIRED_RULE_TAGS = [
+  'wcag2a',
+  'wcag2aa',
+  'wcag2aaa',
+  'wcag21a',
+  'wcag21aa',
+  'wcag22aa',
+  'best-practice',
+]
 
 /**
  * Best-practice rules that are not checked. `landmark-complementary-is-top-level` is excluded

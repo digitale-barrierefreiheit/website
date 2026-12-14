@@ -48,7 +48,7 @@ import Content from '~/components/layout/Content.vue'
 @reference "../../../assets/css/main.css";
 
 .our-vision {
-  @apply py-25;
+  @apply py-section;
   @apply print:p-0;
 }
 
@@ -58,13 +58,11 @@ import Content from '~/components/layout/Content.vue'
 }
 
 .our-vision header h2 {
-  @apply flex-shrink-0 self-start text-3xl sm:text-6xl font-bold my-5;
-  @apply print:text-4xl;
+  @apply flex-shrink-0 self-start my-5;
 }
 
 .our-vision header strong {
-  @apply block ml-auto self-end text-2xl font-bold my-5;
-  @apply print:text-lg;
+  @apply block ml-auto self-end my-5 text-lg sm:text-xl font-semibold;
 }
 
 .our-vision dl {
@@ -73,20 +71,20 @@ import Content from '~/components/layout/Content.vue'
 }
 
 .our-vision dl > div {
-  @apply p-9 bg-sky-900 dark:bg-sky-950 text-white m-0;
+  @apply p-card bg-brand-navy dark:bg-brand-navy-dark text-white m-0;
   @apply sm:max-w-1/2 xl:max-w-1/4;
   @apply sm:border-b-1 sm:border-b-white xl:border-b-0;
   @apply print:max-w-full print:w-auto print:border-0 print:text-black print:p-0 print:pt-5 print:bg-transparent;
 }
 
 .our-vision dl > div:nth-child(odd) {
-  @apply bg-sky-700 dark:bg-sky-900;
+  @apply bg-brand-blue-dark dark:bg-brand-navy;
   @apply print:bg-transparent;
 }
 
 .our-vision dl > div > dt {
-  @apply text-3xl font-bold mb-5;
-  @apply print:text-2xl print:m-0;
+  @apply text-xl sm:text-2xl font-bold mb-5;
+  @apply print:m-0;
 }
 .our-vision dl > div > dd {
   @apply m-0;

@@ -28,12 +28,12 @@ import Content from '~/components/layout/Content.vue'
 @reference "../../../assets/css/main.css";
 
 .membership-banner {
-  @apply py-20 flex flex-col items-center gap-5;
+  @apply py-section flex flex-col items-center gap-5;
   @apply print:hidden;
 }
 
 p {
-  @apply text-lg font-bold leading-relaxed text-center;
+  @apply m-0 text-lg font-bold leading-relaxed text-center;
 }
 
 strong {
@@ -41,6 +41,7 @@ strong {
 }
 
 .membership-application {
-  @apply block text-sky-800 dark:text-white text-center border-1 bg-white dark:bg-black dark:border-2 dark:border-white py-3 px-7 font-bold;
+  @apply block py-3 px-7 border-1 bg-white text-center font-bold text-brand-navy;
+  @apply dark:border-2 dark:border-white dark:bg-brand-anthracite-dark dark:text-white;
 }
 </style>

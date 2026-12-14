@@ -48,13 +48,13 @@ import Content from '@/components/layout/Content.vue'
 @reference "../../../assets/css/main.css";
 
 .accessibility-values {
-  @apply pt-5 pb-20 md:flex-col lg:flex-row;
+  @apply pb-section md:flex-col lg:flex-row;
   @apply print:m-0 print:mt-15 print:p-0 print:px-9;
 }
 
 header h2 {
-  @apply text-3xl sm:text-6xl font-bold mb-10;
-  @apply print:text-4xl print:mb-5;
+  @apply mb-10;
+  @apply print:mb-5;
 }
 
 aside {
@@ -62,11 +62,11 @@ aside {
 }
 
 aside p {
-  @apply block font-semibold border-b-1 border-b-sky-800 dark:border-b-white;
+  @apply block font-semibold border-b-1 border-b-brand-blue dark:border-b-brand-blue-light;
 }
 
 aside p em {
-  @apply block text-3xl font-bold text-sky-800 dark:text-sky-300 text-nowrap;
+  @apply block text-3xl font-bold text-brand-blue-dark dark:text-brand-blue-light text-nowrap;
 }
 
 aside p em abbr {
@@ -74,7 +74,7 @@ aside p em abbr {
 }
 
 .accessibility-images {
-  @apply grid grid-cols-3 grid-rows-1 gap-5 my-10;
+  @apply grid grid-cols-3 grid-rows-1 gap-5 mb-section;
   @apply print:hidden;
 }
 

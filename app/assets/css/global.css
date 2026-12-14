@@ -1,39 +1,50 @@
-@reference "tailwindcss";
-
 body {
   @apply wrap-break-word;
 }
 
 h1 {
-  @apply text-3xl font-bold;
+  @apply text-3xl sm:text-5xl xl:text-6xl font-bold leading-tight text-balance;
 }
 
 h2 {
-  @apply text-2xl font-bold;
+  @apply text-2xl sm:text-4xl xl:text-5xl font-bold leading-tight text-balance;
 }
 
 h3 {
-  @apply text-xl font-bold;
+  @apply text-xl sm:text-2xl font-bold leading-snug text-balance;
 }
 
 p {
-  @apply my-2;
+  @apply my-4;
 }
 
 a {
-  @apply text-blue-700 hover:text-blue-900 underline;
-  @apply dark:text-sky-300 dark:hover:text-sky-200;
+  @apply underline decoration-1 underline-offset-2 hover:decoration-2;
+  color: var(--color-link);
+
+  &:hover {
+    color: var(--color-link-hover);
+  }
+}
+
+:focus-visible {
+  @apply outline-3 outline-offset-0 outline-solid outline-brand-anthracite;
+  box-shadow:
+    0 0 0 0.375rem var(--color-brand-yellow),
+    0 0 0.75rem 0.375rem --alpha(var(--color-brand-yellow) / 50%);
 }
 
 table,
 table td,
 table th {
-  @apply border border-gray-900 border-collapse border-solid p-2;
+  @apply border border-collapse border-solid border-(--color-border) p-2;
 }
 
 table th {
-  @apply bg-gray-700 text-white font-bold;
+  @apply font-bold text-white bg-brand-navy;
   @apply print:bg-gray-300 print:text-black;
+  --color-link: var(--color-white);
+  --color-link-hover: var(--color-white);
 }
 
 table thead th {
@@ -41,7 +52,6 @@ table thead th {
 }
 
 table th a {
-  @apply text-white hover:text-gray-300;
   @apply print:text-black;
 }
 
@@ -66,7 +76,7 @@ dd {
 }
 
 main blockquote {
-  @apply border-l-4 border-gray-700 pl-4 italic my-4;
+  @apply border-l-4 border-brand-blue pl-4 italic my-4;
 }
 
 span.decimal-point {

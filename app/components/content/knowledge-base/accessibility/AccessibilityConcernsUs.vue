@@ -60,22 +60,18 @@ import Content from '~/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-black;
+  @apply my-15 border-b-1 border-b-(--color-border);
   @apply print:border-0 print:my-0;
 }
 
 h2 {
-  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-3xl sm:text-5xl font-extrabold leading-normal;
-  @apply print:text-4xl print:py-5;
+  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2;
+  @apply print:py-5;
 }
 
 div.right-aligned {
   @apply my-15 ml-auto py-5 w-full md:w-3/4 lg:w-5/9 xl:w-1/2;
   @apply print:m-0 print:p-0;
-}
-
-h3 {
-  @apply print:text-2xl;
 }
 
 div.cards {
@@ -84,19 +80,20 @@ div.cards {
 }
 
 div.cards > div {
-  @apply p-9 bg-sky-900 dark:bg-sky-950 text-white m-0;
+  @apply p-card bg-brand-navy dark:bg-brand-navy-dark text-white m-0;
   @apply sm:max-w-1/2 lg:max-w-1/3;
   @apply sm:border-b-1 sm:border-b-white lg:border-b-0;
-  @apply print:w-auto print:max-w-full print:text-black print:p-0;
+  @apply print:w-auto print:max-w-full print:bg-transparent print:text-black print:p-0;
 }
 
 div.cards > div:nth-child(odd) {
-  @apply bg-sky-700 dark:bg-sky-900;
+  @apply bg-brand-blue-dark dark:bg-brand-navy;
+  @apply print:bg-transparent;
 }
 
 div.cards > div > h3 {
-  @apply text-3xl font-bold mb-5;
-  @apply print:text-2xl print:mb-0 print:mt-5;
+  @apply mb-5;
+  @apply print:mb-0 print:mt-5;
 }
 
 div.cards > div > p {

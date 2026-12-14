@@ -1,9 +1,9 @@
 /**
- * Assertions about the images of the built site for the end-to-end tests.
+ * Assertions about the images of the built site and helpers to load them for the end-to-end tests.
  *
  * @module
  */
-import { expect, type Locator } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 /**
  * Measures the intrinsic width of an image once the browser has loaded it. Runs in the browser.
@@ -25,4 +25,21 @@ function measureLoadedWidth(image: HTMLImageElement): number {
 export async function expectImageLoaded(image: Locator): Promise<void> {
   await image.scrollIntoViewIfNeeded()
   await expect.poll(() => image.evaluate(measureLoadedWidth)).toBeGreaterThan(0)
+}
+
+/**
+ * Scrolls through the whole page, so that the browser loads the images that it loads only near the
+ * viewport, waits until all images of the page have loaded and scrolls back to the top.
+ *
+ * @param page - Page to scroll through.
+ */
+export async function loadAllImages(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    for (let top = 0; top < document.documentElement.scrollHeight; top += window.innerHeight) {
+      window.scrollTo(0, top)
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    }
+  })
+  await page.waitForFunction(() => [...document.images].every((image) => image.complete))
+  await page.evaluate(() => window.scrollTo(0, 0))
 }

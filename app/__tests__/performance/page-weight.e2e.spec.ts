@@ -6,29 +6,14 @@
  *
  * @module
  */
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { loadAllImages } from '../images'
 import { TEST_URLS } from '../routes'
 
 /**
  * Largest total size in bytes of the resources that the browser loads for one page, uncompressed.
  */
 const PAGE_WEIGHT_BUDGET = 1_000_000
-
-/**
- * Scrolls through the whole page, so that the browser loads the images that it loads only near the
- * viewport, and waits until all images of the page have loaded.
- *
- * @param page - Page to scroll through.
- */
-async function loadAllImages(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    for (let top = 0; top < document.documentElement.scrollHeight; top += window.innerHeight) {
-      window.scrollTo(0, top)
-      await new Promise((resolve) => requestAnimationFrame(resolve))
-    }
-  })
-  await page.waitForFunction(() => [...document.images].every((image) => image.complete))
-}
 
 for (const path of TEST_URLS) {
   test(`${path} loads at most ${PAGE_WEIGHT_BUDGET / 1_000_000} MB`, async ({ page }) => {

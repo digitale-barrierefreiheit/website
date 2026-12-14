@@ -38,7 +38,7 @@ const leadInId = useId()
 }
 
 .rating-legend li {
-  @apply inline-flex items-center gap-2 m-0 py-1 px-3 border border-gray-900 dark:border-gray-400;
+  @apply inline-flex items-center gap-2 m-0 py-1 px-3 border border-(--color-border);
 }
 
 .rating-legend li.positive {

@@ -57,6 +57,7 @@ import Content from '@/components/layout/Content.vue'
 
 .header-bar {
   @apply bg-[#1a1b1d];
+  @apply print:bg-transparent;
 }
 
 header {
@@ -66,12 +67,12 @@ header {
 }
 
 h1 {
-  @apply px-9 py-15 text-3xl sm:text-6xl lg:text-8xl;
-  @apply print:p-0 print:text-6xl;
+  @apply px-gutter py-15;
+  @apply print:p-0;
 }
 
 .navsection {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-10 py-10 align-middle items-center;
+  @apply grid grid-cols-1 md:grid-cols-3 gap-10 py-section align-middle items-center;
   @apply print:block print:p-0;
 }
 
@@ -85,8 +86,8 @@ h1 {
 }
 
 .navsection h2 {
-  @apply py-10 text-3xl sm:text-6xl leading-normal font-bold;
-  @apply print:py-5 print:text-4xl;
+  @apply mb-6;
+  @apply print:my-5;
 }
 
 .navsection p {
@@ -100,14 +101,6 @@ h1 {
 }
 
 .blue-bar .navsection a {
-  @apply text-sky-200 hover:text-sky-100 font-semibold;
-}
-
-section {
-  @apply screen-centered px-9;
-}
-
-nav a {
-  @apply underline;
+  @apply font-semibold;
 }
 </style>

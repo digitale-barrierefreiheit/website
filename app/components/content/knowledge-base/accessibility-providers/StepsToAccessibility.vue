@@ -71,13 +71,12 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 .steps-to-accessibility {
-  @apply py-15;
+  @apply py-section;
   @apply print:py-0;
 }
 
 h2 {
-  @apply my-5 text-3xl sm:text-5xl;
-  @apply print:text-2xl;
+  @apply my-5;
 }
 
 dl {
@@ -86,13 +85,15 @@ dl {
 }
 
 dl > div {
-  @apply flex flex-col gap-5 w-full m-0 p-7 bg-sky-700 [counter-increment:_step];
-  @apply print:block print:gap-0 print:p-0 print:mb-2;
+  @apply flex flex-col gap-5 w-full m-0 p-card bg-brand-blue-dark dark:bg-brand-navy;
+  @apply [counter-increment:_step];
+  @apply print:block print:gap-0 print:p-0 print:mb-2 print:bg-transparent;
 }
 
 dl > div > dt {
-  @apply before:block before:content-[counter(step,_decimal-leading-zero)] before:mb-5 before:text-sm before:font-mono;
-  @apply text-xl sm:text-2xl md:text-3xl xl:text-4xl leading-normal;
+  @apply before:block before:content-[counter(step,_decimal-leading-zero)] before:mb-5;
+  @apply before:text-base before:font-mono;
+  @apply text-xl sm:text-2xl font-bold leading-snug;
   @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
 }
 

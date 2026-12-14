@@ -39,14 +39,14 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
           eingetragen im <strong>Vereinsregister</strong> des<br />
           Amtsgericht Nürnberg
         </p>
-        <p class="mt-2"><strong>Registernummer:</strong> VR 203143<br /></p>
+        <p><strong>Registernummer:</strong> VR 203143<br /></p>
       </div>
       <div>
         <p><strong>Sitz:</strong> N&uuml;rnberg</p>
-        <p class="mt-2">
+        <p>
           <strong>Vertretungsberechtigte Vorst&auml;nde:</strong>
         </p>
-        <ul class="my-2">
+        <ul>
           <li>Herr Thomas Emanuell Josef Worm</li>
           <li>Herr Markus Wilfinger</li>
         </ul>
@@ -59,23 +59,29 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
 @reference "../../assets/css/main.css";
 
 footer {
-  @apply bg-gray-900 text-white text-xs;
+  @apply bg-brand-anthracite text-white;
   @apply print:hidden;
+  --color-link: var(--color-white);
+  --color-link-hover: var(--color-white);
 }
 
 footer > div {
-  @apply container screen-centered px-9 flex flex-wrap;
-}
-
-footer > div > * {
-  @apply m-3;
+  @apply screen-centered px-gutter py-6 flex flex-wrap gap-x-12 gap-y-6;
 }
 
 footer > .channels {
-  @apply py-3 gap-x-12 border-b border-gray-700;
+  @apply border-b border-brand-gray/40;
 }
 
-footer a {
-  @apply text-white;
+footer address {
+  @apply not-italic;
+}
+
+footer p {
+  @apply my-2;
+}
+
+footer small {
+  font-size: inherit;
 }
 </style>
