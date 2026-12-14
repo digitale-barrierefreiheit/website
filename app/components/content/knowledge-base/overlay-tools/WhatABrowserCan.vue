@@ -81,7 +81,11 @@ h2 {
 }
 
 .browser-features > div > h3 {
-  @apply before:block before:content-[''] before:bg-[url('@/assets/images/kb/overlay-tools/check.svg')] before:bg-cover before:size-7 before:mb-5 border-0;
+  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5 border-0;
   @apply text-2xl font-bold mb-2;
+}
+
+.browser-features > div > h3::before {
+  background-image: url('@/assets/images/kb/overlay-tools/check.svg');
 }
 </style>

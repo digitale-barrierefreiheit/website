@@ -11,8 +11,13 @@
 @reference "../../../assets/css/main.css";
 
 .intro {
-  @apply -mt-60 pt-50 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
+  @apply -mt-60 pt-50 min-h-300 bg-cover bg-center bg-no-repeat;
   @apply print:m-0 print:p-0 print:h-auto print:min-h-0 print:bg-transparent;
+  background-image: url('@/assets/images/home/keyvisual.webp');
+
+  @variant dark {
+    background-image: url('@/assets/images/home/keyvisual-dark.webp');
+  }
 }
 
 .intro header {

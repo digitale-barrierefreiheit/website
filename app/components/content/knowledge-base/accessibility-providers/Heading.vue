@@ -36,9 +36,10 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 .header-image {
-  @apply bg-[#028685] bg-[url('@/assets/images/kb/accessibility-providers/anbietervergleich.webp')] bg-auto bg-no-repeat bg-center;
+  @apply bg-[#028685] bg-auto bg-no-repeat bg-center;
   @apply block min-h-100 sm:min-h-110 md:min-h-120 lg:min-h-130 xl:min-h-140 2xl:min-h-150 bg-size-[auto_175%];
   @apply print:hidden print:min-h-auto print:h-auto print:bg-transparent;
+  background-image: url('@/assets/images/kb/accessibility-providers/anbietervergleich.webp');
 }
 
 header {
