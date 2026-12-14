@@ -1,5 +1,18 @@
 <script lang="ts" setup>
+/**
+ * Comparison of providers of accessibility audits: how the association collected the information,
+ * a table of the answers of the providers to its criteria with their ratings, and the definitions
+ * of the criteria.
+ */
+import { useId } from 'vue'
 import Content from '@/components/layout/Content.vue'
+import RatedCell from './RatedCell.vue'
+import RatingLegend from './RatingLegend.vue'
+
+/**
+ * ID of the heading that names the table.
+ */
+const tableHeadingId = useId()
 </script>
 
 <template>
@@ -27,167 +40,168 @@ import Content from '@/components/layout/Content.vue'
       </p>
     </div>
     <div class="comparison">
-      <h3>Tabellarische Gegen&uuml;berstellung</h3>
-      <table class="table-fixed">
+      <h3 :id="tableHeadingId">Tabellarische Gegen&uuml;berstellung</h3>
+      <RatingLegend />
+      <table :aria-labelledby="tableHeadingId">
         <thead>
           <tr>
-            <th class="hide w-1/4 md:w-1/3">Kriterium</th>
-            <th class="w-1/4 md:w-2/9">
+            <th scope="col" class="criterion">Kriterium</th>
+            <th scope="col" class="provider">
               <a href="https://anatom5.de/leistungen/barrierefreiheit-bitv/testen-bitv-wcag">
                 Anatom5
               </a>
             </th>
-            <th class="w-1/4 md:w-2/9">
+            <th scope="col" class="provider">
               <a href="https://www.digiaccess.org/produkte/digi-scan/"> Digiaccess</a>
             </th>
-            <th class="w-1/4 md:w-2/9">
+            <th scope="col" class="provider">
               <a href="https://gsp-software.eu/hurdenlosaudit/"> GSP Software</a>
             </th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-vollstaendige-pruefung">Vollst&auml;ndige Pr&uuml;fung</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-automatische-pruefung">Automatische Pr&uuml;fung </a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Nein</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Nein</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-manuelle-pruefung">Manuelle Pr&uuml;fung </a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Nein</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Nein</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-kombipruefung">Kombipr&uuml;fung</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">Gepr&uuml;fte Standards</th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">
+            <th scope="row">Gepr&uuml;fte Standards</th>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">
               <ul>
                 <li>WCAG 2.1</li>
                 <li>WCAG 2.2 (Level AA, AAA)</li>
               </ul>
-            </td>
+            </RatedCell>
           </tr>
           <tr>
-            <th class="text-start">Zahl gepr&uuml;fter WCAG Richtlinien</th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">49</td>
+            <th scope="row">Zahl gepr&uuml;fter WCAG Richtlinien</th>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">49</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-einmal-audit"> Einmal-Audit </a>
             </th>
-            <td class="good">Ja</td>
-            <td class="good">Ja</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="positive">Ja</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-regelmaessige-audits">Regelm&auml;&szlig;ige Audits</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-preisinfo">Preisinfo </a>
             </th>
-            <td class="bad">Nein</td>
-            <td class="bad">Nein</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="negative">Nein</RatedCell>
+            <RatedCell rating="negative">Nein</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-preisniveau">Preisniveau</a>
             </th>
-            <td class="tolerable">Auf Anfrage</td>
-            <td class="tolerable">Auf Anfrage</td>
-            <td class="good">239 &euro;</td>
+            <RatedCell rating="limited">Auf Anfrage</RatedCell>
+            <RatedCell rating="limited">Auf Anfrage</RatedCell>
+            <RatedCell rating="positive">239 &euro;</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">Zielgruppe</th>
-            <td class="good">
+            <th scope="row">Zielgruppe</th>
+            <RatedCell rating="positive">
               <ul>
                 <li>Agenturen</li>
                 <li>Firmen</li>
                 <li>Beh&ouml;rden</li>
               </ul>
-            </td>
-            <td class="good">
+            </RatedCell>
+            <RatedCell rating="positive">
               <ul>
                 <li>Agenturen</li>
                 <li>Firmen</li>
                 <li>Beh&ouml;rden</li>
               </ul>
-            </td>
-            <td class="good">
+            </RatedCell>
+            <RatedCell rating="positive">
               <ul>
                 <li>Agenturen</li>
                 <li>Firmen</li>
                 <li>Beh&ouml;rden</li>
               </ul>
-            </td>
+            </RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-pruefbericht-filterbar">Pr&uuml;fbericht filterbar</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-pruefbericht-sortierbar">Pr&uuml;fbericht sortierbar</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start">
+            <th scope="row">
               <a href="#dt-pruefbericht-aggregierbar">Pr&uuml;fbericht aggregierbar</a>
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start wrap-break-word">
+            <th scope="row">
               Pr&uuml;fbericht enth&auml;lt Korrekturvorschl&auml;ge sowie Handlungsempfehlungen
             </th>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="neutral">Nicht bekannt</td>
-            <td class="good">Ja</td>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="unknown">Nicht bekannt</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
           <tr>
-            <th class="text-start"><a href="#dt-beratung">Beratung</a></th>
-            <td class="good">Ja</td>
-            <td class="good">Ja</td>
-            <td class="good">Ja</td>
+            <th scope="row"><a href="#dt-beratung">Beratung</a></th>
+            <RatedCell rating="positive">Ja</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
+            <RatedCell rating="positive">Ja</RatedCell>
           </tr>
         </tbody>
       </table>
@@ -295,28 +309,20 @@ table thead th {
   @apply bg-sky-900;
 }
 
-table th.hide {
-  @apply hidden border-0 bg-transparent;
+table thead th.criterion {
+  @apply w-1/4 md:w-1/3;
+}
+
+table thead th.provider {
+  @apply w-1/4 md:w-2/9;
+}
+
+table tbody th {
+  @apply text-start;
 }
 
 .comparison {
   @apply overflow-x-auto;
-}
-
-table td.neutral {
-  @apply bg-gray-100 dark:bg-gray-800;
-}
-
-table td.bad {
-  @apply bg-red-100 dark:bg-red-950;
-}
-
-table td.tolerable {
-  @apply bg-yellow-100 dark:bg-yellow-950;
-}
-
-table td.good {
-  @apply bg-green-100 dark:bg-green-950;
 }
 
 dt a {

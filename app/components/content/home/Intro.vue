@@ -7,12 +7,17 @@
   </section>
 </template>
 
-<style scroped>
+<style scoped>
 @reference "../../../assets/css/main.css";
 
 .intro {
-  @apply -mt-60 pt-50 min-h-300 bg-[url('@/assets/images/home/keyvisual.webp')] dark:bg-[url('@/assets/images/home/keyvisual-dark.webp')] bg-cover bg-center bg-no-repeat;
+  @apply -mt-60 pt-50 min-h-300 bg-cover bg-center bg-no-repeat;
   @apply print:m-0 print:p-0 print:h-auto print:min-h-0 print:bg-transparent;
+  background-image: url('@/assets/images/home/keyvisual.webp');
+
+  @variant dark {
+    background-image: url('@/assets/images/home/keyvisual-dark.webp');
+  }
 }
 
 .intro header {
@@ -20,12 +25,12 @@
 }
 
 .intro header h1 {
-  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800;
-  @apply dark:text-white dark:text-outline-3-black;
+  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800 text-halo-white;
+  @apply dark:text-white dark:text-halo-black;
 }
 
 .intro header .subtitle {
-  @apply text-2xl font-bold text-sky-800;
-  @apply dark:text-white;
+  @apply text-2xl font-bold text-sky-800 text-halo-white;
+  @apply dark:text-white dark:text-halo-black;
 }
 </style>

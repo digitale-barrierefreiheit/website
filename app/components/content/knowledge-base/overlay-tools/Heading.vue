@@ -42,9 +42,10 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 .header-image {
-  @apply bg-[url('@/assets/images/kb/overlay-tools/overlaysheader.webp')] bg-cover bg-no-repeat bg-center;
+  @apply bg-cover bg-no-repeat bg-center;
   @apply block min-h-100 sm:min-h-110 md:min-h-120 lg:min-h-130 xl:min-h-140 2xl:min-h-150;
   @apply print:hidden print:min-h-auto print:h-auto print:bg-transparent;
+  background-image: url('@/assets/images/kb/overlay-tools/overlaysheader.webp');
 }
 
 header {

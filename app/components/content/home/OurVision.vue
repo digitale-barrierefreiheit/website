@@ -44,7 +44,7 @@ import Content from '~/components/layout/Content.vue'
   </Content>
 </template>
 
-<style scroped>
+<style scoped>
 @reference "../../../assets/css/main.css";
 
 .our-vision {

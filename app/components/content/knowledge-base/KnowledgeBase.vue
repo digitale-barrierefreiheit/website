@@ -14,7 +14,7 @@ import Content from '@/components/layout/Content.vue'
   <BlueBar>
     <Content class="navsection">
       <img
-        src="@/assets/images/kb/1c23884d-5387-400f-b103-d0623ac74b3c.png"
+        src="@/assets/images/kb/breaking-through-barriers.webp"
         alt="Ein Rollstuhlfahrer sitzt mit einem Tablet im Rollstuhl. Auf dem Tablet sind verschiedene Symbole, die für Einschr&auml;nkungen stehen. Im Hintergrund sieht man eine Mauer, die durchbrochen wurde. Das Bild soll symbolisch die &Uuml;berwindung von Barrieren darstellen."
       />
       <div>
@@ -46,7 +46,7 @@ import Content from '@/components/layout/Content.vue'
       </ul>
     </div>
     <img
-      src="@/assets/images/kb/d5aee542-ae81-47f4-9be5-30129242751d.png"
+      src="@/assets/images/kb/tools.webp"
       alt="Verschiedene Werkzeuge liegen neben einem Tablet, auf dem Werkzeugsymbole gezeigt werden. Das Bild stet symbolisch für hilfreiche Werkzeuge."
     />
   </Content>
@@ -60,8 +60,9 @@ import Content from '@/components/layout/Content.vue'
 }
 
 header {
-  @apply screen-centered min-h-70 bg-[url('@/assets/images/kb/professor.png')] bg-contain bg-right bg-no-repeat text-white;
+  @apply screen-centered min-h-70 bg-contain bg-right bg-no-repeat text-white;
   @apply print:min-h-0 print:text-black;
+  background-image: url('@/assets/images/kb/professor.webp');
 }
 
 h1 {

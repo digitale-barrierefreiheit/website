@@ -86,9 +86,13 @@ dl > div {
 }
 
 dl > div > dt {
-  @apply before:block before:content-[''] before:bg-[url('@/assets/images/kb/overlay-tools/circle-with-cross.svg')] before:bg-cover before:size-7 before:mb-5;
+  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5;
   @apply m-0 text-lg leading-normal;
   @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
+}
+
+dl > div > dt::before {
+  background-image: url('@/assets/images/kb/overlay-tools/circle-with-cross.svg');
 }
 
 dl > div > dd {

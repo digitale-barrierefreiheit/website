@@ -69,7 +69,11 @@ header h2 {
 }
 
 .quotes figure > blockquote {
-  @apply before:block before:content-[''] before:bg-[url('@/assets/images/kb/overlay-tools/quote.svg')] before:bg-cover before:size-7 before:mb-5 border-0;
+  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5 border-0;
   @apply text-lg leading-relaxed;
+}
+
+.quotes figure > blockquote::before {
+  background-image: url('@/assets/images/kb/overlay-tools/quote.svg');
 }
 </style>

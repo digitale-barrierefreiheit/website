@@ -37,7 +37,7 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
   </ContentWithRightAside>
 </template>
 
-<style scroped>
+<style scoped>
 @reference "../../../assets/css/main.css";
 
 .what-drives-us {
