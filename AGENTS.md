@@ -1,0 +1,225 @@
+# AGENTS.md
+
+Central instructions for AI agents working in this repository. The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+## Project
+
+This repository contains the website of **Digitale Barrierefreiheit e.V.**, a German non-profit association (eingetragener Verein) based in Nuremberg. The association supports and promotes the accessibility of online and digital products in German-speaking regions.
+
+- **Audience:** German-speaking people.
+- **Stakeholders:** persons with disabilities, politics, other organizations, education and science.
+- The website is the association's showcase: every barrier on it undermines the association's credibility. Accessibility is therefore never traded for visual design, convenience or speed.
+
+### Language
+
+- All user-facing content is German. The page language `de` is set in `nuxt.config.ts`; passages in another language MUST carry a `lang` attribute.
+- Code, identifiers, file names, routes, doc comments and commit messages are English.
+- In markup (template text and static attribute values such as `alt`), German umlauts and ß and all other non-ASCII characters MUST be written as HTML entities. Named entities are preferred, e.g. `&auml;`, `&Uuml;`, `&szlig;`, `&euro;`, `&nbsp;`; hexadecimal numeric references are only a fallback for characters without a named entity, e.g. `&#x202F;` for the narrow no-break space.
+- HTML entities are not decoded in TypeScript strings and template expressions (`{{ }}`, bound attributes such as `:alt`), e.g. page titles set with `useHead` or labels in `navigation.ts`; they would appear literally. Write the characters themselves there.
+- Content conventions, implemented as helper classes in `app/assets/css/global.css`:
+  - gender-inclusive forms: `Nutzer<span class="gender-colon"></span>innen` (renders as "Nutzer:innen"),
+  - thousands separators: `300<span class="decimal-point"></span>000` (renders as "300.000").
+
+## Tech stack
+
+- **Nuxt** with **Vue 3** single-file components and **TypeScript**.
+- **Tailwind CSS** v4, configured CSS-first in `app/assets/css/`. There is no `tailwind.config.js`.
+- **Vitest** for unit and component tests, **Lighthouse** for automated accessibility audits of the built site.
+- **Azure Static Web Apps** hosting via the Nitro `azure` preset, Node.js 22.
+
+Nuxt and Tailwind CSS SHOULD be kept at their latest stable versions. `package.json` states the versions in use; follow the official documentation of exactly these versions rather than memory, because Nuxt 4 and Tailwind CSS 4 differ substantially from their predecessors. Add a dependency only if Nuxt, Vue or the web platform cannot reasonably do the job.
+
+## Commands
+
+| Purpose                                                          | Command                                       |
+| ---------------------------------------------------------------- | --------------------------------------------- |
+| Install dependencies                                             | `npm ci`                                      |
+| Start the development server on http://localhost:3000            | `npm run dev`                                 |
+| Run unit and component tests (fast, for the TDD cycle)           | `npx vitest run --exclude "**/*.e2e.spec.ts"` |
+| Run a single test file                                           | `npx vitest run <path>`                       |
+| Build for production (prerenders all routes to `.output/public`) | `npm run build`                               |
+| Run all tests, including the Lighthouse audit of the built site  | `npm run build && npm test`                   |
+| Serve the built site in the Azure Static Web Apps emulator       | `npm run swa`                                 |
+| Format files                                                     | `npx prettier --write <files>`                |
+
+`npm test` starts the emulator on port 3000, so stop the development server first. It needs Chromium (`CHROME_PATH`) and the Azure Functions Core Tools; the devcontainer provides both.
+
+**Known gaps in the tooling:**
+
+- Vitest cannot test Vue components yet: `vitest.config.ts` includes neither the Vue plugin nor the Nuxt test environment of `@nuxt/test-utils`.
+- Linting and type checking are not set up: `eslint.config.mjs` imports packages that are not installed, and there are no `lint` or `typecheck` scripts.
+
+If one of these gaps blocks a task, tell the requester and propose fixing it as a separate change instead of working around it.
+
+## Project structure
+
+```text
+app/
+  pages/                    Routes (file-based routing)
+  layouts/default/          Default layout: skip link, header, main content, footer
+  components/
+    layout/                 Layout patterns: BaseLayout, Header, Footer, Main, Content, BlueBar, …
+    content/<area>/         Content sections of one page or area (home, knowledge-base/…)
+    content/common/         Content sections shared by several pages, e.g. MembershipBanner
+  assets/css/               main.css (entry) imports base.css (Tailwind, theme variables, base
+                            styles), utilities.css (custom utilities) and global.css (element styles)
+  assets/images/<area>/     Images, grouped like the content components
+  navigation.ts             Entries of the primary navigation
+  __tests__/accessibility/  Lighthouse audit of all routes
+public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
+nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
+.github/workflows/          CI/CD: build, test and deploy to Azure
+```
+
+Tests live in `__tests__` folders next to the code they test. `.output/`, `.nuxt/` and `staticwebapp.config.json` are generated by the build and MUST NOT be edited; configure routes and redirects in `nuxt.config.ts`.
+
+## Accessibility
+
+The website MUST be accessible and conform to WCAG 2.2 at a high level:
+
+- **Level AA is the minimum** for every page, component and state. **Level AAA** success criteria SHOULD be met wherever feasible, e.g. a contrast of at least 7:1 (1.4.6), link purpose from the link text alone (2.4.9), targets of at least 44 × 44 CSS pixels (2.5.5) and an easily understandable reading level (3.1.5).
+- Use semantic HTML first and ARIA only where HTML has no native means. Links (`<a>`, `<NuxtLink>`) navigate, buttons (`<button>`) trigger actions; never swap their roles.
+- Keep the page structure intact: the skip link in `BaseLayout.vue`, exactly one `<main>`, labelled landmarks such as `<nav aria-label="…">`, exactly one `<h1>` per page and heading levels without gaps.
+- Every page MUST have its own descriptive title (`useHead` or `useSeoMeta`), e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`.
+- Everything MUST be operable with the keyboard alone, in a logical focus order and with a clearly visible focus indicator that is not hidden by other content.
+- Informative images need a German text alternative; decorative images get `alt=""` or are CSS backgrounds.
+- Content MUST reflow without horizontal scrolling at a width of 320 CSS pixels (400 % zoom) and MUST stay usable with increased text spacing. Use relative units.
+- Motion animations MUST stop when the user prefers reduced motion (`motion-safe:` and `motion-reduce:` variants).
+- Links to files SHOULD state format and size, e.g. "Mitgliedsantrag (PDF, 120 KB)".
+- Automated audits find only part of all barriers. UI changes additionally need manual checks: keyboard only, 400 % zoom, dark mode, print preview, disabled JavaScript and, where possible, a screen reader.
+
+## Rendering and hosting
+
+- **Server-side rendering is essential**, because text browsers and braille readers depend on complete HTML. All routes are prerendered at build time (`nitro.routeRules` in `nuxt.config.ts`).
+  - Every page MUST be complete and usable without JavaScript; JavaScript MAY only enhance it. Content inside `<ClientOnly>` or loaded in the browser MUST NOT be essential.
+  - Server-side rendering MUST NOT be disabled. Check the prerendered HTML in `.output/public/<route>/index.html` after `npm run build`.
+- The website is hosted on **Azure Static Web Apps** at the lowest possible cost. Prefer work at build time over work at request time; additional Azure resources or paid plans need the requester's agreement.
+- **This project contains no server-side business logic**, such as API routes or server middleware in `server/`; that belongs in separate API projects. If a task needs server-side logic, e.g. a contact form or an online membership application, stop and design the solution together with the requester (API project, interface, data protection, costs) before implementing anything.
+
+## Test-driven development
+
+Everything MUST be tested, and the tests come first:
+
+1. Write a test that describes the intended behavior, run it and see it fail for the expected reason.
+2. Write the simplest implementation that makes it pass.
+3. Refactor while all tests stay green.
+
+- Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests, `<topic>.e2e.spec.ts` for tests against the built site.
+- Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
+- Logic such as composables and utilities is tested in all branches.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/accessibility/lighthouse.e2e.spec.ts`, and its Lighthouse accessibility score MUST be 100.
+- Test code follows the same rules as production code.
+
+## Architecture and code
+
+### Structure
+
+- Every module, file, component, class, method and function MUST have **exactly one responsibility** at its level of abstraction. If describing it needs an "and", split it.
+- Everything MUST be kept small and simple.
+- Recurring design and layout patterns SHOULD be extracted into reusable components. Before writing markup or styles, look for a component to reuse or extend. Layout patterns go into `app/components/layout/`, other reusable design patterns (e.g. quotation, card, call to action) into `app/components/patterns/`.
+- Pages compose components and set page metadata such as the title; they contain no styles and no content of their own.
+- Use TypeScript everywhere (`<script setup lang="ts">` in components). Avoid `any`; use precise types or `unknown`.
+
+### Names and comments
+
+- Names MUST state clearly what something is and what it is for, e.g. `MembershipBanner` or `waitForServer`. Avoid unclear abbreviations and generic names such as `data`, `info` or `helper`.
+- Code MUST be readable without comments. **Inline comments are not allowed**, neither in TypeScript nor in templates or CSS. Directives that tools require in comment form, e.g. `/// <reference … />`, are exempt.
+- **Every module, component, class, interface, type, function, method, property, field and constant MUST have a doc comment** (`/** … */`), whether exported or not, including `private` and `protected` members and test code.
+- Doc comments describe purpose and contract: what something is, what it is for, its parameters, return value and errors (`@param`, `@returns`, `@throws`). They do not describe how it works.
+- TypeScript files start with a module doc comment (`@module`).
+- Every Vue component has a `<script setup lang="ts">` block that starts with the component's doc comment. Declare props, emits and slots with `defineProps`, `defineEmits` and `defineSlots`, and document every member.
+
+### Styling
+
+- Templates use only **domain, business and semantic class names** that say what an element is (`membership-banner`, `quotation`), not what it looks like.
+- **Tailwind utility classes MUST NOT appear in templates.** They are used only with `@apply` inside the semantic classes.
+- Component styles live in the component's `<style scoped>` block, which starts with `@reference` to `app/assets/css/main.css` (relative path).
+- Site-wide styles of plain HTML elements belong in `global.css`, custom utilities (`@utility`) in `utilities.css` and theme variables in `base.css`.
+- Every component MUST work in light mode, dark mode (`dark:`, following `prefers-color-scheme`) and print (`print:`).
+
+Example `app/components/patterns/Quotation.vue`:
+
+```vue
+<script setup lang="ts">
+/**
+ * Quotation with its source, e.g. a statement by an organization of persons with disabilities.
+ */
+defineProps<{
+  /** Person or organization the quotation is attributed to. */
+  source: string
+}>()
+
+defineSlots<{
+  /** The quoted text. */
+  default(): unknown
+}>()
+</script>
+
+<template>
+  <figure class="quotation">
+    <blockquote>
+      <slot />
+    </blockquote>
+    <figcaption>{{ source }}</figcaption>
+  </figure>
+</template>
+
+<style scoped>
+@reference "../../assets/css/main.css";
+
+.quotation {
+  @apply flex flex-col gap-5 p-7 border border-sky-700;
+  @apply dark:border-white;
+  @apply print:block print:p-0;
+}
+</style>
+```
+
+### Formatting
+
+Prettier (`.prettierrc.json`: no semicolons, single quotes, 100 characters per line) and `.editorconfig` (UTF-8, two spaces) define the format. Format every changed file.
+
+## Legal requirements
+
+EU and German law apply, among others:
+
+- **BGB** (Bürgerliches Gesetzbuch): association law, e.g. representation of the association by its board (§ 26 BGB), and contract law, e.g. for memberships.
+- **DDG** (Digitale-Dienste-Gesetz): provider identification ("Impressum", § 5 DDG) that is easily recognizable, directly accessible and permanently available.
+- **TDDDG** (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz): storing or reading information on the visitor's device, e.g. cookies or local storage, requires consent unless it is strictly necessary (§ 25 TDDDG).
+- **DSGVO** (Datenschutz-Grundverordnung, GDPR): every processing of personal data, including the visitor's IP address, needs a legal basis and follows data minimization and privacy by design and by default.
+- **BITV 2.0** (Barrierefreie-Informationstechnik-Verordnung): accessibility based on EN 301 549 and WCAG, an accessibility statement ("Erklärung zur Barrierefreiheit") with a feedback mechanism, and explanations in Leichte Sprache and Deutsche Gebärdensprache.
+- **BFSG** (Barrierefreiheitsstärkungsgesetz): the German implementation of the European Accessibility Act, with accessibility requirements for products and services since 28 June 2025.
+- **UrhG** (Urheberrechtsgesetz): images, texts, quotations and fonts need a license or a legal permission, such as the right to quote, and a source.
+
+Rules that follow from this:
+
+- Resources MUST NOT be loaded from third-party servers at runtime: no fonts, scripts, styles, images, videos, maps, iframes, analytics or social media widgets. Host them on this website instead; `@nuxt/fonts` already does this for fonts.
+- Cookies, local storage, tracking, analytics and any processing of personal data, e.g. through forms, MUST NOT be added without the requester's explicit approval. They also require an updated privacy notice ("Datenschutzerklärung").
+- Legally required information, currently the provider identification in `app/components/layout/Footer.vue`, MUST stay reachable from every page.
+- Agents MUST NOT write or change legal texts (Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit) on their own; their content is provided or approved by the association.
+- Agents do not give legal advice. If a change may have legal implications, point them out and let the requester decide.
+
+## Definition of done
+
+A task is done when:
+
+- [ ] the tests were written first and all unit and component tests pass,
+- [ ] `npm run build` succeeds and, for UI changes, `npm test` passes,
+- [ ] UI changes were checked manually as described under Accessibility, or the requester was told which checks are still open,
+- [ ] every declaration has a doc comment, and there are no inline comments and no Tailwind utility classes in templates,
+- [ ] all changed files are formatted with Prettier,
+- [ ] no third-party requests, cookies, storage or processing of personal data were added without approval,
+- [ ] German texts are correct and easy to understand, with special characters in markup written as HTML entities.
+
+## Git and deployment
+
+- `dev` is the main branch. Every push to `dev` builds, tests and deploys the website to Azure; pull requests into `dev` get a preview environment.
+- **Agents MUST NOT commit to `dev`**, merges included. Bigger tasks that need commits are done on a separate feature branch, e.g. `feature/page-titles`, which reaches `dev` only through a pull request. Smaller changes stay uncommitted for the requester to review.
+- Push branches and open pull requests only when asked.
+- Commit messages are one English sentence in the past tense ending with a period, e.g. `Added telephone number.`
+- Never commit secrets or generated files.
+
+## About this file
+
+- `AGENTS.md` is the single source of instructions for all AI agents. Tool-specific instruction files, e.g. `CLAUDE.md` or `.github/copilot-instructions.md`, MUST NOT duplicate it; if one is needed, it only refers to this file, e.g. a `CLAUDE.md` containing `@AGENTS.md`.
+- Keep this file current: a change to conventions, commands or structure updates this file in the same commit.
