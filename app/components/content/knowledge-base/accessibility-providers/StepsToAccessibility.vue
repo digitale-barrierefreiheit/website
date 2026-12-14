@@ -76,23 +76,23 @@ import Content from '@/components/layout/Content.vue'
 }
 
 h2 {
-  @apply my-5 text-5xl;
+  @apply my-5 text-3xl sm:text-5xl;
   @apply print:text-2xl;
 }
 
 dl {
-  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 flex-wrap gap-5 [counter-reset:_step];
+  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 flex-wrap gap-5 [counter-reset:_step];
   @apply print:block;
 }
 
 dl > div {
-  @apply flex flex-col gap-5 w-full p-7 bg-sky-700 [counter-increment:_step];
-  @apply print:block print:gap-0 print:p-0;
+  @apply flex flex-col gap-5 w-full m-0 p-7 bg-sky-700 [counter-increment:_step];
+  @apply print:block print:gap-0 print:p-0 print:mb-2;
 }
 
 dl > div > dt {
   @apply before:block before:content-[counter(step,_decimal-leading-zero)] before:mb-5 before:text-sm before:font-mono;
-  @apply text-4xl leading-normal;
+  @apply text-xl sm:text-2xl md:text-3xl xl:text-4xl leading-normal;
   @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
 }
 

@@ -39,6 +39,11 @@ coverage
 /cypress/videos/
 /cypress/screenshots/
 test-results.xml
+junit/
+test-results/
+playwright-report/
+blob-report/
+.vitest/
 
 # Editor directories and files
 .vscode/*

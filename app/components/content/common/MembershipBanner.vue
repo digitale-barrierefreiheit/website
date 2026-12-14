@@ -32,7 +32,7 @@ p {
 }
 
 strong {
-  @apply text-5xl leading-relaxed;
+  @apply text-3xl sm:text-5xl leading-relaxed;
 }
 
 .button {

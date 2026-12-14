@@ -128,17 +128,17 @@ header {
 }
 
 h2 {
-  @apply py-10 w-full text-5xl font-extrabold leading-normal;
+  @apply py-10 w-full text-3xl sm:text-5xl font-extrabold leading-normal;
   @apply print:text-4xl;
 }
 
 div.content-grid {
-  @apply my-25 grid grid-cols-2 md:grid-cols-3 gap-10;
+  @apply my-25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10;
   @apply print:m-0 print:block;
 }
 
 div.content-grid aside {
-  @apply col-span-2 md:col-span-1 content-center justify-center align-middle;
+  @apply sm:col-span-2 lg:col-span-1 content-center justify-center align-middle;
   @apply print:hidden;
 }
 
@@ -147,7 +147,7 @@ div.content-grid aside img {
 }
 
 div.content-grid > div {
-  @apply col-span-2 grid grid-cols-subgrid;
+  @apply sm:col-span-2 grid grid-cols-subgrid;
 }
 
 div.content-grid h3 {

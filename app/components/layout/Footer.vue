@@ -51,7 +51,7 @@ footer {
 }
 
 footer > div {
-  @apply container screen-centered px-9 flex;
+  @apply container screen-centered px-9 flex flex-wrap;
 }
 
 footer > div > * {

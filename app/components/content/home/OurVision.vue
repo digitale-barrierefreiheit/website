@@ -58,7 +58,7 @@ import Content from '~/components/layout/Content.vue'
 }
 
 .our-vision header h2 {
-  @apply flex-shrink-0 self-start text-6xl font-bold my-5;
+  @apply flex-shrink-0 self-start text-3xl sm:text-6xl font-bold my-5;
   @apply print:text-4xl;
 }
 
@@ -74,8 +74,8 @@ import Content from '~/components/layout/Content.vue'
 
 .our-vision dl > div {
   @apply p-9 bg-sky-900 dark:bg-sky-950 text-white m-0;
-  @apply sm:max-w-1/2 md:max-w-1/3 lg:max-w-1/4;
-  @apply sm:border-b-1 sm:border-b-white md:border-b-0;
+  @apply sm:max-w-1/2 xl:max-w-1/4;
+  @apply sm:border-b-1 sm:border-b-white xl:border-b-0;
   @apply print:max-w-full print:w-auto print:border-0 print:text-black print:p-0 print:pt-5 print:bg-transparent;
 }
 

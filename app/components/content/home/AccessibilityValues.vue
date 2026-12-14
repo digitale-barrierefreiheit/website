@@ -53,7 +53,7 @@ import Content from '@/components/layout/Content.vue'
 }
 
 header h2 {
-  @apply text-6xl font-bold mb-10;
+  @apply text-3xl sm:text-6xl font-bold mb-10;
   @apply print:text-4xl print:mb-5;
 }
 

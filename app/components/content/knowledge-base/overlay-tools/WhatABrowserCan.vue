@@ -65,19 +65,19 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 .what-a-browser-can {
-  @apply my-15 grid grid-cols-2 gap-15;
+  @apply my-15 grid grid-cols-1 xl:grid-cols-2 gap-15;
 }
 
 h2 {
-  @apply text-6xl leading-normal font-bold mb-5;
+  @apply text-3xl sm:text-6xl leading-normal font-bold mb-5;
 }
 
 .browser-features {
-  @apply grid grid-cols-2 gap-5;
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-x-15 gap-y-5;
 }
 
 .browser-features > div {
-  @apply flex flex-col p-7;
+  @apply flex flex-col py-7;
 }
 
 .browser-features > div > h3 {
