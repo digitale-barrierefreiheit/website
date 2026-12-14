@@ -49,18 +49,17 @@ import Content from '@/components/layout/Content.vue'
 }
 
 header {
-  @apply my-15 border-b-1 border-b-black;
+  @apply my-15 border-b-1 border-b-(--color-border);
   @apply print:border-0 print:my-0;
 }
 
 h1 {
-  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2 text-2xl sm:text-5xl font-extrabold leading-normal;
-  @apply print:text-4xl print:py-5;
+  @apply py-10 w-full md:w-3/4 lg:w-5/9 xl:w-1/2;
+  @apply print:py-5;
 }
 
 strong {
-  @apply text-2xl;
-  @apply print:text-xl;
+  @apply text-lg sm:text-xl;
 }
 
 div.right-aligned {

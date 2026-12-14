@@ -41,22 +41,16 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
 @reference "../../../assets/css/main.css";
 
 .what-drives-us {
-  @apply py-25;
+  @apply py-section;
   @apply print:p-0;
 }
 
 .what-drives-us header h2 {
-  @apply text-3xl sm:text-6xl font-bold my-5;
-  @apply print:text-4xl;
+  @apply my-5;
 }
 
 .what-drives-us header strong {
-  @apply text-2xl font-bold my-5;
-  @apply print:text-lg;
-}
-
-.what-drives-us .content p {
-  @apply my-5 leading-loose;
+  @apply block my-5 text-lg sm:text-xl font-semibold;
 }
 
 .what-drives-us .content em {

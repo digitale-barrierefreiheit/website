@@ -1,3 +1,14 @@
+<script setup lang="ts">
+/**
+ * Section of the page content, centered on wide screens and kept off the edges of the screen by
+ * the gutter of the layout grid.
+ */
+defineSlots<{
+  /** Content of the section. */
+  default(): unknown
+}>()
+</script>
+
 <template>
   <section class="content">
     <slot></slot>
@@ -8,6 +19,6 @@
 @reference "../../assets/css/main.css";
 
 .content {
-  @apply screen-centered px-9 dark:text-white;
+  @apply screen-centered px-gutter;
 }
 </style>

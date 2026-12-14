@@ -67,16 +67,19 @@ app/
     layout/                 Layout patterns: BaseLayout, Header, Footer, Main, Content, BlueBar, …
     content/<area>/         Content sections of one page or area (home, knowledge-base/…)
     content/common/         Content sections shared by several pages, e.g. MembershipBanner
-  assets/css/               main.css (entry) imports base.css (Tailwind, theme variables, base
-                            styles), utilities.css (custom utilities) and global.css (element styles)
+  assets/css/               main.css (entry) imports base.css (Tailwind, dark variant, theme
+                            variables, color roles, base styles), utilities.css (custom utilities)
+                            and global.css (element styles, e.g. type scale and focus indicator)
   assets/images/<area>/     Images, grouped like the content components
   navigation.ts             Entries of the primary navigation
   __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
-  __tests__/images.ts       Shared end-to-end assertion that an image has loaded
-  __tests__/accessibility/  WCAG, page title, reflow, word-break and reduced-motion tests of all
-                            routes; target-size.ts: shared end-to-end assertion of the 44 × 44 CSS
-                            pixel target size; contrast.ts: shared measurement of the contrast of
-                            text over images
+  __tests__/images.ts       Shared end-to-end assertion that an image has loaded and loading of all
+                            images of a page
+  __tests__/accessibility/  WCAG, page title, reflow, word-break, reduced-motion, text-size,
+                            heading-size, focus-appearance and print-contrast tests of all routes;
+                            target-size.ts: shared end-to-end assertion of the 44 × 44 CSS pixel
+                            target size; contrast.ts: shared measurement of the contrast of text
+                            over images
   __tests__/privacy/        Test that no route loads resources from third-party servers
   __tests__/performance/    Test that no route loads more than its page weight budget
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
@@ -125,7 +128,7 @@ Everything MUST be tested, and the tests come first:
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A and AA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for a page weight of at most 1 MB and for requests to third-party servers. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge, for a page weight of at most 1 MB and for requests to third-party servers. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
@@ -153,7 +156,11 @@ Everything MUST be tested, and the tests come first:
 - **Tailwind utility classes MUST NOT appear in templates.** They are used only with `@apply` inside the semantic classes.
 - Component styles live in the component's `<style scoped>` block, which starts with `@reference` to `app/assets/css/main.css` (relative path).
 - Site-wide styles of plain HTML elements belong in `global.css`, custom utilities (`@utility`) in `utilities.css` and theme variables in `base.css`.
-- Every component MUST work in light mode, dark mode (`dark:`, following `prefers-color-scheme`) and print (`print:`).
+- Colors come from the theme variables in `base.css`: the brand colors `--color-brand-*`, taken from the logo, e.g. `bg-brand-navy`, and the color roles `--color-background`, `--color-text`, `--color-border`, `--color-link` and `--color-link-hover`, which follow the color scheme. A surface with a background of its own sets `--color-link` and `--color-link-hover` for the links on it, as `BlueBar.vue` does.
+- Spacing that structures the page uses the spacing tokens of `base.css`, which grow on wider screens: `gutter` for the side margins of the content (`px-gutter`), `section` between sections (`py-section`) and `card` inside cards and tiles (`p-card`).
+- Font sizes are set in rem, so that text grows with the font size set in the browser; no text is smaller than 1rem. Headings get their sizes from the type scale in `global.css`; components SHOULD NOT change them.
+- The focus indicator is defined once in `global.css` (`:focus-visible`): an anthracite outline with a yellow halo, visible on every background. Components MUST NOT remove or restyle it.
+- Every component MUST work in light mode, dark mode (`dark:`, which follows `prefers-color-scheme` on screens only) and print (`print:`, which builds on the light mode).
 - Words stay whole at every screen width: no automatic hyphenation (`hyphens: auto`). Where a long word does not fit, give it room with fewer columns or a smaller font size at that breakpoint; `overflow-wrap: break-word` on `body` is only the last resort against horizontal scrolling.
 
 Example `app/components/patterns/Quotation.vue`:
@@ -187,8 +194,8 @@ defineSlots<{
 @reference "../../assets/css/main.css";
 
 .quotation {
-  @apply flex flex-col gap-5 p-7 border border-sky-700;
-  @apply dark:border-white;
+  @apply flex flex-col gap-5 p-card border border-brand-blue;
+  @apply dark:border-brand-blue-light;
   @apply print:block print:p-0;
 }
 </style>

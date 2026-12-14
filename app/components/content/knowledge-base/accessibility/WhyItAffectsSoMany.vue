@@ -123,17 +123,16 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-black;
+  @apply my-15 border-b-1 border-b-(--color-border);
   @apply print:border-0 print:m-0;
 }
 
 h2 {
-  @apply py-10 w-full text-3xl sm:text-5xl font-extrabold leading-normal;
-  @apply print:text-4xl;
+  @apply py-10 w-full;
 }
 
 div.content-grid {
-  @apply my-25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10;
+  @apply my-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10;
   @apply print:m-0 print:block;
 }
 
@@ -151,8 +150,8 @@ div.content-grid > div {
 }
 
 div.content-grid h3 {
-  @apply text-3xl font-bold after:content-['_'] after:block after:bg-sky-800 after:w-15 after:h-1 after:mt-7;
-  @apply print:text-2xl print:after:hidden;
+  @apply after:content-['_'] after:block after:bg-brand-blue after:w-15 after:h-1 after:mt-7;
+  @apply print:after:hidden;
 }
 
 div.content-grid p {

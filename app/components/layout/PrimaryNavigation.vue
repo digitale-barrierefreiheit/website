@@ -140,7 +140,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 
 .menu-button {
   @apply hidden items-center gap-1.5 min-h-11 min-w-11 px-2 border-2 border-transparent;
-  @apply font-semibold text-sky-900 dark:text-white cursor-pointer;
+  @apply font-semibold text-brand-navy dark:text-white cursor-pointer;
 }
 
 .menu-icon {
@@ -153,7 +153,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 }
 
 .navigation-links a {
-  @apply flex items-center min-h-11 min-w-11 px-3 no-underline text-sky-900 dark:text-white;
+  @apply flex items-center min-h-11 min-w-11 px-3 no-underline text-brand-navy dark:text-white;
   @apply hover:underline;
 }
 
@@ -162,8 +162,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 }
 
 .navigation-links .call-to-action a {
-  @apply px-4 border-2 border-transparent bg-sky-900 text-white;
-  @apply dark:bg-sky-950 dark:border-white;
+  @apply px-4 border-2 border-transparent bg-brand-navy text-white;
+  @apply dark:bg-brand-navy-dark dark:border-white;
 }
 
 @media (scripting: enabled) {
@@ -177,8 +177,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 
   .navigation-links {
     @apply max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-stretch;
-    @apply max-lg:gap-1 max-lg:px-5 max-lg:py-3 max-lg:border-t max-lg:border-gray-200;
-    @apply max-lg:bg-white max-lg:dark:bg-gray-900 max-lg:dark:border-gray-700 max-lg:shadow-lg;
+    @apply max-lg:gap-1 max-lg:px-gutter max-lg:py-3 max-lg:border-t max-lg:border-brand-gray;
+    @apply max-lg:bg-white max-lg:dark:bg-brand-anthracite-dark max-lg:dark:border-brand-anthracite;
+    @apply max-lg:shadow-lg;
   }
 }
 </style>

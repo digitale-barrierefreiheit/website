@@ -285,11 +285,7 @@ const tableHeadingId = useId()
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply mt-15 mb-10;
-}
-
-header h2 {
-  @apply text-3xl sm:text-4xl font-bold;
+  @apply mt-section mb-10;
 }
 
 h3 {
@@ -302,11 +298,13 @@ table td {
 }
 
 table th {
-  @apply bg-sky-700;
+  @apply bg-brand-blue-dark;
+  @apply print:bg-gray-300;
 }
 
 table thead th {
-  @apply bg-sky-900;
+  @apply bg-brand-navy;
+  @apply print:bg-gray-400;
 }
 
 table thead th.criterion {
@@ -322,10 +320,10 @@ table tbody th {
 }
 
 .comparison {
-  @apply overflow-x-auto;
+  @apply overflow-x-auto mb-section;
 }
 
 dt a {
-  @apply font-bold text-gray-900 no-underline dark:text-white;
+  @apply font-bold text-inherit no-underline;
 }
 </style>

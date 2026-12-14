@@ -21,16 +21,17 @@
 }
 
 .intro header {
-  @apply screen-centered flex flex-col-reverse gap-4 pl-9 pt-9;
+  @apply screen-centered flex flex-col-reverse gap-4 px-gutter pt-9;
 }
 
 .intro header h1 {
-  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed text-sky-800 text-halo-white;
+  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-normal md:leading-relaxed;
+  @apply text-brand-blue-dark text-halo-white;
   @apply dark:text-white dark:text-halo-black;
 }
 
 .intro header .subtitle {
-  @apply text-2xl font-bold text-sky-800 text-halo-white;
+  @apply m-0 text-2xl font-bold text-brand-blue-dark text-halo-white;
   @apply dark:text-white dark:text-halo-black;
 }
 </style>

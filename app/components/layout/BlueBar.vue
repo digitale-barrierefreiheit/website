@@ -1,3 +1,14 @@
+<script setup lang="ts">
+/**
+ * Band in the blue of the association across the whole width of the screen, which highlights its
+ * content. Text and links in it are white.
+ */
+defineSlots<{
+  /** Content of the band. */
+  default(): unknown
+}>()
+</script>
+
 <template>
   <div class="blue-bar">
     <slot></slot>
@@ -8,12 +19,15 @@
 @reference "../../assets/css/main.css";
 
 .blue-bar {
-  @apply bg-sky-900 dark:bg-sky-950 text-white;
+  @apply bg-brand-navy text-white;
+  @apply dark:bg-brand-navy-dark;
   @apply print:bg-transparent print:text-black;
-}
+  --color-link: var(--color-white);
+  --color-link-hover: var(--color-white);
 
-.blue-bar a,
-.blue-bar ul li a {
-  @apply text-sky-300 hover:text-sky-200;
+  @variant print {
+    --color-link: currentColor;
+    --color-link-hover: currentColor;
+  }
 }
 </style>

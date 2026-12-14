@@ -17,11 +17,11 @@
 }
 
 header {
-  @apply screen-centered px-9;
+  @apply screen-centered px-gutter;
 }
 
 h1 {
-  @apply pt-10 text-white text-outline-3-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-bold;
-  @apply print:p-0 print:text-no-outline print:text-6xl print:text-black;
+  @apply pt-10 text-white text-outline-3-black;
+  @apply print:p-0 print:text-no-outline print:text-black;
 }
 </style>

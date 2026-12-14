@@ -65,11 +65,11 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 .what-a-browser-can {
-  @apply my-15 grid grid-cols-1 xl:grid-cols-2 gap-15;
+  @apply py-section grid grid-cols-1 xl:grid-cols-2 gap-15;
 }
 
 h2 {
-  @apply text-3xl sm:text-6xl leading-normal font-bold mb-5;
+  @apply mb-5;
 }
 
 .browser-features {
@@ -81,11 +81,13 @@ h2 {
 }
 
 .browser-features > div > h3 {
-  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5 border-0;
-  @apply text-2xl font-bold mb-2;
+  @apply before:block before:content-[''] before:size-7 before:mb-5 border-0;
+  @apply before:bg-current before:mask-contain before:mask-no-repeat before:mask-top-left;
+  @apply before:forced-color-adjust-none;
+  @apply mb-2;
 }
 
 .browser-features > div > h3::before {
-  background-image: url('@/assets/images/kb/overlay-tools/check.svg');
+  mask-image: url('@/assets/images/kb/overlay-tools/check.svg');
 }
 </style>

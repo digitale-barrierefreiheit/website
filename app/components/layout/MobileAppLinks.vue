@@ -57,7 +57,6 @@ import googlePlayBadge from '~/assets/images/google-play-badge_de.png'
 
 .mobile-app-links a {
   @apply block rounded-lg;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
 }
 
 .mobile-app-links img {

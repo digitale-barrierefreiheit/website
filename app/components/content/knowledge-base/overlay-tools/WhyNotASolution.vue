@@ -67,27 +67,27 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply pt-15 pb-10 text-center;
+  @apply pt-section pb-10 text-center;
   @apply print:py-0 print:text-left;
 }
 
 header h2 {
-  @apply mx-auto text-3xl sm:text-6xl leading-normal font-bold;
+  @apply mx-auto;
 }
 
 dl {
-  @apply m-0 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 flex-wrap gap-5;
+  @apply m-0 pb-section grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 flex-wrap gap-5;
   @apply print:block;
 }
 
 dl > div {
-  @apply m-0 flex flex-col gap-5 w-full p-7 bg-sky-700;
-  @apply print:block print:gap-0 print:p-0;
+  @apply m-0 flex flex-col gap-5 w-full p-card bg-brand-blue-dark dark:bg-brand-navy;
+  @apply print:block print:gap-0 print:p-0 print:bg-transparent;
 }
 
 dl > div > dt {
   @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5;
-  @apply m-0 text-lg leading-normal;
+  @apply m-0 text-xl font-bold leading-snug;
   @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
 }
 

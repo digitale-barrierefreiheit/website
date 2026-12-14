@@ -51,11 +51,11 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply text-center pt-15 pb-10;
+  @apply text-center pt-section pb-10;
 }
 
 header h2 {
-  @apply text-3xl sm:text-6xl leading-normal font-bold mb-5;
+  @apply mb-5;
 }
 
 .quotes {
@@ -64,16 +64,18 @@ header h2 {
 }
 
 .quotes figure {
-  @apply flex flex-col gap-5 w-full p-7 border-1 border-sky-700;
+  @apply flex flex-col gap-5 w-full p-card border-1 border-brand-blue;
   @apply print:block print:gap-0 print:p-0;
 }
 
 .quotes figure > blockquote {
-  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5 border-0;
+  @apply before:block before:content-[''] before:size-7 before:mb-5 border-0;
+  @apply before:bg-current before:mask-contain before:mask-no-repeat before:mask-top-left;
+  @apply before:forced-color-adjust-none;
   @apply text-lg leading-relaxed;
 }
 
 .quotes figure > blockquote::before {
-  background-image: url('@/assets/images/kb/overlay-tools/quote.svg');
+  mask-image: url('@/assets/images/kb/overlay-tools/quote.svg');
 }
 </style>

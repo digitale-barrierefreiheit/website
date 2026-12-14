@@ -59,7 +59,6 @@ import youTubeLogo from '~/assets/images/youtube-logo_red.png'
 .social-media-links a {
   @apply inline-flex items-center gap-3 min-h-11 px-1 rounded-sm text-base text-white;
   @apply hover:decoration-2;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
 }
 
 .social-media-links img {
