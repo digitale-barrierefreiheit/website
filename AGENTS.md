@@ -73,8 +73,9 @@ app/
   navigation.ts             Entries of the primary navigation
   __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
   __tests__/images.ts       Shared end-to-end assertion that an image has loaded
-  __tests__/accessibility/  WCAG, reflow and word-break tests of all routes; target-size.ts: shared
-                            end-to-end assertion of the 44 × 44 CSS pixel target size
+  __tests__/accessibility/  WCAG, page title, reflow and word-break tests of all routes;
+                            target-size.ts: shared end-to-end assertion of the 44 × 44 CSS pixel
+                            target size
   __tests__/privacy/        Test that no route loads resources from third-party servers
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
                             styles
@@ -122,7 +123,7 @@ Everything MUST be tested, and the tests come first:
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A and AA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for horizontal scrolling at 320 CSS pixels, for words broken apart at the narrowest width of every breakpoint and for requests to third-party servers. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A and AA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for words broken apart at the narrowest width of every breakpoint and for requests to third-party servers. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
