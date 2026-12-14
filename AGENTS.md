@@ -72,7 +72,9 @@ app/
   assets/images/<area>/     Images, grouped like the content components
   navigation.ts             Entries of the primary navigation
   __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
-  __tests__/accessibility/  WCAG, reflow and word-break tests of all routes
+  __tests__/images.ts       Shared end-to-end assertion that an image has loaded
+  __tests__/accessibility/  WCAG, reflow and word-break tests of all routes; target-size.ts: shared
+                            end-to-end assertion of the 44 × 44 CSS pixel target size
   __tests__/privacy/        Test that no route loads resources from third-party servers
 public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)

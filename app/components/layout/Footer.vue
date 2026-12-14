@@ -1,5 +1,18 @@
+<script setup lang="ts">
+/**
+ * Footer of every page: the channels of the association, such as its app and its social media
+ * profiles, above its provider identification.
+ */
+import MobileAppLinks from '~/components/layout/MobileAppLinks.vue'
+import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
+</script>
+
 <template>
   <footer>
+    <div class="channels">
+      <MobileAppLinks />
+      <SocialMediaLinks />
+    </div>
     <div>
       <div>
         <address>
@@ -56,6 +69,10 @@ footer > div {
 
 footer > div > * {
   @apply m-3;
+}
+
+footer > .channels {
+  @apply py-3 gap-x-12 border-b border-gray-700;
 }
 
 footer a {
