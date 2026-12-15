@@ -31,12 +31,14 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
       f&uuml;r alle, die sich f&uuml;r eine faire, inklusive digitale Zukunft einsetzen
       m&ouml;chten.
     </p>
-    <aside>
-      <img
-        src="@/assets/images/home/inklusion.webp"
-        alt="Symbolbild: Zwei H&auml;nde umfassen bunte Spielsteine, die Menschen symbolisieren."
-      />
-    </aside>
+    <template #aside>
+      <div class="what-drives-us-image">
+        <img
+          src="@/assets/images/home/inklusion.webp"
+          alt="Symbolbild: Zwei H&auml;nde umfassen bunte Spielsteine, die Menschen symbolisieren."
+        />
+      </div>
+    </template>
   </ContentWithRightAside>
 </template>
 
@@ -60,7 +62,7 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
   @apply font-bold not-italic;
 }
 
-.what-drives-us aside {
+.what-drives-us-image {
   @apply content-center justify-center align-middle p-5;
   @apply print:hidden;
 }

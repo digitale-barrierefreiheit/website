@@ -21,24 +21,26 @@ import Content from '@/components/layout/Content.vue'
       steigert nachweislich Umsatz und Conversion. Wer Barrieren abbaut, gewinnt Kunden und
       Zukunftsf&auml;higkeit.
     </p>
-    <aside>
-      <p>
-        <em>10<span class="decimal-point"></span>670</em>
-        kommunale Websites sind nicht barrierefrei.
-      </p>
-      <p>
-        <em>8 <abbr title="Millionen">Mio.</abbr></em>
-        Menschen in Deutschland leben mit einer Behinderung.
-      </p>
-      <p>
-        <em>16&#x202F;%</em>
-        der Bev&ouml;lkerung sto&szlig;en auf digitale Barrieren beim Amt.
-      </p>
-      <p>
-        <em>+38&#x202F;%</em>
-        Umsatzplus bei barrierefreien Onlineshops.
-      </p>
-    </aside>
+    <template #aside>
+      <div class="key-figures">
+        <p>
+          <em>10<span class="decimal-point"></span>670</em>
+          kommunale Websites sind nicht barrierefrei.
+        </p>
+        <p>
+          <em>8 <abbr title="Millionen">Mio.</abbr></em>
+          Menschen in Deutschland leben mit einer Behinderung.
+        </p>
+        <p>
+          <em>16&#x202F;%</em>
+          der Bev&ouml;lkerung sto&szlig;en auf digitale Barrieren beim Amt.
+        </p>
+        <p>
+          <em>+38&#x202F;%</em>
+          Umsatzplus bei barrierefreien Onlineshops.
+        </p>
+      </div>
+    </template>
   </ContentWithRightAside>
   <ClientOnly>
     <Content class="accessibility-images">
@@ -62,27 +64,27 @@ header h2 {
   @apply print:mb-5;
 }
 
-aside {
+.key-figures {
   @apply lg:min-w-1/2 grid grid-cols-1 sm:grid-cols-2 content-start gap-x-8 gap-y-10;
 }
 
-aside p {
+.key-figures p {
   @apply block m-0 font-semibold;
 }
 
-aside p em {
+.key-figures p em {
   @apply block text-4xl sm:text-5xl lg:text-6xl leading-none font-extrabold not-italic;
   @apply text-brand-navy dark:text-brand-blue-light text-nowrap;
 }
 
-aside p em::after {
+.key-figures p em::after {
   @apply block w-14 h-1.5 mt-4 mb-3 bg-linear-to-r from-brand-blue to-brand-yellow;
   @apply dark:from-brand-blue-light;
   @apply print:hidden;
   content: '';
 }
 
-aside p em abbr {
+.key-figures p em abbr {
   @apply font-bold no-underline;
 }
 

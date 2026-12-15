@@ -11,6 +11,12 @@ import { expect, test } from '@playwright/test'
 const ASSOCIATION_NAME = 'Digitale Barrierefreiheit e.V.'
 
 /**
+ * Name of the logo link: what the picture shows and where the link leads, so that it makes sense
+ * on its own in a list of links.
+ */
+const LOGO_LINK_NAME = 'Logo des Vereins Digitale Barrierefreiheit e.V. – Link zur Startseite'
+
+/**
  * Color schemes with the name of the logo file that the header MUST show in each of them.
  */
 const LOGO_FILES_BY_COLOR_SCHEME = [
@@ -25,6 +31,14 @@ test('the logo links to the home page with the name of the association', async (
 
   await expect(logoLink).toHaveAttribute('href', '/')
   await expect(logoLink).not.toHaveAttribute('aria-current')
+})
+
+test('the logo link names the logo and the home page as its destination', async ({ page }) => {
+  await page.goto('/kb')
+
+  const logoLink = page.getByRole('banner').getByRole('link', { name: LOGO_LINK_NAME, exact: true })
+
+  await expect(logoLink).toHaveAttribute('href', '/')
 })
 
 test('the logo marks the home page as the current page there', async ({ page }) => {

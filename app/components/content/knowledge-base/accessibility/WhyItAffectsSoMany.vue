@@ -12,12 +12,12 @@ import Content from '@/components/layout/Content.vue'
       <h2>Warum Barrierefreiheit so viele betrifft</h2>
     </header>
     <div class="content-grid">
-      <aside>
+      <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/brille.webp"
           alt="Brillenfassung mit runder Holzoptik auf gr&uuml;nlichem Untergrund &ndash; Symbol f&uuml;r visuelle Hilfsmittel."
         />
-      </aside>
+      </div>
       <div>
         <h3>Wenn Sehen zur Barriere wird</h3>
         <p>
@@ -66,18 +66,18 @@ import Content from '@/components/layout/Content.vue'
           >, der oft zu bleibenden motorischen Einschr&auml;nkungen f&uuml;hrt.
         </p>
       </div>
-      <aside>
+      <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/prothese-1-683x1024.webp"
           alt="Moderne Handprothese mit ausgestreckten Fingern, fotografiert vor grauem Hintergrund &ndash; als Symbol f&uuml;r motorische Unterst&uuml;tzung durch technische Hilfsmittel."
         />
-      </aside>
-      <aside>
+      </div>
+      <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/brain-300x200.webp"
           alt="Symbolgrafik eines Kopfes, aus dem viele geschwungene Pfeile in unterschiedliche Richtungen verlaufen &ndash; dargestellt auf grauem Hintergrund, als Sinnbild f&uuml;r kognitive Prozesse oder Herausforderungen."
         />
-      </aside>
+      </div>
       <div>
         <h3>Kognitive Barrieren im Netz verstehen</h3>
         <p>
@@ -114,12 +114,12 @@ import Content from '@/components/layout/Content.vue'
           m&uuml;ssen auch ohne Ton vollst&auml;ndig erlebbar sein.
         </p>
       </div>
-      <aside>
+      <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/audio.webp"
           alt="Wei&szlig;e In-Ear-Kopfh&ouml;rer liegen auf einem Notenblatt mit musikalischer Notation."
         />
-      </aside>
+      </div>
     </div>
   </Content>
 </template>
@@ -141,16 +141,16 @@ div.content-grid {
   @apply print:m-0 print:block;
 }
 
-div.content-grid aside {
+div.content-grid .topic-image {
   @apply sm:col-span-2 lg:col-span-1 content-center justify-center align-middle;
   @apply print:hidden;
 }
 
-div.content-grid aside img {
+div.content-grid .topic-image img {
   @apply content-center justify-center align-middle mx-auto my-auto;
 }
 
-div.content-grid > div {
+div.content-grid > div:not(.topic-image) {
   @apply sm:col-span-2 grid grid-cols-subgrid;
 }
 

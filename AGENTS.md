@@ -22,6 +22,8 @@ This repository contains the website of **Digitale Barrierefreiheit e.V.**, a Ge
   - gender-inclusive forms: `Nutzer<span class="gender-colon"></span>innen` (renders as "Nutzer:innen"),
   - thousands separators: `300<span class="decimal-point"></span>000` (renders as "300.000").
 
+  Optical separators such as these are drawn by CSS only: use the helper classes and never write the character itself. Text browsers such as Lynx ignore CSS and show "Nutzerinnen" and "300000"; this is intended.
+
 ## Tech stack
 
 - **Nuxt** with **Vue 3** single-file components and **TypeScript**.
@@ -50,7 +52,7 @@ Two major versions are held back on purpose:
 | Serve the built site in the Azure Static Web Apps emulator       | `npm run swa`                  |
 | Format files                                                     | `npx prettier --write <files>` |
 
-`npm test` runs Vitest and then Playwright. Playwright serves `.output/public` on port 4280 and stops with an error if the port is taken, so it never tests another server. It uses the Chromium at `CHROME_PATH`, which the devcontainer provides; without it, install a browser once with `npx playwright install chromium`. Only `npm run swa` needs the Azure Functions Core Tools.
+`npm test` runs Vitest and then Playwright. Playwright serves `.output/public` on port 4280 and stops with an error if the port is taken, so it never tests another server. It uses the Chromium at `CHROME_PATH`, which the devcontainer provides; without it, install a browser once with `npx playwright install chromium`. The text browser test needs Lynx, which the devcontainer and the CI workflow install; elsewhere install it with `sudo apt-get install lynx`. Only `npm run swa` needs the Azure Functions Core Tools.
 
 **Known gaps in the tooling:**
 
@@ -84,8 +86,9 @@ app/
   __tests__/file-links.ts   Shared end-to-end assertion that a link to a file states its format and
                             size
   __tests__/accessibility/  WCAG, contrast-over-backgrounds, page title, reflow, text-spacing,
-                            word-break, reduced-motion, text-size, heading-size, focus-appearance
-                            and print-contrast tests of all routes; target-size.ts: shared
+                            word-break, reduced-motion, text-size, heading-size, focus-appearance,
+                            print-contrast, text-browser, without-scripts-and-styles, landmarks and
+                            link-purpose tests of all routes; target-size.ts: shared
                             end-to-end assertion of the 44 × 44 CSS pixel target size; contrast.ts:
                             shared measurement of the contrast of text over images and gradients
   __tests__/privacy/        Test that no route loads resources from third-party servers
@@ -121,7 +124,7 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 ## Rendering and hosting
 
 - **Server-side rendering is essential**, because text browsers and braille readers depend on complete HTML. All routes are prerendered at build time (`nitro.routeRules` in `nuxt.config.ts`).
-  - Every page MUST be complete and usable without JavaScript; JavaScript MAY only enhance it. Content inside `<ClientOnly>` or loaded in the browser MUST NOT be essential.
+  - Every page MUST be complete and usable without JavaScript; JavaScript MAY only enhance it. Content inside `<ClientOnly>` or loaded in the browser MUST NOT be essential. Controls that only work with JavaScript, such as the menu button of the primary navigation, are rendered only once JavaScript runs, so that text browsers and pages whose JavaScript fails offer no control that does nothing.
   - Server-side rendering MUST NOT be disabled. Check the prerendered HTML in `.output/public/<route>/index.html` after `npm run build`.
 - The website is hosted on **Azure Static Web Apps** at the lowest possible cost. Prefer work at build time over work at request time; additional Azure resources or paid plans need the requester's agreement.
 - **This project contains no server-side business logic**, such as API routes or server middleware in `server/`; that belongs in separate API projects. If a task needs server-side logic, e.g. a contact form or an online membership application, stop and design the solution together with the requester (API project, interface, data protection, costs) before implementing anything.
@@ -137,7 +140,7 @@ Everything MUST be tested, and the tests come first:
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB and for requests to third-party servers. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content and for link texts that say nothing about their destination. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
