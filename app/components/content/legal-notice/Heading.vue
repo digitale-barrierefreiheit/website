@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Header of the legal notice: its title and a lead that says what the page tells.
+ * Header of the legal notice: its title, without a lead, because the legal notice gives only what
+ * the law requires.
  */
 import PageHeader from '~/components/layout/PageHeader.vue'
 </script>
@@ -8,6 +9,5 @@ import PageHeader from '~/components/layout/PageHeader.vue'
 <template>
   <PageHeader>
     <template #title>Impressum</template>
-    <p>Hier steht, wer diese Website anbietet und wie du uns erreichst.</p>
   </PageHeader>
 </template>

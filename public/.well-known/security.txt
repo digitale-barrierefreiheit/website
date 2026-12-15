@@ -2,4 +2,3 @@ Contact: mailto:verein@digitale-barrierefreiheit.org
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: de, en
 Canonical: https://digitale-barrierefreiheit.org/.well-known/security.txt
-Policy: https://digitale-barrierefreiheit.org/privacy-policy#security-vulnerabilities

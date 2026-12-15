@@ -9,7 +9,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { TEST_URLS } from './routes'
 
 /**
  * Path of the file in the folder of static files, from which the build copies it to the address
@@ -81,15 +80,5 @@ describe('security.txt', () => {
 
   it('states the languages in which reports are welcome', () => {
     expect(readFields().get('Preferred-Languages')).toEqual(['de, en'])
-  })
-
-  it('links to the policy for reports on a page of the website', () => {
-    const policies = readFields().get('Policy') ?? []
-    expect(policies).toHaveLength(1)
-
-    const policy = new URL(policies[0] ?? '')
-
-    expect(policy.origin).toBe(WEBSITE_ORIGIN)
-    expect(TEST_URLS).toContain(policy.pathname)
   })
 })

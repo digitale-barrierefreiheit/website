@@ -1,44 +1,70 @@
 /**
- * Checks the legal notice ("Impressum"): it names the association as the provider of the website,
- * the members of the board who represent it, its entry in the register of associations and two
- * quick ways to contact it, as § 5 DDG requires, and who is responsible for the content under § 18
- * Abs. 2 MStV. It also names the officers of the association.
+ * Checks the legal notice ("Impressum"): it gives what § 5 DDG requires, that is the association as
+ * the provider of the website with its postal address, which is its address in the register of
+ * associations, the members of the board who represent it, two quick ways to contact it and its
+ * entry in the register, and who is responsible for the content under § 18 Abs. 2 MStV. Besides
+ * that, it states only the charitable status of the association and the trademarks of the badges
+ * of the app stores, whose guidelines require this notice, without a lead or an introduction.
  *
  * @module
  */
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import LegalNoticePage from '../legal-notice.vue'
-import {
-  findSection,
-  listDefinitions,
-  listLinkTargets,
-  readText,
-} from '../../__tests__/page-sections'
+import { findSection, listLinkTargets, readText } from '../../__tests__/page-sections'
+
+/**
+ * Headings of the sections of the legal notice, in their order.
+ */
+const SECTIONS = [
+  'Anbieter',
+  'Vertretung',
+  'Kontakt',
+  'Registereintrag',
+  'Verantwortlich für den Inhalt',
+  'Gemeinnützigkeit',
+  'Marken',
+] as const
 
 /**
  * Members of the board, who represent the association under § 26 BGB.
  */
 const BOARD_MEMBERS = ['Thomas Emanuell Josef Worm', 'Markus Wilfinger'] as const
 
-/**
- * Officers of the association with the persons who hold the offices.
- */
-const OFFICERS = [
-  ['Datenschutzbeauftragter', 'Thomas Emanuell Josef Worm'],
-  ['Beauftragter für Informationssicherheit', 'Thomas Emanuell Josef Worm'],
-  ['Gleichstellungsbeauftragter', 'Thomas Emanuell Josef Worm'],
-  ['Kassenprüfer', 'Dietmar Schäffer'],
-  ['Ersatz-Kassenprüfer', 'Sebastian Graeber'],
-] as const
-
 describe('legal notice', () => {
-  it('names the association as the provider of the website', async () => {
+  it('shows nothing but its title in its header', async () => {
     const page = await mountSuspended(LegalNoticePage)
 
     expect(readText(page.get('h1').element)).toBe('Impressum')
+    expect(page.get('header').findAll('p')).toHaveLength(0)
+  })
+
+  it('consists only of the sections that the law and the association require', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+
+    expect(page.findAll('h2').map((heading) => readText(heading.element))).toEqual(SECTIONS)
+  })
+
+  it('names the association as the provider of the website', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+
     expect(readText(findSection(page.element, 'Anbieter'))).toContain(
       'Digitale Barrierefreiheit e.V.',
+    )
+  })
+
+  it('states the postal address of the association as its address', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+    const address = findSection(page.element, 'Anbieter').querySelector('address')
+
+    expect(readText(address)).toBe('Digitale Barrierefreiheit e.V. Postfach 4104 90021 Nürnberg')
+  })
+
+  it('applies to the profiles of the association in social networks', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+
+    expect(readText(findSection(page.element, 'Anbieter'))).toContain(
+      'Profile bei LinkedIn, X und YouTube',
     )
   })
 
@@ -49,6 +75,14 @@ describe('legal notice', () => {
     for (const member of BOARD_MEMBERS) {
       expect(representation).toContain(member)
     }
+  })
+
+  it('states that each member of the board represents the association alone', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+
+    expect(readText(findSection(page.element, 'Vertretung'))).toContain(
+      'vertritt den Verein allein',
+    )
   })
 
   it('offers to contact the association by e-mail and by telephone', async () => {
@@ -76,9 +110,12 @@ describe('legal notice', () => {
     expect(responsibility).toContain('Thomas Emanuell Josef Worm')
   })
 
-  it('names the officers of the association', async () => {
+  it('states the charitable status of the association with its date and tax number', async () => {
     const page = await mountSuspended(LegalNoticePage)
+    const charitableStatus = findSection(page.element, 'Gemeinnützigkeit')
 
-    expect(listDefinitions(findSection(page.element, 'Ämter im Verein'))).toEqual(OFFICERS)
+    expect(readText(charitableStatus)).toContain('Zentralfinanzamt Nürnberg')
+    expect(readText(charitableStatus)).toContain('241/107/70185 K13')
+    expect(charitableStatus.querySelector('time')?.getAttribute('datetime')).toBe('2025-02-12')
   })
 })

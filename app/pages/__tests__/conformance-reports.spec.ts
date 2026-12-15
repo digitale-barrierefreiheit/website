@@ -1,7 +1,8 @@
 /**
- * Checks the register of conformance reports: it leads to the report on the website itself and
- * says for every service of another provider that visitors use through the website whether a
- * report exists, with links in English marked as such.
+ * Checks the register of conformance reports, which consists only of its sections, without a lead
+ * or an introduction: it leads to the report on the website itself and says for every service of
+ * another provider that visitors use through the website whether a report exists, with links in
+ * English marked as such.
  *
  * @module
  */
@@ -16,16 +17,20 @@ import { findSection, listLinkTargets, readText } from '../../__tests__/page-sec
 const THIRD_PARTY_SERVICES = [
   'Mitgliederbereich: SharePoint Online',
   'Anmeldung: Microsoft Authenticator',
-  'LinkedIn',
-  'X',
-  'YouTube',
+  'Soziale Netzwerke: LinkedIn, X und YouTube',
 ] as const
 
 describe('register of conformance reports', () => {
-  it('leads to the conformance report of the website', async () => {
+  it('shows nothing but its title in its header', async () => {
     const page = await mountSuspended(ConformanceReportsPage)
 
     expect(readText(page.get('h1').element)).toBe('Konformitätsberichte')
+    expect(page.get('header').findAll('p')).toHaveLength(0)
+  })
+
+  it('leads to the conformance report of the website', async () => {
+    const page = await mountSuspended(ConformanceReportsPage)
+
     expect(listLinkTargets(findSection(page.element, 'Unsere Website'))).toContain(
       '/accessibility-statement/conformance-reports/website',
     )

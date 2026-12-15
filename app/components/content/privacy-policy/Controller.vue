@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Controller of the processing of personal data, with the way to its contact details.
+ * Controller of the processing of personal data, with its contact details and the way to the
+ * legal notice.
  */
 import { NuxtLink } from '#components'
 </script>
@@ -9,13 +10,9 @@ import { NuxtLink } from '#components'
   <section>
     <h2>Verantwortlicher</h2>
     <p>
-      Verantwortlich f&uuml;r die Verarbeitung deiner Daten ist der Verein Digitale Barrierefreiheit
-      e.V. Seine Anschrift und alle weiteren Angaben findest du im
-      <NuxtLink to="/legal-notice">Impressum</NuxtLink>.
-    </p>
-    <p>
-      E-Mail:
+      Digitale Barrierefreiheit e.V., Postfach 4104, 90021 N&uuml;rnberg, E-Mail:
       <a href="mailto:verein@digitale-barrierefreiheit.org">verein@digitale-barrierefreiheit.org</a>
     </p>
+    <p>Weitere Angaben findest du im <NuxtLink to="/legal-notice">Impressum</NuxtLink>.</p>
   </section>
 </template>

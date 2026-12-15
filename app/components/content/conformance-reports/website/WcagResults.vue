@@ -14,10 +14,6 @@ const WCAG_LEVELS = ['A', 'AA', 'AAA'] as const
 <template>
   <section>
     <h2>WCAG 2.2</h2>
-    <p>
-      Die WCAG 2.2 sind die internationalen Richtlinien f&uuml;r barrierefreie Inhalte im Web. Ihre
-      Erfolgskriterien haben drei Stufen: A, AA und AAA.
-    </p>
     <ConformanceTable
       v-for="(level, index) in WCAG_LEVELS"
       :key="level"

@@ -37,10 +37,10 @@ import { formatLongDate } from '~/dates'
       <dd>WCAG 2.2 in den Stufen A, AA und AAA und EN 301 549 V3.2.1</dd>
       <dt>Methoden</dt>
       <dd>
-        Automatische Tests jeder Seite bei jeder &Auml;nderung, unter anderem mit axe-core,
-        Pr&uuml;fung in einem Textbrowser und ohne JavaScript und Stylesheets, Durchsicht des
-        Quelltexts und der Struktur des Mitgliedsantrags. Eine Pr&uuml;fung mit Screenreadern steht
-        noch aus.
+        Automatische Tests jeder Seite und des Mitgliedsantrags bei jeder &Auml;nderung, unter
+        anderem mit axe-core, Pr&uuml;fung in einem Textbrowser und ohne JavaScript und Stylesheets,
+        Durchsicht des Quelltexts und der Struktur des Mitgliedsantrags. Eine Pr&uuml;fung mit
+        Screenreadern steht noch aus.
       </dd>
     </dl>
   </section>

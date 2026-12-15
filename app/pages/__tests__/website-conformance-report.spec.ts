@@ -1,8 +1,8 @@
 /**
  * Checks the conformance report of the website, which follows the structure of the VPAT® 2.5Rev
- * EU: it states its date, explains the terms of its ratings, rates every criterion of WCAG 2.2 and
- * every clause of EN 301 549 in tables named by their headings and names the owner of the
- * trademark VPAT®.
+ * EU without a lead or an introduction: it states its date, explains the terms of its ratings,
+ * rates every criterion of WCAG 2.2 and every clause of EN 301 549 in tables named by their
+ * headings and names the owner of the trademark VPAT®.
  *
  * @module
  */
@@ -28,10 +28,16 @@ const TABLE_NAMES = [
 ] as const
 
 describe('conformance report of the website', () => {
-  it('states the date of the report', async () => {
+  it('shows nothing but its title in its header', async () => {
     const page = await mountSuspended(WebsiteConformanceReportPage)
 
     expect(readText(page.get('h1').element)).toBe('Konformitätsbericht der Website')
+    expect(page.get('header').findAll('p')).toHaveLength(0)
+  })
+
+  it('states the date of the report', async () => {
+    const page = await mountSuspended(WebsiteConformanceReportPage)
+
     expect(page.find(`time[datetime="${REPORT_DATE}"]`).exists()).toBe(true)
   })
 

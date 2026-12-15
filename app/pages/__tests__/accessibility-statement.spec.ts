@@ -1,15 +1,28 @@
 /**
  * Checks the accessibility statement, which follows the model of the EU Implementing Decision
- * 2018/1523 and § 7 BITV 2.0: it states how far the website conforms, which content is not yet
- * accessible and how the statement was made, and it offers a feedback mechanism and the way to the
- * conciliation body.
+ * 2018/1523 and § 7 BITV 2.0 and consists only of its sections, without a lead or an introduction:
+ * it states how far the website conforms, which content is not yet accessible and how the
+ * statement was made, and it offers a feedback mechanism and the way to the conciliation body.
  *
  * @module
  */
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
+import { REPORT_DATE } from '~/conformance-report'
 import AccessibilityStatementPage from '../accessibility-statement/index.vue'
 import { findSection, listLinkTargets, readText } from '../../__tests__/page-sections'
+
+/**
+ * Headings of the sections of the accessibility statement, in their order.
+ */
+const SECTIONS = [
+  'Geltungsbereich',
+  'Stand der Vereinbarkeit',
+  'Nicht barrierefreie Inhalte',
+  'Erstellung dieser Erklärung',
+  'Barriere melden',
+  'Schlichtungsverfahren',
+] as const
 
 /**
  * Website of the conciliation body under § 16 BGG.
@@ -17,18 +30,30 @@ import { findSection, listLinkTargets, readText } from '../../__tests__/page-sec
 const CONCILIATION_BODY = 'https://www.schlichtungsstelle-bgg.de/'
 
 describe('accessibility statement', () => {
-  it('states how far the website conforms to the requirements', async () => {
+  it('shows nothing but its title in its header', async () => {
     const page = await mountSuspended(AccessibilityStatementPage)
 
     expect(readText(page.get('h1').element)).toBe('Erklärung zur Barrierefreiheit')
-    expect(readText(findSection(page.element, 'Wie barrierefrei unsere Website ist'))).toContain(
+    expect(page.get('header').findAll('p')).toHaveLength(0)
+  })
+
+  it('consists only of the sections of the model statement', async () => {
+    const page = await mountSuspended(AccessibilityStatementPage)
+
+    expect(page.findAll('h2').map((heading) => readText(heading.element))).toEqual(SECTIONS)
+  })
+
+  it('states how far the website conforms to the requirements', async () => {
+    const page = await mountSuspended(AccessibilityStatementPage)
+
+    expect(readText(findSection(page.element, 'Stand der Vereinbarkeit'))).toContain(
       'teilweise vereinbar',
     )
   })
 
-  it('lists the content that is not yet accessible', async () => {
+  it('lists the barriers of the membership application', async () => {
     const page = await mountSuspended(AccessibilityStatementPage)
-    const barriers = findSection(page.element, 'Was noch nicht barrierefrei ist')
+    const barriers = findSection(page.element, 'Nicht barrierefreie Inhalte')
 
     expect(readText(barriers)).toContain('Mitgliedsantrag')
     expect(barriers.querySelectorAll('li').length).toBeGreaterThan(0)
@@ -36,9 +61,9 @@ describe('accessibility statement', () => {
 
   it('states when and how the statement was made', async () => {
     const page = await mountSuspended(AccessibilityStatementPage)
-    const evaluation = findSection(page.element, 'Wie wir die Barrierefreiheit prüfen')
+    const evaluation = findSection(page.element, 'Erstellung dieser Erklärung')
 
-    expect(evaluation.querySelector('time')?.getAttribute('datetime')).toBe('2026-12-15')
+    expect(evaluation.querySelector('time')?.getAttribute('datetime')).toBe(REPORT_DATE)
     expect(readText(evaluation)).toContain('Selbstbewertung')
   })
 

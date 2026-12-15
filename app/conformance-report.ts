@@ -61,9 +61,9 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     id: '1.1.1',
     name: 'Nicht-Text-Inhalt',
     level: 'A',
-    conformance: 'partially-supports',
+    conformance: 'supports',
     remarks:
-      'Webseiten: Informative Bilder und Symbole haben Textalternativen, dekorative Bilder sind für Hilfsmittel verborgen. Mitgliedsantrag (PDF): Das Logo hat keinen Alternativtext.',
+      'Informative Bilder und Symbole haben Textalternativen, dekorative Bilder sind für Hilfsmittel verborgen. Das Logo im Mitgliedsantrag (PDF) hat einen Alternativtext.',
   },
   {
     id: '1.2.1',
@@ -132,9 +132,9 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     id: '1.3.1',
     name: 'Info und Beziehungen',
     level: 'A',
-    conformance: 'partially-supports',
+    conformance: 'supports',
     remarks:
-      'Webseiten: Überschriften, Listen, Tabellen, Landmarken und Beschriftungen sind im Code ausgezeichnet. Mitgliedsantrag (PDF): Sieben der 28 Formularfelder fehlen in der Tag-Struktur, nämlich Ort und Datum, die Unterschriften und das Kästchen für die Einwilligung auf Seite 2.',
+      'Überschriften, Listen, Tabellen, Landmarken und Beschriftungen sind im Code ausgezeichnet. Der Mitgliedsantrag (PDF) ist getaggt: Seine Überschriften, Absätze und alle Formularfelder sind in der Struktur enthalten, die Screenreader vorlesen, und seine Pflichtfelder sind als solche ausgezeichnet.',
   },
   {
     id: '1.3.2',
@@ -232,9 +232,9 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     id: '1.4.8',
     name: 'Visuelle Präsentation',
     level: 'AAA',
-    conformance: 'supports',
+    conformance: 'partially-supports',
     remarks:
-      'Zeilen sind höchstens 80 Zeichen lang, Text ist linksbündig und hat einen Zeilenabstand des 1,6-Fachen. Farben und Abstände lassen sich im Browser anpassen, und Text lässt sich auf das Doppelte vergrößern, ohne seitlich zu scrollen.',
+      'Webseiten: Zeilen sind höchstens 80 Zeichen lang, Text ist linksbündig und hat einen Zeilenabstand des 1,6-Fachen. Farben und Abstände lassen sich im Browser anpassen, und Text lässt sich auf das Doppelte vergrößern, ohne seitlich zu scrollen. Mitgliedsantrag (PDF): Einige Zeilen sind bis zu 91 Zeichen lang, und der Zeilenabstand beträgt etwa das 1,4-Fache.',
   },
   {
     id: '1.4.9',
@@ -382,9 +382,9 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     id: '2.4.2',
     name: 'Seite mit Titel versehen',
     level: 'A',
-    conformance: 'partially-supports',
+    conformance: 'supports',
     remarks:
-      'Webseiten: Jede Seite hat einen eigenen, beschreibenden Titel. Mitgliedsantrag (PDF): Das Dokument hat keinen Titel, Programme zeigen nur den Dateinamen an.',
+      'Jede Seite hat einen eigenen, beschreibenden Titel. Der Mitgliedsantrag (PDF) hat den Titel „Mitgliedsantrag – Digitale Barrierefreiheit e.V.“, den Programme statt des Dateinamens anzeigen.',
   },
   {
     id: '2.4.3',
@@ -502,7 +502,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'AAA',
     conformance: 'partially-supports',
     remarks:
-      'Die meisten Bedienelemente sind mindestens 44 × 44 CSS-Pixel groß. Kleiner sind die Links in der Tabelle des Anbietervergleichs. Links im Fließtext sind ausgenommen.',
+      'Die meisten Bedienelemente sind mindestens 44 × 44 CSS-Pixel groß. Kleiner sind die Links in der Tabelle des Anbietervergleichs und die Formularfelder im Mitgliedsantrag (PDF). Links im Fließtext sind ausgenommen.',
   },
   {
     id: '2.5.6',
@@ -525,7 +525,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'AA',
     conformance: 'supports',
     remarks:
-      'Bedienelemente sind mindestens 24 × 24 CSS-Pixel groß oder haben genug Abstand zueinander. Links im Fließtext sind ausgenommen.',
+      'Bedienelemente sind mindestens 24 × 24 CSS-Pixel groß oder haben genug Abstand zueinander, so auch die beiden Kästchen im Mitgliedsantrag (PDF). Links im Fließtext sind ausgenommen.',
   },
   {
     id: '3.1.1',
@@ -631,7 +631,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'A',
     conformance: 'supports',
     remarks:
-      'Die Felder des Mitgliedsantrags (PDF) haben sichtbare Beschriftungen und Kurzinfos, und die Pflichtangaben sind gekennzeichnet. Einige Kurzinfos enthalten Tippfehler.',
+      'Die Felder des Mitgliedsantrags (PDF) haben sichtbare Beschriftungen und Kurzinfos, die diese Beschriftungen enthalten. Die Pflichtangaben sind gekennzeichnet.',
   },
   {
     id: '3.3.3',
@@ -725,7 +725,7 @@ export const EN_301_549_RESULTS: readonly CriterionResult[] = [
     name: 'Nutzung ohne Sehvermögen',
     conformance: 'partially-supports',
     remarks:
-      'Die Webseiten sind für Screenreader ausgezeichnet und mit der Tastatur bedienbar. Dem Mitgliedsantrag (PDF) fehlen ein Dokumenttitel, ein Alternativtext für das Logo und sieben Felder in der Tag-Struktur, und er verlangt Unterschriften von Hand.',
+      'Die Webseiten sind für Screenreader ausgezeichnet und mit der Tastatur bedienbar. Der Mitgliedsantrag (PDF) ist getaggt, verlangt aber Unterschriften von Hand.',
   },
   {
     id: '4.2.2',
@@ -765,7 +765,7 @@ export const EN_301_549_RESULTS: readonly CriterionResult[] = [
     name: 'Nutzung mit eingeschränkter Handhabung oder Kraft',
     conformance: 'partially-supports',
     remarks:
-      'Alles ist mit der Tastatur und ohne Zeitbegrenzung bedienbar. Die Links in der Tabelle des Anbietervergleichs sind kleiner als 44 × 44 CSS-Pixel, und der Mitgliedsantrag (PDF) verlangt Unterschriften von Hand.',
+      'Alles ist mit der Tastatur und ohne Zeitbegrenzung bedienbar. Die Links in der Tabelle des Anbietervergleichs und die Formularfelder im Mitgliedsantrag (PDF) sind kleiner als 44 × 44 CSS-Pixel, und der Antrag verlangt Unterschriften von Hand.',
   },
   {
     id: '4.2.8',
@@ -827,9 +827,9 @@ export const EN_301_549_RESULTS: readonly CriterionResult[] = [
   {
     id: '10',
     name: 'Nicht-Web-Dokumente',
-    conformance: 'partially-supports',
+    conformance: 'supports',
     remarks:
-      'Der Mitgliedsantrag (PDF) hat keinen Dokumenttitel (10.2.4.2), sein Logo keinen Alternativtext (10.1.1.1), und sieben seiner Felder fehlen in der Tag-Struktur (10.1.3.1).',
+      'Der Mitgliedsantrag (PDF) erfüllt die Anforderungen dieses Kapitels: Er hat einen Dokumenttitel, ist getaggt und als deutschsprachig ausgezeichnet, sein Logo hat einen Alternativtext, und alle Formularfelder sind getaggt und nach ihren Beschriftungen benannt.',
   },
   {
     id: '11',

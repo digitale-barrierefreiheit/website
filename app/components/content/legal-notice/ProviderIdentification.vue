@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /**
- * Provider identification of the legal notice: the association as the provider of the website
- * with its address, the members of the board who represent it, two quick ways to contact it and its
- * entry in the register of associations, as § 5 DDG requires, and the person responsible for the
- * content under § 18 Abs. 2 MStV. It also covers the profiles of the association in social
- * networks.
+ * Provider identification of the legal notice, as § 5 DDG requires: the association as the
+ * provider of the website and of its profiles in social networks with its postal address, which is
+ * its address in the register of associations, the members of the board who represent it, two
+ * quick ways to contact it and its entry in the register of associations, and the person
+ * responsible for the content under § 18 Abs. 2 MStV.
  */
 </script>
 
@@ -14,20 +14,15 @@
     <address class="provider-address">
       <p>
         Digitale Barrierefreiheit e.V.<br />
-        [offen: Stra&szlig;e und Hausnummer]<br />
-        [offen: Postleitzahl] N&uuml;rnberg
+        Postfach 4104<br />
+        90021 N&uuml;rnberg
       </p>
     </address>
-    <p>Postanschrift: Postfach 4104, 90021 N&uuml;rnberg</p>
+    <p>Dieses Impressum gilt auch f&uuml;r unsere Profile bei LinkedIn, X und YouTube.</p>
   </section>
   <section>
     <h2>Vertretung</h2>
-    <p>
-      Den Verein vertritt sein Vorstand nach &sect;&nbsp;26 B&uuml;rgerliches Gesetzbuch (<abbr
-        title="B&uuml;rgerliches Gesetzbuch"
-        >BGB</abbr
-      >). Vertretungsberechtigt sind:
-    </p>
+    <p>Jedes Mitglied des Vorstands vertritt den Verein allein:</p>
     <ul>
       <li>Thomas Emanuell Josef Worm</li>
       <li>Markus Wilfinger</li>
@@ -43,21 +38,14 @@
   </section>
   <section>
     <h2>Registereintrag</h2>
-    <p>
-      Der Verein ist im Vereinsregister des Amtsgerichts N&uuml;rnberg unter der Nummer VR 203143
-      eingetragen. Sein Sitz ist N&uuml;rnberg.
-    </p>
+    <p>Vereinsregister des Amtsgerichts N&uuml;rnberg, VR 203143</p>
   </section>
   <section>
     <h2>Verantwortlich f&uuml;r den Inhalt</h2>
     <p>
-      Verantwortlich f&uuml;r den Inhalt nach &sect;&nbsp;18 Absatz 2 Medienstaatsvertrag: Thomas
-      Emanuell Josef Worm, Anschrift wie beim Anbieter.
+      Thomas Emanuell Josef Worm, Anschrift wie beim Anbieter (&sect;&nbsp;18 Absatz 2
+      Medienstaatsvertrag)
     </p>
-  </section>
-  <section>
-    <h2>Profile in sozialen Netzwerken</h2>
-    <p>Dieses Impressum gilt auch f&uuml;r die Profile des Vereins bei LinkedIn, X und YouTube.</p>
   </section>
 </template>
 

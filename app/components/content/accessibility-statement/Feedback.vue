@@ -9,8 +9,8 @@
   <section>
     <h2 id="feedback">Barriere melden</h2>
     <p>
-      Bist du auf unserer Website auf eine Barriere gesto&szlig;en? Oder brauchst du einen Inhalt in
-      einer anderen Form? Dann sag uns bitte Bescheid:
+      Hast du eine Barriere gefunden oder brauchst du einen Inhalt in einer anderen Form? Dann melde
+      dich bei uns:
     </p>
     <ul>
       <li>
@@ -22,9 +22,5 @@
       <li>Telefon: <a href="tel:+4991147794240">0911 4779424-0</a>, freitags von 12 bis 16 Uhr</li>
       <li>Post: Digitale Barrierefreiheit e.V., Postfach 4104, 90021 N&uuml;rnberg</li>
     </ul>
-    <p>
-      Schreib uns am besten, auf welcher Seite du die Barriere gefunden hast und was nicht
-      funktioniert hat. Wir antworten dir so schnell wie m&ouml;glich.
-    </p>
   </section>
 </template>
