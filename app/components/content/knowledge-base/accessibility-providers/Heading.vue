@@ -18,7 +18,7 @@ import headerImage from '~/assets/images/kb/accessibility-providers/anbieterverg
       <p>
         Im Juni 2025 haben wir eine Reihe von Dienstleistern kontaktiert und ihnen einen
         strukturierten Fragenkatalog zum Thema Barrierefreiheitspr&uuml;fung zugesandt. Einige
-        Anbieter haben bisher nicht geantwortet - ihre Einsch&auml;tzungen beruhen daher
+        Anbieter haben bisher nicht geantwortet &ndash; ihre Einsch&auml;tzungen beruhen daher
         ausschlie&szlig;lich auf &ouml;ffentlich zug&auml;nglichen Informationen auf ihren Websites.
       </p>
       <p>

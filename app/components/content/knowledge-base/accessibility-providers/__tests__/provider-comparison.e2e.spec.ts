@@ -54,7 +54,7 @@ const RATED_ANSWERS = [
 /**
  * Hint above the table on narrow screens on how to see all its columns.
  */
-const SCROLL_HINT = 'Scrollen oder wischen Sie seitlich, um alle Anbieter zu sehen.'
+const SCROLL_HINT = 'Scrolle oder wische seitlich, um alle Anbieter zu sehen.'
 
 /**
  * Names of the ratings that the legend above the table MUST explain.

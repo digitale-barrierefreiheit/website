@@ -36,15 +36,15 @@ import CardList from '@/components/patterns/CardList.vue'
       <Card :heading-level="3">
         <template #title>Technische Korrektur</template>
         <p>
-          Webagentur oder Entwickler setzen die technischen Anpassungen um - auf Basis der Analyse,
-          mit dem Ziel: gesetzeskonforme, zug&auml;ngliche Websites.
+          Webagentur oder Entwickler setzen die technischen Anpassungen um &ndash; auf Basis der
+          Analyse, mit dem Ziel: gesetzeskonforme, zug&auml;ngliche Websites.
         </p>
       </Card>
       <Card :heading-level="3">
         <template #title>Inhaltliche Korrektur</template>
         <p>
           Texte, Bilder, <abbr title="Portable Document Format">PDF</abbr>s und Strukturen werden
-          angepasst. Redaktionelle Barrieren werden beseitigt - verst&auml;ndlich, klar und
+          angepasst. Redaktionelle Barrieren werden beseitigt &ndash; verst&auml;ndlich, klar und
           inklusiv.
         </p>
       </Card>

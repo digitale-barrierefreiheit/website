@@ -24,18 +24,18 @@ import Content from '@/components/layout/Content.vue'
     <aside>
       <p>
         <em>10<span class="decimal-point"></span>670</em>
-        Kommunale Websites sind nicht barrierefrei.
+        kommunale Websites sind nicht barrierefrei.
       </p>
       <p>
         <em>8 <abbr title="Millionen">Mio.</abbr></em>
         Menschen in Deutschland leben mit einer Behinderung.
       </p>
       <p>
-        <em>16%</em>
+        <em>16&#x202F;%</em>
         der Bev&ouml;lkerung sto&szlig;en auf digitale Barrieren beim Amt.
       </p>
       <p>
-        <em>+38%</em>
+        <em>+38&#x202F;%</em>
         Umsatzplus bei barrierefreien Onlineshops.
       </p>
     </aside>
