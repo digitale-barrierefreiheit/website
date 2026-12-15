@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about overlay tools on the aids that browsers and operating systems
+ * already offer.
+ */
 import Content from '@/components/layout/Content.vue'
 </script>
 
@@ -66,6 +70,7 @@ import Content from '@/components/layout/Content.vue'
 
 .what-a-browser-can {
   @apply py-section grid grid-cols-1 xl:grid-cols-2 gap-15;
+  @apply print:block print:py-0;
 }
 
 h2 {
@@ -74,6 +79,7 @@ h2 {
 
 .browser-features {
   @apply grid grid-cols-1 sm:grid-cols-2 gap-x-15 gap-y-5;
+  @apply print:block;
 }
 
 .browser-features > div {

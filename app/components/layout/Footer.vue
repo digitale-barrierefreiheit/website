@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Footer of every page: the channels of the association, such as its app and its social media
- * profiles, above its provider identification.
+ * profiles, above its provider identification. Print keeps the provider identification and leaves
+ * out the channels.
  */
 import MobileAppLinks from '~/components/layout/MobileAppLinks.vue'
 import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
@@ -13,7 +14,7 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
       <MobileAppLinks />
       <SocialMediaLinks />
     </div>
-    <div>
+    <div class="provider-identification">
       <div>
         <address>
           <p>
@@ -37,7 +38,7 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
       <div id="registerinfo">
         <p>
           eingetragen im <strong>Vereinsregister</strong> des<br />
-          Amtsgericht Nürnberg
+          Amtsgericht N&uuml;rnberg
         </p>
         <p><strong>Registernummer:</strong> VR 203143<br /></p>
       </div>
@@ -60,17 +61,24 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
 
 footer {
   @apply bg-brand-anthracite text-white;
-  @apply print:hidden;
+  @apply print:mt-8 print:border-t print:border-black print:bg-transparent print:text-black;
   --color-link: var(--color-white);
   --color-link-hover: var(--color-white);
+
+  @variant print {
+    --color-link: currentColor;
+    --color-link-hover: currentColor;
+  }
 }
 
 footer > div {
-  @apply screen-centered px-gutter py-6 flex flex-wrap gap-x-12 gap-y-6;
+  @apply screen-centered px-gutter py-8 flex flex-wrap gap-x-12 gap-y-6;
+  @apply print:block print:px-0 print:py-4;
 }
 
 footer > .channels {
   @apply border-b border-brand-gray/40;
+  @apply print:hidden;
 }
 
 footer address {
@@ -79,6 +87,10 @@ footer address {
 
 footer p {
   @apply my-2;
+}
+
+.provider-identification a {
+  @apply inline-flex items-center min-h-11;
 }
 
 footer small {

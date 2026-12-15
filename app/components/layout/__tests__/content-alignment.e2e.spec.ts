@@ -1,7 +1,8 @@
 /**
  * Checks that the header, the main content and the footer of every page of the built site line up
  * on one grid: the logo, the main heading and the first heading of the footer start at the same
- * distance from the left edge of the screen, on narrow and on wide screens.
+ * distance from the left edge of the screen, on narrow and on wide screens. On paper, the logo, every
+ * heading of the main content and the footer start at the left edge of the page.
  *
  * @module
  */
@@ -38,6 +39,69 @@ async function measureContentStart(element: Locator): Promise<number> {
     return text.getBoundingClientRect().left
   })
 }
+
+/**
+ * Width in CSS pixels of a page of DIN A4 paper, on which the pages are printed.
+ */
+const PAPER_WIDTH = 794
+
+/**
+ * Finds the logo, the headings of the main content and the paragraphs of the footer that do not
+ * start at the same distance from the left edge as the main heading. Runs in the browser.
+ *
+ * @returns Descriptions of the elements in question with their distances from the left edge.
+ */
+function findIndentedContent(): string[] {
+  /**
+   * Measures where an image or a text starts horizontally.
+   *
+   * @param element - Image, or element with a text.
+   * @returns Distance of the left edge of the image or text from the left edge of the page in whole
+   *   CSS pixels.
+   */
+  function measureStart(element: Element): number {
+    if (element instanceof HTMLImageElement) {
+      return Math.round(element.getBoundingClientRect().left)
+    }
+    const text = document.createRange()
+    text.selectNodeContents(element)
+    return Math.round(text.getBoundingClientRect().left)
+  }
+
+  const contents = [
+    ...document.querySelectorAll(
+      'a[rel="home"] img, main :is(h1, h2, h3, h4, h5, h6), footer p:first-child',
+    ),
+  ].filter((element) => element.checkVisibility())
+  const mainHeading = document.querySelector('main h1')
+  const edge = mainHeading ? measureStart(mainHeading) : 0
+
+  return contents
+    .filter((element) => measureStart(element) !== edge)
+    .map((element) => {
+      const name = (element.getAttribute('alt') ?? element.textContent ?? '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .slice(0, 40)
+      return `${element.tagName.toLowerCase()} "${name}" starts at ${measureStart(element)}, not ${edge}`
+    })
+}
+
+test.describe('on paper', () => {
+  test.use({ viewport: { width: PAPER_WIDTH, height: 1123 } })
+
+  for (const path of TEST_URLS) {
+    test(`${path} starts the logo, its headings and the footer at the same edge`, async ({
+      page,
+    }) => {
+      const response = await page.goto(path, { waitUntil: 'networkidle' })
+      expect(response?.status()).toBe(200)
+      await page.emulateMedia({ media: 'print' })
+
+      expect(await page.evaluate(findIndentedContent)).toEqual([])
+    })
+  }
+})
 
 for (const width of SCREEN_WIDTHS) {
   test.describe(`on a ${width} CSS pixel wide screen`, () => {

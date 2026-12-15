@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about digital accessibility on why barriers affect so many people who see,
+ * use their hands, understand or hear less well, with figures and their sources.
+ */
 import Content from '@/components/layout/Content.vue'
 </script>
 

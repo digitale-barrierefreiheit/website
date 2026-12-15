@@ -32,6 +32,9 @@
   --color-border: var(--color-brand-anthracite);
   --color-link: var(--color-brand-blue-dark);
   --color-link-hover: var(--color-brand-navy);
+  --color-call-to-action-background: var(--color-brand-navy);
+  --color-call-to-action-text: var(--color-white);
+  --color-card-background: var(--color-brand-navy);
 
   @variant dark {
     --color-background: var(--color-brand-anthracite-dark);
@@ -39,6 +42,8 @@
     --color-border: var(--color-brand-gray);
     --color-link: var(--color-brand-blue-light);
     --color-link-hover: var(--color-white);
+    --color-call-to-action-background: var(--color-brand-blue-light);
+    --color-call-to-action-text: var(--color-brand-anthracite-dark);
   }
 }
 

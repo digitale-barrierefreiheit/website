@@ -6,6 +6,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { expectEnhancedTargetSize } from '../../../../__tests__/accessibility/target-size'
+import { expectFormatAndSizeInLinkText } from '../../../../__tests__/file-links'
 
 /**
  * Path of the membership application form that the banner links to.
@@ -28,6 +29,7 @@ test('the banner links to the membership application', async ({ page }) => {
   const applicationLink = findMembershipBanner(page).getByRole('link', { name: 'Mitglied werden' })
 
   await expect(applicationLink).toHaveAttribute('href', MEMBERSHIP_APPLICATION_PATH)
+  await expectFormatAndSizeInLinkText(applicationLink)
   await expectEnhancedTargetSize(applicationLink)
 })
 

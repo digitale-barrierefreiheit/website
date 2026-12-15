@@ -4,21 +4,8 @@
  *
  * @module
  */
-import { readdirSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-
-/**
- * Folder of the application with all Vue components, layouts and pages.
- */
-const APP_DIRECTORY = resolve(import.meta.dirname, '..')
-
-/**
- * Paths of all Vue single-file components of the application, relative to {@link APP_DIRECTORY}.
- */
-const VUE_FILES = readdirSync(APP_DIRECTORY, { recursive: true, encoding: 'utf8' }).filter((path) =>
-  path.endsWith('.vue'),
-)
+import { readComponent, VUE_FILES } from './vue-components'
 
 /**
  * Opening tag of a `<style>` block of a Vue single-file component, e.g. `<style scoped>`.
@@ -33,11 +20,11 @@ const SCOPED_ATTRIBUTE = /\sscoped\b/
 /**
  * Finds the `<style>` blocks of a Vue component whose styles apply to the whole page.
  *
- * @param path - Path of the Vue single-file component, relative to {@link APP_DIRECTORY}.
+ * @param path - Path of the Vue single-file component, relative to the folder of the application.
  * @returns Opening tags of the `<style>` blocks without the `scoped` attribute.
  */
 function findUnscopedStyleTags(path: string): string[] {
-  const source = readFileSync(join(APP_DIRECTORY, path), 'utf8')
+  const source = readComponent(path)
   return [...source.matchAll(STYLE_OPENING_TAG)]
     .map(([openingTag]) => openingTag)
     .filter((openingTag) => !SCOPED_ATTRIBUTE.test(openingTag))

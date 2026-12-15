@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import BaseLayout from '~/components/layout/BaseLayout.vue'
-import Header from '~/components/layout/Header.vue'
-import Main from '~/components/layout/Main.vue'
-import Footer from '~/components/layout/Footer.vue'
+/**
+ * Root component of the website, which shows the current page in its layout.
+ */
 </script>
 
 <template>

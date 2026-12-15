@@ -1,5 +1,11 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about overlay tools on the four reasons why they are no lasting solution.
+ */
 import Content from '@/components/layout/Content.vue'
+import Card from '@/components/patterns/Card.vue'
+import CardList from '@/components/patterns/CardList.vue'
+import crossSymbol from '@/assets/images/kb/overlay-tools/circle-with-cross.svg'
 </script>
 
 <template>
@@ -7,30 +13,30 @@ import Content from '@/components/layout/Content.vue'
     <header>
       <h2>Warum Overlay-Tools keine nachhaltige L&ouml;sung sind</h2>
     </header>
-    <dl>
-      <div>
-        <dt>Oberfl&auml;chliche L&ouml;sung</dt>
-        <dd>
+    <CardList class="reasons">
+      <Card :heading-level="3" :symbol="crossSymbol">
+        <template #title>Oberfl&auml;chliche L&ouml;sung</template>
+        <p>
           Overlay-Tools adressieren meist nur sichtbare Aspekte der Barrierefreiheit, wie
           Farbkontraste oder Schriftgr&ouml;&szlig;en. Tiefgreifende strukturelle Probleme, wie
           fehlende Alternativtexte f&uuml;r Bilder, unzureichende Tastaturnavigation oder
           fehlerhafte semantische Strukturen, bleiben bestehen. Automatisierte Werkzeuge erkennen
           und beheben lediglich etwa 20%-30% der Barrieren; der Gro&szlig;teil erfordert manuelle
           &Uuml;berpr&uuml;fung und Anpassung.
-        </dd>
-      </div>
-      <div>
-        <dt>Beeintr&auml;chtigung assistiver Technologien</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3" :symbol="crossSymbol">
+        <template #title>Beeintr&auml;chtigung assistiver Technologien</template>
+        <p>
           Viele Nutzer mit Behinderungen verwenden eigene assistive Technologien, wie Screenreader
           oder spezielle Eingabeger&auml;te, die individuell konfiguriert sind. Overlay-Tools
           k&ouml;nnen diese Technologien st&ouml;ren oder sogar unbrauchbar machen, indem sie eigene
           Funktionen dar&uuml;berlegen, die nicht mit den bestehenden Einstellungen kompatibel sind.
-        </dd>
-      </div>
-      <div>
-        <dt>Falsches Sicherheitsgef&uuml;hl</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3" :symbol="crossSymbol">
+        <template #title>Falsches Sicherheitsgef&uuml;hl</template>
+        <p>
           Die Verwendung von Overlay-Tools kann ein tr&uuml;gerisches Gef&uuml;hl der Sicherheit
           vermitteln, dass die Website barrierefrei sei. Tats&auml;chlich erf&uuml;llen diese Tools
           jedoch nicht die Anforderungen der Web Content Accessibility Guidelines (<abbr
@@ -45,11 +51,11 @@ import Content from '@/components/layout/Content.vue'
           <abbr title="Deutscher Blinden- und Sehbehindertenverband e.V.">DBSV</abbr> warnt:
           &quot;Overlay-Tools bieten keine Rechtssicherheit - sie wiegen Betreiber in falscher
           Sicherheit.&quot;
-        </dd>
-      </div>
-      <div>
-        <dt>Performance und Datenschutz</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3" :symbol="crossSymbol">
+        <template #title>Performance und Datenschutz</template>
+        <p>
           Overlay-Tools k&ouml;nnen die Ladezeiten von Websites verl&auml;ngern, da sie
           zus&auml;tzliche Skripte laden m&uuml;ssen. Zudem besteht die Gefahr, dass diese Tools
           Nutzerdaten sammeln und speichern, was datenschutzrechtliche Bedenken aufwirft,
@@ -57,9 +63,9 @@ import Content from '@/components/layout/Content.vue'
             title="Datenschutz-Grundverordnung"
             >DSGVO</abbr
           >).
-        </dd>
-      </div>
-    </dl>
+        </p>
+      </Card>
+    </CardList>
   </Content>
 </template>
 
@@ -75,27 +81,8 @@ header h2 {
   @apply mx-auto;
 }
 
-dl {
-  @apply m-0 pb-section grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 flex-wrap gap-5;
-  @apply print:block;
-}
-
-dl > div {
-  @apply m-0 flex flex-col gap-5 w-full p-card bg-brand-blue-dark dark:bg-brand-navy;
-  @apply print:block print:gap-0 print:p-0 print:bg-transparent;
-}
-
-dl > div > dt {
-  @apply before:block before:content-[''] before:bg-cover before:size-7 before:mb-5;
-  @apply m-0 text-xl font-bold leading-snug;
-  @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
-}
-
-dl > div > dt::before {
-  background-image: url('@/assets/images/kb/overlay-tools/circle-with-cross.svg');
-}
-
-dl > div > dd {
-  @apply m-0;
+.reasons {
+  @apply pb-section;
+  @apply print:pb-0;
 }
 </style>

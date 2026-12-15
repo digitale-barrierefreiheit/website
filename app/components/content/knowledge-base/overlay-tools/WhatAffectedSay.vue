@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about overlay tools with what affected people and associations say about
+ * them.
+ */
 import Content from '@/components/layout/Content.vue'
 </script>
 
@@ -52,6 +56,7 @@ import Content from '@/components/layout/Content.vue'
 
 header {
   @apply text-center pt-section pb-10;
+  @apply print:text-left print:pt-0;
 }
 
 header h2 {
