@@ -9,6 +9,6 @@ RUN (curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > mi
 ENV FUNCTIONS_WORKER_RUNTIME node
 
 RUN sudo apt update \ 
-    && sudo apt install -y chromium
+    && sudo apt install -y chromium lynx
 
 ENV CHROME_PATH /usr/bin/chromium

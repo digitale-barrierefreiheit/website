@@ -1,14 +1,19 @@
 <script setup lang="ts">
 /**
  * Primary navigation of the website. Wide screens show all its links in a row. On narrow screens a
- * menu button shows and hides the links if JavaScript runs; without JavaScript the links are always
- * shown. The open menu closes on Escape, when the focus or a tap leaves it and when a link is
- * followed.
+ * menu button shows and hides the links. The button only appears once JavaScript runs, so that text
+ * browsers and pages whose JavaScript fails show all links and no button that does nothing. The
+ * open menu closes on Escape, when the focus or a tap leaves it and when a link is followed.
  */
 import { onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { NuxtLink } from '#components'
 import { useRoute } from '#imports'
 import navigation from '~/navigation'
+
+/**
+ * Whether JavaScript runs and the menu button can show and hide the links.
+ */
+const isMenuAvailable = ref(false)
 
 /**
  * Whether the menu shows the links on narrow screens.
@@ -85,7 +90,10 @@ function closeMenuOnPointerDownOutside(event: PointerEvent): void {
 
 watch(() => route.fullPath, closeMenu)
 
-onMounted(() => document.addEventListener('pointerdown', closeMenuOnPointerDownOutside))
+onMounted(() => {
+  isMenuAvailable.value = true
+  document.addEventListener('pointerdown', closeMenuOnPointerDownOutside)
+})
 
 onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPointerDownOutside))
 </script>
@@ -101,6 +109,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
     @focusout="closeMenuWhenFocusLeaves"
   >
     <button
+      v-if="isMenuAvailable"
       ref="menuButton"
       type="button"
       class="menu-button"
@@ -108,7 +117,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
       :aria-controls="linkListId"
       @click="toggleMenu"
     >
-      <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg
+        class="menu-icon"
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
         <path v-if="isMenuOpen" d="M6 6l12 12M18 6 6 18" />
         <path v-else d="M4 6h16M4 12h16M4 18h16" />
       </svg>
@@ -139,13 +158,12 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 }
 
 .menu-button {
-  @apply hidden items-center gap-1.5 min-h-11 min-w-11 px-2 border-2 border-transparent;
-  @apply font-semibold text-brand-navy dark:text-white cursor-pointer;
+  @apply hidden max-lg:inline-flex items-center gap-1.5 min-h-11 min-w-11 px-2;
+  @apply border-2 border-transparent font-semibold text-brand-navy dark:text-white cursor-pointer;
 }
 
 .menu-icon {
-  @apply size-6 fill-none stroke-current stroke-2;
-  stroke-linecap: round;
+  @apply size-6;
 }
 
 .navigation-links {
@@ -167,20 +185,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
   color: var(--color-call-to-action-text);
 }
 
-@media (scripting: enabled) {
-  .menu-button {
-    @apply max-lg:inline-flex;
-  }
+.menu-button[aria-expanded='false'] + .navigation-links {
+  @apply max-lg:hidden;
+}
 
-  .menu-button[aria-expanded='false'] + .navigation-links {
-    @apply max-lg:hidden;
-  }
-
-  .navigation-links {
-    @apply max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-stretch;
-    @apply max-lg:gap-1 max-lg:px-gutter max-lg:py-3 max-lg:border-t max-lg:border-brand-gray;
-    @apply max-lg:bg-white max-lg:dark:bg-brand-anthracite-dark max-lg:dark:border-brand-anthracite;
-    @apply max-lg:shadow-lg;
-  }
+.menu-button + .navigation-links {
+  @apply max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-stretch;
+  @apply max-lg:gap-1 max-lg:px-gutter max-lg:py-3 max-lg:border-t max-lg:border-brand-gray;
+  @apply max-lg:bg-white max-lg:dark:bg-brand-anthracite-dark max-lg:dark:border-brand-anthracite;
+  @apply max-lg:shadow-lg;
 }
 </style>

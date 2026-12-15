@@ -24,13 +24,6 @@ const REQUIRED_RULE_TAGS = [
 ]
 
 /**
- * Best-practice rules that are not checked. `landmark-complementary-is-top-level` is excluded
- * because the layout pattern `ContentWithRightAside` intentionally places `<aside>` inside
- * `<main>`, which HTML and ARIA allow.
- */
-const EXCLUDED_RULES = ['landmark-complementary-is-top-level']
-
-/**
  * Violation of an axe-core rule, as reported by `AxeBuilder.analyze`.
  */
 type Violation = Awaited<ReturnType<AxeBuilder['analyze']>>['violations'][number]
@@ -71,10 +64,7 @@ for (const colorScheme of COLOR_SCHEMES) {
           const response = await page.goto(path, { waitUntil: 'networkidle' })
           expect(response?.status()).toBe(200)
 
-          const results = await new AxeBuilder({ page })
-            .withTags(REQUIRED_RULE_TAGS)
-            .disableRules(EXCLUDED_RULES)
-            .analyze()
+          const results = await new AxeBuilder({ page }).withTags(REQUIRED_RULE_TAGS).analyze()
 
           expect(results.violations.map(describeViolation)).toEqual([])
         })

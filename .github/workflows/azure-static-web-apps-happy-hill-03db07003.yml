@@ -37,6 +37,8 @@ jobs:
 
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps --only-shell chromium
+      - name: Install the text browser Lynx
+        run: sudo apt-get update && sudo apt-get install --yes lynx
       - name: Run tests
         run: npm test
       - name: Publish test results
