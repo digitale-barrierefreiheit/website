@@ -5,6 +5,7 @@
 @theme {
   --color-brand-blue: #1d71b8;
   --color-brand-blue-light: #8cc4f0;
+  --color-brand-blue-pale: #e8f3fc;
   --color-brand-blue-dark: #11558e;
   --color-brand-navy: #0d3f6b;
   --color-brand-navy-dark: #0a2c4b;
@@ -33,8 +34,11 @@
   --color-link: var(--color-brand-blue-dark);
   --color-link-hover: var(--color-brand-navy);
   --color-call-to-action-background: var(--color-brand-navy);
+  --color-call-to-action-highlight: var(--color-brand-navy);
+  --color-call-to-action-glow: transparent;
   --color-call-to-action-text: var(--color-white);
   --color-card-background: var(--color-brand-navy);
+  --color-card-accent: transparent;
 
   @variant dark {
     --color-background: var(--color-brand-anthracite-dark);
@@ -43,6 +47,7 @@
     --color-link: var(--color-brand-blue-light);
     --color-link-hover: var(--color-white);
     --color-call-to-action-background: var(--color-brand-blue-light);
+    --color-call-to-action-highlight: var(--color-brand-blue-light);
     --color-call-to-action-text: var(--color-brand-anthracite-dark);
   }
 }

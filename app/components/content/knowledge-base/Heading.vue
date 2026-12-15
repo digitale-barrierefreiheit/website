@@ -7,7 +7,7 @@ import headerImage from '~/assets/images/kb/professor.webp'
 </script>
 
 <template>
-  <PageHeader :image="{ src: headerImage, width: 1050, height: 700 }">
+  <PageHeader :image="{ src: headerImage, width: 1050, height: 700, focus: '70% 20%' }">
     <template #title>Wissenswertes</template>
     <p>
       Es gibt viele Angebote, die Barrierefreiheit versprechen. Doch nicht alle sind nachhaltig und

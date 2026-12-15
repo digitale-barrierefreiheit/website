@@ -16,7 +16,7 @@ import CardList from '~/components/patterns/CardList.vue'
         Unsere Vision ist eine digitale Welt ohne Barrieren.</strong
       >
     </header>
-    <CardList>
+    <CardList joined>
       <Card :heading-level="3">
         <template #title>Aufkl&auml;ren</template>
         <p>

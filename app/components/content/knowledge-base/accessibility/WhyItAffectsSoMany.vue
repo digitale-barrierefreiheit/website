@@ -127,7 +127,7 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-(--color-border);
+  @apply my-15 border-b-2 border-brand-gradient;
   @apply print:border-0 print:m-0;
 }
 

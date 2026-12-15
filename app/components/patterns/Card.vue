@@ -1,30 +1,18 @@
 <script setup lang="ts">
 /**
  * Card in a {@link CardList}: a heading and a short text on a surface of its own, optionally with a
- * decorative symbol in front of the heading or a decorative image above it. A card that teases a
- * page links to it with its heading and leads there wherever it is clicked. The heading has the
- * size of a third-level heading at every level, so that it fits into the card.
+ * decorative symbol in front of the heading. Surfaces that set an accent color give the card an
+ * edge in it at the top. The heading has the size of a third-level heading at every level, so that
+ * it fits into the card.
  */
 import { computed } from 'vue'
-import { NuxtLink } from '#components'
 
 /** Properties of the card, which the inline style of its heading reads. */
 const props = defineProps<{
   /** Level of the heading of the card: one level below the heading above the list. */
   headingLevel: 2 | 3 | 4
-  /** Path of the page that the card teases, or none. */
-  to?: string
   /** URL of an SVG image whose shape the card shows in front of the heading, or none. */
   symbol?: string
-  /** Decorative image above the heading, or none. */
-  image?: {
-    /** URL of the image. */
-    src: string
-    /** Width of the image in pixels, which reserves its space while it loads. */
-    width: number
-    /** Height of the image in pixels, which reserves its space while it loads. */
-    height: number
-  }
 }>()
 
 defineSlots<{
@@ -44,25 +32,14 @@ const symbolStyle = computed(() =>
 </script>
 
 <template>
-  <li class="card" :class="{ teaser: to }">
-    <img
-      v-if="image"
-      class="card-image"
-      :src="image.src"
-      alt=""
-      :width="image.width"
-      :height="image.height"
-      loading="lazy"
-      decoding="async"
-    />
+  <li class="card">
     <component
       :is="`h${headingLevel}`"
       class="card-title"
       :class="{ 'with-symbol': symbol }"
       :style="symbolStyle"
     >
-      <NuxtLink v-if="to" :to="to"><slot name="title" /></NuxtLink>
-      <slot v-else name="title" />
+      <slot name="title" />
     </component>
     <div class="card-text">
       <slot />
@@ -75,7 +52,8 @@ const symbolStyle = computed(() =>
 
 .card {
   @apply relative flex flex-col gap-4 m-0 p-card bg-(--color-card-background) text-white;
-  @apply print:block print:p-0 print:mt-6 print:bg-transparent print:text-inherit;
+  @apply border-t-4 border-(--color-card-accent);
+  @apply print:block print:p-0 print:mt-6 print:border-0 print:bg-transparent print:text-inherit;
   --color-link: var(--color-white);
   --color-link-hover: var(--color-white);
 
@@ -83,12 +61,6 @@ const symbolStyle = computed(() =>
     --color-link: currentColor;
     --color-link-hover: currentColor;
   }
-}
-
-.card-image {
-  @apply block -mx-card -mt-card mb-2 w-[calc(100%+2*var(--spacing-card))] max-w-none h-auto;
-  @apply aspect-3/2 object-cover;
-  @apply print:hidden;
 }
 
 .card-title {
@@ -101,15 +73,6 @@ const symbolStyle = computed(() =>
   @apply print:hidden;
   content: '';
   mask-image: var(--card-symbol);
-}
-
-.card.teaser .card-title a::after {
-  @apply absolute inset-0;
-  content: '';
-}
-
-.card.teaser:hover .card-title a {
-  @apply decoration-2;
 }
 
 .card-text :deep(p) {

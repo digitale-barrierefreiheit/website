@@ -65,8 +65,9 @@ app/
   layouts/default/          Default layout: skip link, header, main content, footer
   components/
     layout/                 Layout patterns: BaseLayout, Header, Footer, Main, Content, BlueBar,
-                            PageHeader with Breadcrumbs, TextSection, …
-    patterns/               Other reusable design patterns: CallToActionLink, Card, CardList
+                            PaleBlueBar, PageHeader with Breadcrumbs, …
+    patterns/               Other reusable design patterns: CallToActionLink, Card, CardList,
+                            MediaTeaser
     content/<area>/         Content sections of one page or area (home, knowledge-base/…)
     content/common/         Content sections shared by several pages, e.g. MembershipBanner
   assets/css/               main.css (entry) imports base.css (Tailwind, dark variant, theme
@@ -80,11 +81,11 @@ app/
                             images of a page
   __tests__/file-links.ts   Shared end-to-end assertion that a link to a file states its format and
                             size
-  __tests__/accessibility/  WCAG, page title, reflow, text-spacing, word-break, reduced-motion,
-                            text-size, heading-size, focus-appearance and print-contrast tests of
-                            all routes; target-size.ts: shared end-to-end assertion of the 44 × 44
-                            CSS pixel target size; contrast.ts: shared measurement of the contrast
-                            of text over images
+  __tests__/accessibility/  WCAG, contrast-over-backgrounds, page title, reflow, text-spacing,
+                            word-break, reduced-motion, text-size, heading-size, focus-appearance
+                            and print-contrast tests of all routes; target-size.ts: shared
+                            end-to-end assertion of the 44 × 44 CSS pixel target size; contrast.ts:
+                            shared measurement of the contrast of text over images and gradients
   __tests__/privacy/        Test that no route loads resources from third-party servers
   __tests__/performance/    Test that no route loads more than its page weight budget
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
@@ -106,7 +107,7 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 - **Level AA is the minimum** for every page, component and state. **Level AAA** success criteria SHOULD be met wherever feasible, e.g. a contrast of at least 7:1 (1.4.6), link purpose from the link text alone (2.4.9), targets of at least 44 × 44 CSS pixels (2.5.5) and an easily understandable reading level (3.1.5).
 - Use semantic HTML first and ARIA only where HTML has no native means. Links (`<a>`, `<NuxtLink>`) navigate, buttons (`<button>`) trigger actions; never swap their roles.
 - Keep the page structure intact: the skip link in `BaseLayout.vue`, exactly one `<main>`, labelled landmarks such as `<nav aria-label="…">`, exactly one `<h1>` per page and heading levels without gaps.
-- Every page below the home page starts with `PageHeader.vue`: its breadcrumb navigation shows where the page lies in the website (2.4.8), followed by the `<h1>`, an optional lead and an optional decorative image. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it.
+- Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it.
 - Every page MUST have its own descriptive title (`useHead` or `useSeoMeta`), e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`.
 - Everything MUST be operable with the keyboard alone, in a logical focus order and with a clearly visible focus indicator that is not hidden by other content.
 - Informative images need a German text alternative; decorative images get `alt=""` or are CSS backgrounds.
@@ -134,7 +135,7 @@ Everything MUST be tested, and the tests come first:
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB and for requests to third-party servers. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB and for requests to third-party servers. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
@@ -162,7 +163,8 @@ Everything MUST be tested, and the tests come first:
 - **Tailwind utility classes MUST NOT appear in templates.** They are used only with `@apply` inside the semantic classes.
 - Component styles live in the component's `<style scoped>` block, which starts with `@reference` to `app/assets/css/main.css` (relative path).
 - Site-wide styles of plain HTML elements belong in `global.css`, custom utilities (`@utility`) in `utilities.css` and theme variables in `base.css`.
-- Colors come from the theme variables in `base.css`: the brand colors `--color-brand-*`, taken from the logo, e.g. `bg-brand-navy`, and the color roles `--color-background`, `--color-text`, `--color-border`, `--color-link`, `--color-link-hover`, `--color-call-to-action-background`, `--color-call-to-action-text` and `--color-card-background`, which follow the color scheme. A surface with a background of its own sets the roles of the links, calls to action and cards on it, as `BlueBar.vue` does.
+- Colors come from the theme variables in `base.css`: the brand colors `--color-brand-*`, taken from the logo, e.g. `bg-brand-navy`, and the color roles `--color-background`, `--color-text`, `--color-border`, `--color-link`, `--color-link-hover`, `--color-call-to-action-background`, `--color-call-to-action-highlight`, `--color-call-to-action-glow`, `--color-call-to-action-text`, `--color-card-background` and `--color-card-accent`, which follow the color scheme. A surface with a background of its own sets the roles of the links, calls to action and cards on it, as `BlueBar.vue` does.
+- Neighboring sections of a page differ in their background: white, the navy band `BlueBar.vue` or the pale blue band `PaleBlueBar.vue`. Accents in the yellow of the logo, such as the edges of cards on navy, are used sparingly and never fill large areas such as buttons, because the saturated yellow glares.
 - Spacing that structures the page uses the spacing tokens of `base.css`, which grow on wider screens: `gutter` for the side margins of the content (`px-gutter`), `section` between sections (`py-section`) and `card` inside cards and tiles (`p-card`).
 - Font sizes are set in rem, so that text grows with the font size set in the browser; no text is smaller than 1rem. Headings get their sizes from the type scale in `global.css`; components SHOULD NOT change them. The only exception are the headings of cards, which `Card.vue` gives the size of third-level headings at every level, so that they fit into the card.
 - The focus indicator is defined once in `global.css` (`:focus-visible`): an anthracite outline with a yellow halo, visible on every background. Components MUST NOT remove or restyle it.

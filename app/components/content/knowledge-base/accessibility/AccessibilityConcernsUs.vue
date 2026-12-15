@@ -32,7 +32,7 @@ import CardList from '~/components/patterns/CardList.vue'
         Menschen, jeden Tag.
       </p>
     </div>
-    <CardList class="affected-senses">
+    <CardList class="affected-senses" joined>
       <Card :heading-level="3">
         <template #title>Sehen</template>
         <p>
@@ -66,7 +66,7 @@ import CardList from '~/components/patterns/CardList.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-(--color-border);
+  @apply my-15 border-b-2 border-brand-gradient;
   @apply print:border-0 print:my-0;
 }
 

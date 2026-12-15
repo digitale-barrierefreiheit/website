@@ -1,20 +1,13 @@
 /**
  * Checks the introduction at the top of the home page of the built site: its heading and subtitle
  * stand over the key visual of the association and MUST keep a contrast ratio of at least 4.5:1
- * with it, as WCAG success criterion 1.4.6 Contrast (Enhanced) requires for large text, and it
- * invites visitors to become a member.
+ * with it, as WCAG success criterion 1.4.6 Contrast (Enhanced) requires for large text. It leaves
+ * the key visual to the message alone, without a call to action.
  *
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { expectEnhancedTargetSize } from '../../../../__tests__/accessibility/target-size'
 import { measureLowestTextContrast } from '../../../../__tests__/accessibility/contrast'
-import { expectFormatAndSizeInLinkText } from '../../../../__tests__/file-links'
-
-/**
- * Path of the membership application form that the introduction links to.
- */
-const MEMBERSHIP_APPLICATION_PATH = '/files/mitgliedsantrag.pdf'
 
 /**
  * Lowest contrast ratio that WCAG success criterion 1.4.6 Contrast (Enhanced) allows for large
@@ -57,17 +50,16 @@ test('the subtitle belongs to the heading, which does not repeat it as its descr
   await expect(findMainHeading(page)).toHaveAccessibleDescription('')
 })
 
-test('the introduction links to the membership application', async ({ page }) => {
+test('the introduction shows its message without a call to action', async ({ page }) => {
   await page.goto('/')
 
-  const applicationLink = page
+  const introduction = page
     .getByRole('main')
-    .getByRole('link', { name: 'Mitglied werden' })
-    .first()
+    .locator('header')
+    .filter({ has: page.getByRole('heading', { level: 1 }) })
 
-  await expect(applicationLink).toHaveAttribute('href', MEMBERSHIP_APPLICATION_PATH)
-  await expectFormatAndSizeInLinkText(applicationLink)
-  await expectEnhancedTargetSize(applicationLink)
+  await expect(introduction).toHaveCount(1)
+  await expect(introduction.getByRole('link')).toHaveCount(0)
 })
 
 for (const colorScheme of COLOR_SCHEMES) {

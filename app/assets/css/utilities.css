@@ -27,3 +27,20 @@
     0 0 0.25em #000,
     0 0 0.5em rgb(0 0 0 / 0.8);
 }
+
+@utility border-brand-gradient {
+  border-image: linear-gradient(to right, var(--color-brand-blue), var(--color-brand-yellow)) 1;
+
+  @variant dark {
+    border-image: linear-gradient(
+        to right,
+        var(--color-brand-blue-light),
+        var(--color-brand-yellow)
+      )
+      1;
+  }
+
+  @variant print {
+    border-image: none;
+  }
+}

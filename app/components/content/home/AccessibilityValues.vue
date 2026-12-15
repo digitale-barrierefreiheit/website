@@ -52,7 +52,7 @@ import Content from '@/components/layout/Content.vue'
 @reference "../../../assets/css/main.css";
 
 .accessibility-values {
-  @apply pb-section md:flex-col lg:flex-row;
+  @apply py-section md:flex-col lg:flex-row;
   @apply print:m-0 print:p-0;
 }
 
