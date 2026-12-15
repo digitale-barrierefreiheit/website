@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 /**
- * Section of the home page on why accessibility pays off, with key figures and pictures of people
- * who use digital offers.
+ * Section of the home page on why accessibility pays off, with key figures, which stand out as
+ * large numbers above a short bar in the colors of the logo, and pictures of people who use digital
+ * offers.
  */
 import { ClientOnly } from '#components'
 
@@ -62,15 +63,23 @@ header h2 {
 }
 
 aside {
-  @apply lg:min-w-1/2 grid grid-cols-2 grid-rows-2 gap-5;
+  @apply lg:min-w-1/2 grid grid-cols-1 sm:grid-cols-2 content-start gap-x-8 gap-y-10;
 }
 
 aside p {
-  @apply block font-semibold border-b-1 border-b-brand-blue dark:border-b-brand-blue-light;
+  @apply block m-0 font-semibold;
 }
 
 aside p em {
-  @apply block text-3xl font-bold text-brand-blue-dark dark:text-brand-blue-light text-nowrap;
+  @apply block text-4xl sm:text-5xl lg:text-6xl leading-none font-extrabold not-italic;
+  @apply text-brand-navy dark:text-brand-blue-light text-nowrap;
+}
+
+aside p em::after {
+  @apply block w-14 h-1.5 mt-4 mb-3 bg-linear-to-r from-brand-blue to-brand-yellow;
+  @apply dark:from-brand-blue-light;
+  @apply print:hidden;
+  content: '';
 }
 
 aside p em abbr {

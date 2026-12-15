@@ -1,7 +1,8 @@
 /**
  * Checks the overview of the knowledge base on the built site: it introduces every article with a
  * teaser, whose heading links to the article and which leads to the article wherever it is
- * clicked.
+ * clicked. Under the pointer, the image of a teaser zooms in slightly, unless the user prefers
+ * reduced motion.
  *
  * @module
  */
@@ -64,5 +65,52 @@ for (const { title, path } of ARTICLES) {
     )
 
     await expect(page).toHaveURL(path)
+  })
+}
+
+/**
+ * Motion preferences of the user, each with whether the image of a teaser zooms in under the
+ * pointer: only when the user does not prefer reduced motion.
+ */
+const MOTION_PREFERENCES = [
+  { reducedMotion: 'no-preference', zoomsIn: true },
+  { reducedMotion: 'reduce', zoomsIn: false },
+] as const
+
+/**
+ * Measures how much wider an image is shown than at rest, after its running transitions ended.
+ *
+ * @param image - Locator of the image.
+ * @param widthAtRest - Width of the image at rest in CSS pixels.
+ * @returns The ratio of the current to the resting width, e.g. 1.04 for an image zoomed by 4 %.
+ */
+async function measureZoom(image: Locator, widthAtRest: number): Promise<number> {
+  await image.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  )
+  return ((await image.boundingBox())?.width ?? 0) / widthAtRest
+}
+
+for (const { reducedMotion, zoomsIn } of MOTION_PREFERENCES) {
+  test.describe(`with the motion preference "${reducedMotion}"`, () => {
+    test.use({ reducedMotion })
+
+    test(`the image of a teaser ${zoomsIn ? 'zooms in' : 'keeps still'} under the pointer`, async ({
+      page,
+    }) => {
+      await page.goto(KNOWLEDGE_BASE_PATH, { waitUntil: 'networkidle' })
+      const teaser = findTeasers(page).first()
+      const image = teaser.locator('img')
+      await teaser.scrollIntoViewIfNeeded()
+      const widthAtRest = (await image.boundingBox())?.width ?? 0
+
+      await teaser.hover()
+
+      if (zoomsIn) {
+        await expect.poll(() => measureZoom(image, widthAtRest)).toBeGreaterThan(1.02)
+      } else {
+        expect(await measureZoom(image, widthAtRest)).toBe(1)
+      }
+    })
   })
 }

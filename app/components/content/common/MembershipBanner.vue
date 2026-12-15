@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 /**
  * Banner at the end of every page that invites visitors to become a member of the association and
- * links to the membership application.
+ * links to the membership application. The segmented ring of the logo of the association shines
+ * faintly through the band at its edge.
  */
 import BlueBar from '~/components/layout/BlueBar.vue'
 import Content from '~/components/layout/Content.vue'
@@ -28,8 +29,26 @@ import MembershipApplicationLink from './MembershipApplicationLink.vue'
 <style scoped>
 @reference "../../../assets/css/main.css";
 
+aside {
+  @apply relative isolate;
+}
+
+aside::before {
+  @apply absolute inset-0 pointer-events-none bg-no-repeat;
+  @apply print:hidden;
+  background-image: url('@/assets/images/logo-ring.svg');
+  background-position: right -9rem top -3rem;
+  background-size: 20rem;
+  content: '';
+
+  @variant sm {
+    background-position: right -7rem center;
+    background-size: 34rem;
+  }
+}
+
 .membership-banner {
-  @apply py-section flex flex-col items-center gap-5;
+  @apply relative z-1 py-section flex flex-col items-center gap-5;
   @apply print:hidden;
 }
 
