@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * Footer of every page: the channels of the association, such as its app and its social media
- * profiles, above its provider identification. Print keeps the provider identification and leaves
- * out the channels.
+ * profiles, above its provider identification, separated by a line from blue to yellow. Print keeps
+ * the provider identification and leaves out the channels.
  */
 import MobileAppLinks from '~/components/layout/MobileAppLinks.vue'
 import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
@@ -77,8 +77,10 @@ footer > div {
 }
 
 footer > .channels {
-  @apply border-b border-brand-gray/40;
+  @apply border-b-2;
   @apply print:hidden;
+  border-image: linear-gradient(to right, var(--color-brand-blue-light), var(--color-brand-yellow))
+    1;
 }
 
 footer address {

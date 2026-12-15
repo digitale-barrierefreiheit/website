@@ -1,8 +1,8 @@
 /**
- * Checks the contrast of the texts on the pages of the built site that stand over an image or a
- * gradient, in light and dark mode, on a wide and on a narrow screen. axe-core cannot determine the
- * background of these texts and leaves their contrast unchecked, so it is measured on the rendered
- * pixels behind their glyphs instead. Every such text MUST keep a contrast ratio of at least 7:1,
+ * Checks the contrast of the texts on the pages of the built site that stand over an image, a
+ * gradient or a decorative pseudo-element, in light and dark mode, on a wide and on a narrow screen.
+ * axe-core cannot determine the background of these texts and leaves their contrast unchecked, so it
+ * is measured on the rendered pixels behind their glyphs instead. Every such text MUST keep a contrast ratio of at least 7:1,
  * or 4.5:1 if it is large, as WCAG success criterion 1.4.6 Contrast (Enhanced) requires.
  *
  * @module
@@ -28,9 +28,10 @@ const VIEWPORTS = [
 
 /**
  * Reasons for which axe-core leaves the contrast of a text unchecked that this test measures
- * instead: a background image and a background gradient.
+ * instead: a background image, a background gradient and a pseudo-element behind the text, e.g. a
+ * decorative graphic.
  */
-const UNCHECKED_BACKGROUNDS = new Set(['bgImage', 'bgGradient'])
+const UNCHECKED_BACKGROUNDS = new Set(['bgImage', 'bgGradient', 'pseudoContent'])
 
 /**
  * Data that the axe-core rule `color-contrast` reports about a text whose contrast it checked or

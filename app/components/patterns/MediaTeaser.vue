@@ -3,7 +3,8 @@
  * Teaser of a page in a row of its own: a large decorative image beside the heading and the text,
  * which wide screens show side by side and narrow screens one below the other. Its heading links to
  * the page, and the teaser leads there wherever it is clicked within its nearest positioned
- * ancestor, e.g. the list item around it.
+ * ancestor, e.g. the list item around it. Under the pointer, its image zooms in slightly within its
+ * frame, unless the user prefers reduced motion.
  */
 import { NuxtLink } from '#components'
 
@@ -35,15 +36,17 @@ defineSlots<{
 
 <template>
   <div class="media-teaser" :class="{ 'image-after-text': imageAfterText }">
-    <img
-      class="media-teaser-image"
-      :src="image.src"
-      alt=""
-      :width="image.width"
-      :height="image.height"
-      loading="lazy"
-      decoding="async"
-    />
+    <div class="media-teaser-frame">
+      <img
+        class="media-teaser-image"
+        :src="image.src"
+        alt=""
+        :width="image.width"
+        :height="image.height"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
     <div class="media-teaser-text">
       <component :is="`h${headingLevel}`">
         <NuxtLink :to="to"><slot name="title" /></NuxtLink>
@@ -66,13 +69,22 @@ defineSlots<{
   @apply md:grid-cols-[3fr_2fr];
 }
 
-.media-teaser-image {
-  @apply block w-full h-auto aspect-3/2 object-cover;
+.media-teaser-frame {
+  @apply overflow-hidden;
   @apply print:hidden;
 }
 
-.media-teaser.image-after-text .media-teaser-image {
+.media-teaser.image-after-text .media-teaser-frame {
   @apply md:order-last;
+}
+
+.media-teaser-image {
+  @apply block w-full h-auto aspect-3/2 object-cover;
+  @apply motion-safe:transition-[scale] motion-safe:duration-500 motion-safe:ease-out;
+}
+
+.media-teaser:hover .media-teaser-image {
+  @apply motion-safe:scale-104;
 }
 
 .media-teaser-text :is(h2, h3) {
