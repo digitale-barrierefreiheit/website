@@ -74,13 +74,18 @@ interface FocusedElement {
   isSkipLink: boolean
   /** Area around the element, within which its focus indicator is searched. */
   searchArea: ScreenArea
-  /** Area of a perimeter of the element as thick as {@link PERIMETER_THICKNESS}, in CSS pixels. */
+  /**
+   * Area of the part of a perimeter of the element as thick as {@link PERIMETER_THICKNESS} that lies
+   * on the screen, in CSS pixels. An element taller or wider than the screen, e.g. a scrolling
+   * table, shows only part of its perimeter at a time.
+   */
   perimeterArea: number
 }
 
 /**
  * Describes the element that has the keyboard focus and scrolls it to the middle of the screen,
- * so that its whole focus indicator is on the screen. Runs in the browser.
+ * so that its whole focus indicator is on the screen, or as much of it as fits. Runs in the
+ * browser.
  *
  * @param measures - Margin around the element within which its focus indicator is searched and
  *   thickness of the perimeter that the focus indicator MUST cover at least, in CSS pixels.
@@ -114,10 +119,17 @@ function describeFocusedElement(measures: {
       width: Math.min(document.documentElement.clientWidth, Math.ceil(right)) - x,
       height: Math.min(document.documentElement.clientHeight, Math.ceil(bottom)) - y,
     },
-    perimeterArea: boxes.reduce(
-      (area, box) => area + 2 * measures.perimeterThickness * (box.width + box.height),
-      0,
-    ),
+    perimeterArea: boxes.reduce((area, box) => {
+      const screenWidth = document.documentElement.clientWidth
+      const screenHeight = document.documentElement.clientHeight
+      const visibleWidth = Math.max(0, Math.min(box.right, screenWidth) - Math.max(box.left, 0))
+      const visibleHeight = Math.max(0, Math.min(box.bottom, screenHeight) - Math.max(box.top, 0))
+      const visibleHorizontalEdges = Number(box.top >= 0) + Number(box.bottom <= screenHeight)
+      const visibleVerticalEdges = Number(box.left >= 0) + Number(box.right <= screenWidth)
+      const visibleEdgeLength =
+        visibleHorizontalEdges * visibleWidth + visibleVerticalEdges * visibleHeight
+      return area + measures.perimeterThickness * visibleEdgeLength
+    }, 0),
   }
 }
 

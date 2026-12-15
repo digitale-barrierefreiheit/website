@@ -55,6 +55,19 @@ function findBrokenWords(): string[] {
   const BREAK_CHARACTERS = /[-­‐–—]/
 
   /**
+   * Finds the box of the glyph of a character. Its bounding box is not enough: a character that
+   * follows a line break at a soft hyphen also has the box of the hyphen that the browser shows at
+   * the end of the line before.
+   *
+   * @param range - Range that contains exactly the character.
+   * @returns The box of the glyph of the character.
+   */
+  function findGlyphBox(range: Range): DOMRect {
+    const boxes = range.getClientRects()
+    return boxes[boxes.length - 1] ?? range.getBoundingClientRect()
+  }
+
+  /**
    * Finds where a word of a text node continues on the next line.
    *
    * @param text - Text node that contains the word.
@@ -75,7 +88,7 @@ function findBrokenWords(): string[] {
     for (let index = 1; index < length; index++) {
       range.setStart(text, start + index)
       range.setEnd(text, start + index + 1)
-      const character = range.getBoundingClientRect()
+      const character = findGlyphBox(range)
       if (character.top > firstLineTop + character.height / 2) {
         return index
       }

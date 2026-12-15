@@ -1,5 +1,7 @@
-<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'>
-  <circle cx='16' cy='16' r='16' fill='#024a71'/>
-  <line x1='9' y1='9' x2='23' y2='23' stroke='white' stroke-width='2'/>
-  <line x1='9' y1='23' x2='23' y2='9' stroke='white' stroke-width='2'/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <mask id="cross">
+    <rect width="32" height="32" fill="#fff"/>
+    <path d="M10 10l12 12M10 22 22 10" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  </mask>
+  <circle cx="16" cy="16" r="16" mask="url(#cross)"/>
 </svg>

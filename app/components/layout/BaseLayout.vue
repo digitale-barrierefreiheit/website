@@ -1,3 +1,20 @@
+<script setup lang="ts">
+/**
+ * Frame of every page: a skip link to the main content, which appears when it has the focus,
+ * followed by the header, the main content and the footer.
+ */
+defineSlots<{
+  /** Header of the page. */
+  header(): unknown
+  /** Main content of the page. */
+  main?(): unknown
+  /** Main content of the page, if the slot `main` is not used. */
+  default?(): unknown
+  /** Footer of the page. */
+  footer(): unknown
+}>()
+</script>
+
 <template>
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
   <slot name="header" />

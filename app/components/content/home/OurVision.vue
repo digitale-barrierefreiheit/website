@@ -1,5 +1,10 @@
 <script lang="ts" setup>
+/**
+ * Vision of the association on the home page and the four ways in which it pursues it.
+ */
 import Content from '~/components/layout/Content.vue'
+import Card from '~/components/patterns/Card.vue'
+import CardList from '~/components/patterns/CardList.vue'
 </script>
 
 <template>
@@ -11,36 +16,36 @@ import Content from '~/components/layout/Content.vue'
         Unsere Vision ist eine digitale Welt ohne Barrieren.</strong
       >
     </header>
-    <dl>
-      <div>
-        <dt>Aufkl&auml;ren</dt>
-        <dd>
+    <CardList joined>
+      <Card :heading-level="3">
+        <template #title>Aufkl&auml;ren</template>
+        <p>
           Wir schaffen Bewusstsein f&uuml;r digitale Barrieren: durch Veranstaltungen, Publikationen
           und &ouml;ffentlichkeitswirksame Aktionen.
-        </dd>
-      </div>
-      <div>
-        <dt>Vernetzen</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Vernetzen</template>
+        <p>
           Wir bringen Menschen und Organisationen zusammen, die sich f&uuml;r digitale Inklusion
           einsetzen. Interdisziplin&auml;r und praxisnah.
-        </dd>
-      </div>
-      <div>
-        <dt>Beraten</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Beraten</template>
+        <p>
           Wir unterst&uuml;tzen Verwaltungen, Bildungseinrichtungen und Initiativen auf ihrem Weg zu
           mehr Barrierefreiheit. Unabh&auml;ngig und gemeinn&uuml;tzig.
-        </dd>
-      </div>
-      <div>
-        <dt>Ver&auml;ndern</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Ver&auml;ndern</template>
+        <p>
           Wir machen Barrierefreiheit zum Thema, wo sie bisher &uuml;bersehen wurde. Mit Haltung,
           Know-How und gesellschaftlichem Anspruch.
-        </dd>
-      </div>
-    </dl>
+        </p>
+      </Card>
+    </CardList>
   </Content>
 </template>
 
@@ -53,7 +58,7 @@ import Content from '~/components/layout/Content.vue'
 }
 
 .our-vision header {
-  @apply flex flex-wrap gap-10;
+  @apply flex flex-wrap gap-x-10 mb-4;
   @apply print:block;
 }
 
@@ -63,30 +68,5 @@ import Content from '~/components/layout/Content.vue'
 
 .our-vision header strong {
   @apply block ml-auto self-end my-5 text-lg sm:text-xl font-semibold;
-}
-
-.our-vision dl {
-  @apply flex flex-wrap gap-0;
-  @apply print:block;
-}
-
-.our-vision dl > div {
-  @apply p-card bg-brand-navy dark:bg-brand-navy-dark text-white m-0;
-  @apply sm:max-w-1/2 xl:max-w-1/4;
-  @apply sm:border-b-1 sm:border-b-white xl:border-b-0;
-  @apply print:max-w-full print:w-auto print:border-0 print:text-black print:p-0 print:pt-5 print:bg-transparent;
-}
-
-.our-vision dl > div:nth-child(odd) {
-  @apply bg-brand-blue-dark dark:bg-brand-navy;
-  @apply print:bg-transparent;
-}
-
-.our-vision dl > div > dt {
-  @apply text-xl sm:text-2xl font-bold mb-5;
-  @apply print:m-0;
-}
-.our-vision dl > div > dd {
-  @apply m-0;
 }
 </style>

@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the home page on why accessibility pays off, with key figures and pictures of people
+ * who use digital offers.
+ */
 import { ClientOnly } from '#components'
 
 import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue'
@@ -48,8 +52,8 @@ import Content from '@/components/layout/Content.vue'
 @reference "../../../assets/css/main.css";
 
 .accessibility-values {
-  @apply pb-section md:flex-col lg:flex-row;
-  @apply print:m-0 print:mt-15 print:p-0 print:px-9;
+  @apply py-section md:flex-col lg:flex-row;
+  @apply print:m-0 print:p-0;
 }
 
 header h2 {

@@ -1,11 +1,12 @@
 /**
  * Checks the introduction at the top of the home page of the built site: its heading and subtitle
  * stand over the key visual of the association and MUST keep a contrast ratio of at least 4.5:1
- * with it, as WCAG success criterion 1.4.6 Contrast (Enhanced) requires for large text.
+ * with it, as WCAG success criterion 1.4.6 Contrast (Enhanced) requires for large text. It leaves
+ * the key visual to the message alone, without a call to action.
  *
  * @module
  */
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { measureLowestTextContrast } from '../../../../__tests__/accessibility/contrast'
 
 /**
@@ -25,6 +26,42 @@ const COLOR_SCHEMES = ['light', 'dark'] as const
  */
 const SCREEN_WIDTHS = [320, 390, 768, 1024, 1280, 1440] as const
 
+/**
+ * Finds the main heading of the home page, which the introduction starts with.
+ *
+ * @param page - Home page.
+ * @returns Locator of the heading.
+ */
+function findMainHeading(page: Page): Locator {
+  return page.getByRole('main').getByRole('heading', { level: 1 })
+}
+
+test('the subtitle belongs to the heading, which does not repeat it as its description', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const headingGroup = page
+    .getByRole('main')
+    .locator('hgroup')
+    .filter({ has: page.getByRole('heading', { level: 1 }) })
+
+  await expect(headingGroup).toContainText('Inklusion beginnt online')
+  await expect(findMainHeading(page)).toHaveAccessibleDescription('')
+})
+
+test('the introduction shows its message without a call to action', async ({ page }) => {
+  await page.goto('/')
+
+  const introduction = page
+    .getByRole('main')
+    .locator('header')
+    .filter({ has: page.getByRole('heading', { level: 1 }) })
+
+  await expect(introduction).toHaveCount(1)
+  await expect(introduction.getByRole('link')).toHaveCount(0)
+})
+
 for (const colorScheme of COLOR_SCHEMES) {
   for (const width of SCREEN_WIDTHS) {
     test.describe(`in ${colorScheme} mode on a ${width} CSS pixel wide screen`, () => {
@@ -34,7 +71,7 @@ for (const colorScheme of COLOR_SCHEMES) {
         await page.goto('/', { waitUntil: 'networkidle' })
         await page.evaluate(() => document.fonts.ready)
 
-        const heading = page.getByRole('heading', { level: 1 })
+        const heading = findMainHeading(page)
         const subtitle = page.getByText('Inklusion beginnt online')
 
         expect(await measureLowestTextContrast(heading), 'heading').toBeGreaterThanOrEqual(

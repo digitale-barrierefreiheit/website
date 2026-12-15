@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * Section of the home page on what drives the association and what it stands for.
+ */
 import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue'
 </script>
 
@@ -31,7 +34,7 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
     <aside>
       <img
         src="@/assets/images/home/inklusion.webp"
-        alt="Symbolbild: Zwei Hände umfassen bunte Spielsteine, die Menschen symbolisieren."
+        alt="Symbolbild: Zwei H&auml;nde umfassen bunte Spielsteine, die Menschen symbolisieren."
       />
     </aside>
   </ContentWithRightAside>

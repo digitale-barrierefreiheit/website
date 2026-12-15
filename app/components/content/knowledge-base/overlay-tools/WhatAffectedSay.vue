@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about overlay tools with what affected people and associations say about
+ * them.
+ */
 import Content from '@/components/layout/Content.vue'
 </script>
 
@@ -52,6 +56,7 @@ import Content from '@/components/layout/Content.vue'
 
 header {
   @apply text-center pt-section pb-10;
+  @apply print:text-left print:pt-0;
 }
 
 header h2 {
@@ -59,13 +64,14 @@ header h2 {
 }
 
 .quotes {
-  @apply grid grid-cols-1 lg:grid-cols-3 gap-5;
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-5 pb-section;
   @apply print:block;
 }
 
 .quotes figure {
-  @apply flex flex-col gap-5 w-full p-card border-1 border-brand-blue;
-  @apply print:block print:gap-0 print:p-0;
+  @apply flex flex-col gap-5 w-full p-card border-1 border-brand-blue bg-white;
+  @apply dark:border-brand-blue-light dark:bg-brand-anthracite-dark;
+  @apply print:block print:gap-0 print:p-0 print:bg-transparent;
 }
 
 .quotes figure > blockquote {

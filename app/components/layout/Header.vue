@@ -23,6 +23,7 @@ import SiteLogo from '~/components/layout/SiteLogo.vue'
 .site-header-bar {
   @apply relative z-10 screen-centered flex flex-wrap items-center gap-x-3 px-gutter;
   @apply min-h-30;
+  @apply print:px-0;
 }
 
 .site-header-logo {

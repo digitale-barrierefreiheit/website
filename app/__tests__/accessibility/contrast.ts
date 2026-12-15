@@ -1,8 +1,8 @@
 /**
- * Measurement of the contrast of text over images for the end-to-end tests, as WCAG success
- * criteria 1.4.3 Contrast (Minimum) and 1.4.6 Contrast (Enhanced) require it. axe-core cannot
- * measure the contrast of text over a background image, so the text is compared with the rendered
- * pixels behind it.
+ * Measurement of the contrast of text over images and gradients for the end-to-end tests, as WCAG
+ * success criteria 1.4.3 Contrast (Minimum) and 1.4.6 Contrast (Enhanced) require it. axe-core
+ * cannot measure the contrast of text over a background image or gradient, so the text is compared
+ * with the rendered pixels behind it.
  *
  * @module
  */

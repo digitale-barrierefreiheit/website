@@ -5,6 +5,7 @@
  */
 import BlueBar from '~/components/layout/BlueBar.vue'
 import Content from '~/components/layout/Content.vue'
+import MembershipApplicationLink from './MembershipApplicationLink.vue'
 </script>
 
 <template>
@@ -18,7 +19,7 @@ import Content from '~/components/layout/Content.vue'
             Deutschland.</strong
           >
         </p>
-        <a class="membership-application" href="/files/mitgliedsantrag.pdf">Mitglied werden</a>
+        <MembershipApplicationLink />
       </Content>
     </BlueBar>
   </aside>
@@ -38,10 +39,5 @@ p {
 
 strong {
   @apply text-3xl sm:text-5xl leading-relaxed;
-}
-
-.membership-application {
-  @apply block py-3 px-7 border-1 bg-white text-center font-bold text-brand-navy;
-  @apply dark:border-2 dark:border-white dark:bg-brand-anthracite-dark dark:text-white;
 }
 </style>

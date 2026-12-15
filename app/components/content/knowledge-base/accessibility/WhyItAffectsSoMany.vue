@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about digital accessibility on why barriers affect so many people who see,
+ * use their hands, understand or hear less well, with figures and their sources.
+ */
 import Content from '@/components/layout/Content.vue'
 </script>
 
@@ -123,7 +127,7 @@ import Content from '@/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-(--color-border);
+  @apply my-15 border-b-2 border-brand-gradient;
   @apply print:border-0 print:m-0;
 }
 

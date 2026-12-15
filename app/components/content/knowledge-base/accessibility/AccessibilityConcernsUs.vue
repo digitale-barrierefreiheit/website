@@ -1,5 +1,11 @@
 <script lang="ts" setup>
+/**
+ * Section of the article about digital accessibility on whom barriers affect: an introduction and
+ * cards on seeing, clicking and understanding.
+ */
 import Content from '~/components/layout/Content.vue'
+import Card from '~/components/patterns/Card.vue'
+import CardList from '~/components/patterns/CardList.vue'
 </script>
 
 <template>
@@ -26,33 +32,33 @@ import Content from '~/components/layout/Content.vue'
         Menschen, jeden Tag.
       </p>
     </div>
-    <div class="cards">
-      <div>
-        <h3>Sehen</h3>
+    <CardList class="affected-senses" joined>
+      <Card :heading-level="3">
+        <template #title>Sehen</template>
         <p>
           Millionen Menschen in Deutschland leben mit Sehbeeintr&auml;chtigungen: von
           Fehlsichtigkeit bis Farbenblindheit. Digitale Angebote m&uuml;ssen lesbar, kontrastreich
           und flexibel bedienbar sein.
         </p>
-      </div>
-      <div>
-        <h3>Klicken</h3>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Klicken</template>
         <p>
           Motorische Einschr&auml;nkungen, Parkinson, Schlaganf&auml;lle oder Nervenerkrankungen
           erschweren die Bedienung von Maus und Tastatur. Barrierefreiheit schafft alternative Wege
           zur Interaktion.
         </p>
-      </div>
-      <div>
-        <h3>Verstehen</h3>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Verstehen</template>
         <p>
           Kognitive oder sensorische Einschr&auml;nkungen, Demenz,
           <abbr title="Aufmerksamkeitsdefizit- und Hyperaktivit&auml;tsst&ouml;rung">ADHS</abbr>
           oder H&ouml;rbehinderungen erfordern verst&auml;ndliche Sprache, klare Strukturen und
           Inhalte, die auch ohne Ton oder &Uuml;berforderung zug&auml;nglich sind.
         </p>
-      </div>
-    </div>
+      </Card>
+    </CardList>
   </Content>
 </template>
 
@@ -60,7 +66,7 @@ import Content from '~/components/layout/Content.vue'
 @reference '../../../../assets/css/main.css';
 
 header {
-  @apply my-15 border-b-1 border-b-(--color-border);
+  @apply my-15 border-b-2 border-brand-gradient;
   @apply print:border-0 print:my-0;
 }
 
@@ -74,29 +80,8 @@ div.right-aligned {
   @apply print:m-0 print:p-0;
 }
 
-div.cards {
-  @apply flex flex-wrap gap-0;
-  @apply print:block;
-}
-
-div.cards > div {
-  @apply p-card bg-brand-navy dark:bg-brand-navy-dark text-white m-0;
-  @apply sm:max-w-1/2 lg:max-w-1/3;
-  @apply sm:border-b-1 sm:border-b-white lg:border-b-0;
-  @apply print:w-auto print:max-w-full print:bg-transparent print:text-black print:p-0;
-}
-
-div.cards > div:nth-child(odd) {
-  @apply bg-brand-blue-dark dark:bg-brand-navy;
-  @apply print:bg-transparent;
-}
-
-div.cards > div > h3 {
-  @apply mb-5;
-  @apply print:mb-0 print:mt-5;
-}
-
-div.cards > div > p {
-  @apply m-0;
+.affected-senses {
+  @apply mb-section;
+  @apply print:mb-0;
 }
 </style>

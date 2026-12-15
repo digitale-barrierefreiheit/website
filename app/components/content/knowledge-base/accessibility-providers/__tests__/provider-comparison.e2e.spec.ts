@@ -2,7 +2,8 @@
  * Checks the table that compares providers of accessibility audits on the built site: it MUST have
  * a name, every column header MUST stand above its column, and the rating of every answer MUST be
  * perceivable without colors, as WCAG success criteria 1.3.1 Info and Relationships and 1.4.1 Use
- * of Color require.
+ * of Color require. On narrow screens only the table scrolls, in a region that keyboard users can
+ * reach, while the criteria stay in view.
  *
  * @module
  */
@@ -51,6 +52,11 @@ const RATED_ANSWERS = [
 ] as const
 
 /**
+ * Hint above the table on narrow screens on how to see all its columns.
+ */
+const SCROLL_HINT = 'Scrollen oder wischen Sie seitlich, um alle Anbieter zu sehen.'
+
+/**
  * Names of the ratings that the legend above the table MUST explain.
  */
 const RATING_NAMES = ['positiv', 'eingeschränkt', 'negativ'] as const
@@ -63,6 +69,16 @@ const RATING_NAMES = ['positiv', 'eingeschränkt', 'negativ'] as const
  */
 function findComparisonTable(page: Page): Locator {
   return page.getByRole('table', { name: 'Tabellarische Gegenüberstellung' })
+}
+
+/**
+ * Finds the region in which the comparison table scrolls on narrow screens.
+ *
+ * @param page - Page with the comparison.
+ * @returns Locator of the region, which the heading above the table names.
+ */
+function findScrollRegion(page: Page): Locator {
+  return page.getByRole('region', { name: 'Tabellarische Gegenüberstellung' })
 }
 
 /**
@@ -116,6 +132,63 @@ for (const width of SCREEN_WIDTHS) {
     })
   })
 }
+
+test.describe('on a 390 CSS pixel wide screen', () => {
+  test.use({ viewport: { width: 390, height: 800 } })
+
+  test('only the table scrolls, in a region that keyboard users can reach', async ({ page }) => {
+    await page.goto(COMPARISON_PATH)
+
+    const region = findScrollRegion(page)
+
+    await expect(region).toHaveAttribute('tabindex', '0')
+    await expect(region.getByRole('table')).toHaveCount(1)
+    await expect(region.getByRole('list', { name: 'Bewertung' })).toHaveCount(0)
+    expect(await region.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true)
+  })
+
+  test('the criteria stay in view while the table scrolls', async ({ page }) => {
+    await page.goto(COMPARISON_PATH)
+
+    const region = findScrollRegion(page)
+    const criterion = findComparisonTable(page).getByRole('rowheader').first()
+    const regionStart = (await region.boundingBox())?.x
+
+    await region.evaluate((element) => element.scrollTo({ left: element.scrollWidth }))
+
+    expect((await criterion.boundingBox())?.x).toBeCloseTo(regionStart ?? NaN, 0)
+  })
+
+  test('a hint explains how to see all providers', async ({ page }) => {
+    await page.goto(COMPARISON_PATH)
+
+    await expect(page.getByText(SCROLL_HINT)).toBeVisible()
+  })
+})
+
+test('wide screens show the whole table without a hint to scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto(COMPARISON_PATH)
+
+  const region = findScrollRegion(page)
+
+  expect(await region.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(false)
+  await expect(page.getByText(SCROLL_HINT)).toBeHidden()
+})
+
+test('every linked criterion leads to its definition', async ({ page }) => {
+  await page.goto(COMPARISON_PATH)
+
+  const criterionLinks = findComparisonTable(page).getByRole('rowheader').getByRole('link')
+
+  expect(await criterionLinks.count()).toBeGreaterThan(0)
+  for (const link of await criterionLinks.all()) {
+    const target = page.locator((await link.getAttribute('href')) ?? '')
+
+    expect(await target.evaluate((element) => element.tagName)).toBe('DT')
+    await expect(target).toHaveText((await link.textContent())?.trim() ?? '')
+  }
+})
 
 for (const { criterion, provider, answer, rating } of RATED_ANSWERS) {
   test(`the answer of ${provider} to "${criterion}" names its rating in text`, async ({ page }) => {

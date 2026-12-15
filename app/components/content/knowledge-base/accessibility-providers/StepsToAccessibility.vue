@@ -1,5 +1,11 @@
 <script lang="ts" setup>
+/**
+ * Section of the comparison of providers on the six steps that make digital offers accessible for
+ * good, in their order.
+ */
 import Content from '@/components/layout/Content.vue'
+import Card from '@/components/patterns/Card.vue'
+import CardList from '@/components/patterns/CardList.vue'
 </script>
 
 <template>
@@ -19,51 +25,51 @@ import Content from '@/components/layout/Content.vue'
       Vorgaben erf&uuml;llt und echte digitale Teilhabe erm&ouml;glicht werden: im Sinne der
       betroffenen Menschen.
     </p>
-    <dl>
-      <div>
-        <dt>Bestandsanalyse</dt>
-        <dd>
+    <CardList class="steps" ordered>
+      <Card :heading-level="3">
+        <template #title>Bestandsanalyse</template>
+        <p>
           Die Website wird gr&uuml;ndlich gepr&uuml;ft: Seite f&uuml;r Seite. Automatisierte Tools
           reichen daf&uuml;r nicht aus. Nur ein vollst&auml;ndiges Audit deckt alle Barrieren auf.
-        </dd>
-      </div>
-      <div>
-        <dt>Technische Korrektur</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Technische Korrektur</template>
+        <p>
           Webagentur oder Entwickler setzen die technischen Anpassungen um - auf Basis der Analyse,
           mit dem Ziel: gesetzeskonforme, zug&auml;ngliche Websites.
-        </dd>
-      </div>
-      <div>
-        <dt>Inhaltliche Korrektur</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Inhaltliche Korrektur</template>
+        <p>
           Texte, Bilder, <abbr title="Portable Document Format">PDF</abbr>s und Strukturen werden
           angepasst. Redaktionelle Barrieren werden beseitigt - verst&auml;ndlich, klar und
           inklusiv.
-        </dd>
-      </div>
-      <div>
-        <dt>Nachpr&uuml;fung</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Nachpr&uuml;fung</template>
+        <p>
           Ein zweites Audit dokumentiert, ob die Korrekturen erfolgreich waren. Nur so l&auml;sst
           sich echte Barrierefreiheit nachweisen.
-        </dd>
-      </div>
-      <div>
-        <dt>Schulung des Teams</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Schulung des Teams</template>
+        <p>
           Redakteur<span class="gender-colon"></span>innen werden geschult, um neue Inhalte
           barrierefrei zu pflegen und neue Fehler von Anfang an zu vermeiden.
-        </dd>
-      </div>
-      <div>
-        <dt>Regelm&auml;&szlig;ige Audits</dt>
-        <dd>
+        </p>
+      </Card>
+      <Card :heading-level="3">
+        <template #title>Regelm&auml;&szlig;ige Audits</template>
+        <p>
           Barrierefreiheit ist kein einmaliges Projekt. Regelm&auml;&szlig;ige Pr&uuml;fungen
           stellen sicher, dass sie dauerhaft erhalten bleibt.
-        </dd>
-      </div>
-    </dl>
+        </p>
+      </Card>
+    </CardList>
   </Content>
 </template>
 
@@ -79,25 +85,7 @@ h2 {
   @apply my-5;
 }
 
-dl {
-  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 flex-wrap gap-5 [counter-reset:_step];
-  @apply print:block;
-}
-
-dl > div {
-  @apply flex flex-col gap-5 w-full m-0 p-card bg-brand-blue-dark dark:bg-brand-navy;
-  @apply [counter-increment:_step];
-  @apply print:block print:gap-0 print:p-0 print:mb-2 print:bg-transparent;
-}
-
-dl > div > dt {
-  @apply before:block before:content-[counter(step,_decimal-leading-zero)] before:mb-5;
-  @apply before:text-base before:font-mono;
-  @apply text-xl sm:text-2xl font-bold leading-snug;
-  @apply print:before:inline-block print:before:mr-2 print:before:text-lg print:text-xl;
-}
-
-dl > div > dd {
-  @apply mx-0;
+.steps {
+  @apply mt-8;
 }
 </style>

@@ -1,9 +1,25 @@
 <script lang="ts" setup>
+/**
+ * Section of the page content with asides, e.g. images or key figures, which wide screens show to
+ * the right of the rest of the content and narrow screens below it.
+ */
 import Content from './Content.vue'
 
 import { useSlots, computed } from 'vue'
 import _ from 'lodash'
 
+defineSlots<{
+  /** Content of the section, whose `<aside>` elements are shown as asides. */
+  default?(): unknown
+  /** Further content of the section, whose `<aside>` elements are shown as asides. */
+  content?(): unknown
+  /** Asides of the section. */
+  aside?(): unknown
+}>()
+
+/**
+ * Children of the section, split into the asides and the rest of the content.
+ */
 const slots = computed(() => {
   const originalSlots = useSlots()
   const groupedDefaultSlots = _.groupBy(

@@ -162,8 +162,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
 }
 
 .navigation-links .call-to-action a {
-  @apply px-4 border-2 border-transparent bg-brand-navy text-white;
-  @apply dark:bg-brand-navy-dark dark:border-white;
+  @apply px-4 border-2 border-transparent;
+  background-color: var(--color-call-to-action-background);
+  color: var(--color-call-to-action-text);
 }
 
 @media (scripting: enabled) {

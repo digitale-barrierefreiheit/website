@@ -6,7 +6,7 @@
  *
  * @module
  */
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 /**
  * Path of the article about overlay tools.
@@ -22,6 +22,32 @@ const MINIMUM_CONTRAST = 3
  * Color schemes in which the symbols MUST be visible.
  */
 const COLOR_SCHEMES = ['light', 'dark'] as const
+
+/**
+ * Heading of the section with the reasons why overlay tools are no solution, whose cards show a
+ * cross in front of their headings.
+ */
+const REASONS_HEADING = 'Warum Overlay-Tools keine nachhaltige Lösung sind'
+
+/**
+ * Heading of the section with the features of browsers, which show a check mark in front of their
+ * headings.
+ */
+const FEATURES_HEADING = 'Der Browser kann vieles längst'
+
+/**
+ * Finds the section of the article that a second-level heading introduces.
+ *
+ * @param page - Article about overlay tools.
+ * @param heading - Text of the heading of the section.
+ * @returns Locator of the section.
+ */
+function findSectionHeadedBy(page: Page, heading: string): Locator {
+  return page
+    .getByRole('main')
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { level: 2, name: heading }) })
+}
 
 /**
  * Finds the highest contrast ratio between any pixel of a screenshot and its top left pixel. Runs
@@ -99,9 +125,9 @@ for (const colorScheme of COLOR_SCHEMES) {
       await page.goto(ARTICLE_PATH, { waitUntil: 'networkidle' })
 
       const symbolHolders = {
-        reasons: page.getByRole('main').locator('dt'),
+        reasons: findSectionHeadedBy(page, REASONS_HEADING).getByRole('heading', { level: 3 }),
         quotes: page.getByRole('main').locator('blockquote'),
-        features: page.getByRole('main').getByRole('heading', { level: 3 }),
+        features: findSectionHeadedBy(page, FEATURES_HEADING).getByRole('heading', { level: 3 }),
       }
 
       for (const [group, holders] of Object.entries(symbolHolders)) {

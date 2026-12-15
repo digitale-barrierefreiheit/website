@@ -9,6 +9,7 @@ import OurVision from '~/components/content/home/OurVision.vue'
 import AccessibilityValues from '~/components/content/home/AccessibilityValues.vue'
 
 import BlueBar from '~/components/layout/BlueBar.vue'
+import PaleBlueBar from '~/components/layout/PaleBlueBar.vue'
 
 useHead({ title: 'Digitale Barrierefreiheit e.V. – Wir geben digitaler Inklusion eine Stimme' })
 </script>
@@ -19,5 +20,7 @@ useHead({ title: 'Digitale Barrierefreiheit e.V. – Wir geben digitaler Inklusi
     <WhatDrivesUs />
   </BlueBar>
   <OurVision />
-  <AccessibilityValues />
+  <PaleBlueBar>
+    <AccessibilityValues />
+  </PaleBlueBar>
 </template>
