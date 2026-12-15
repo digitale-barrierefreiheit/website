@@ -21,8 +21,8 @@ import crossSymbol from '@/assets/images/kb/overlay-tools/circle-with-cross.svg'
           Farbkontraste oder Schriftgr&ouml;&szlig;en. Tiefgreifende strukturelle Probleme, wie
           fehlende Alternativtexte f&uuml;r Bilder, unzureichende Tastaturnavigation oder
           fehlerhafte semantische Strukturen, bleiben bestehen. Automatisierte Werkzeuge erkennen
-          und beheben lediglich etwa 20%-30% der Barrieren; der Gro&szlig;teil erfordert manuelle
-          &Uuml;berpr&uuml;fung und Anpassung.
+          und beheben lediglich etwa 20&ndash;30&#x202F;% der Barrieren; der Gro&szlig;teil
+          erfordert manuelle &Uuml;berpr&uuml;fung und Anpassung.
         </p>
       </Card>
       <Card :heading-level="3" :symbol="crossSymbol">
@@ -45,12 +45,12 @@ import crossSymbol from '@/assets/images/kb/overlay-tools/circle-with-cross.svg'
           >) oder gesetzlicher Vorgaben wie dem Americans with Disabilities Act (<abbr
             title="Americans with Disabilities Act"
             >ADA</abbr
-          >). In den <abbr title="United States of Amerika">USA</abbr> wurden 2023 &uuml;ber 900
-          Klagen gegen Websites eingereicht, die trotz Einsatzes von Overlay-Tools nicht
+          >). In den <abbr title="Vereinigte Staaten von Amerika">USA</abbr> wurden 2023 &uuml;ber
+          900 Klagen gegen Websites eingereicht, die trotz Einsatzes von Overlay-Tools nicht
           barrierefrei waren. Der
           <abbr title="Deutscher Blinden- und Sehbehindertenverband e.V.">DBSV</abbr> warnt:
-          &quot;Overlay-Tools bieten keine Rechtssicherheit - sie wiegen Betreiber in falscher
-          Sicherheit.&quot;
+          &bdquo;Overlay-Tools bieten keine Rechtssicherheit &ndash; sie wiegen Betreiber in
+          falscher Sicherheit.&ldquo;
         </p>
       </Card>
       <Card :heading-level="3" :symbol="crossSymbol">

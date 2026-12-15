@@ -13,12 +13,12 @@ import Content from '@/components/layout/Content.vue'
         <h2>Der Browser kann vieles l&auml;ngst</h2>
       </header>
       <p>
-        Viele Funktionen, die Overlay-Tools versprechen - etwa Textvergr&ouml;&szlig;erung,
-        Farbkontraste oder Vorlesehilfen - sind bereits fester Bestandteil moderner Betriebssysteme
-        und Webbrowser. Nutzer<span class="gender-colon"></span>innen mit Einschr&auml;nkungen
-        nutzen diese integrierten Hilfsmittel gezielt und individuell. Overlay-Widgets sind in
-        vielen F&auml;llen nicht nur &uuml;berfl&uuml;ssig, sondern st&ouml;ren sogar bew&auml;hrte
-        Assistenztechnologien.
+        Viele Funktionen, die Overlay-Tools versprechen &ndash; etwa Textvergr&ouml;&szlig;erung,
+        Farbkontraste oder Vorlesehilfen &ndash; sind bereits fester Bestandteil moderner
+        Betriebssysteme und Webbrowser. Nutzer<span class="gender-colon"></span>innen mit
+        Einschr&auml;nkungen nutzen diese integrierten Hilfsmittel gezielt und individuell.
+        Overlay-Widgets sind in vielen F&auml;llen nicht nur &uuml;berfl&uuml;ssig, sondern
+        st&ouml;ren sogar bew&auml;hrte Assistenztechnologien.
       </p>
     </div>
     <div class="browser-features">
@@ -27,7 +27,7 @@ import Content from '@/components/layout/Content.vue'
         <p>
           Alle g&auml;ngigen Browser (Chrome, Firefox, Edge, Safari) unterst&uuml;tzen bereits
           systemintegriertes Zoomen und vergr&ouml;&szlig;ern bei Bedarf den kompletten Seiteninhalt
-          - unabh&auml;ngig von der eingebauten Gestaltung der Website.
+          &ndash; unabh&auml;ngig von der eingebauten Gestaltung der Website.
         </p>
       </div>
       <div>
@@ -38,8 +38,8 @@ import Content from '@/components/layout/Content.vue'
           semantisch korrekt aufgebaut sind (zum Beispiel mit <code>&lt;header&gt;</code>,
           <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> und so
           weiter). Overlay-Tools k&ouml;nnen diese grundlegenden strukturellen M&auml;ngel aber
-          nicht beheben - und st&ouml;ren im schlimmsten Fall sogar die Ausgabe durch doppelte oder
-          widerspr&uuml;chliche semantische Informationen.
+          nicht beheben &ndash; und st&ouml;ren im schlimmsten Fall sogar die Ausgabe durch doppelte
+          oder widerspr&uuml;chliche semantische Informationen.
         </p>
       </div>
       <div>
@@ -47,18 +47,18 @@ import Content from '@/components/layout/Content.vue'
         <p>
           Betriebssysteme wie Windows, macOS, Android und iOS bieten umfangreiche
           Darstellungsanpassungen, zum Beispiel hohen Kontrast oder Dunkelmodus. Diese greifen
-          systemweit - und bieten wesentlich konsistentere Ergebnisse als JavaScript-gesteuerte
-          Overlays, die sich oft mit anderen Stylesheets &uuml;berschneiden.
+          systemweit &ndash; und bieten wesentlich konsistentere Ergebnisse als
+          JavaScript-gesteuerte Overlays, die sich oft mit anderen Stylesheets &uuml;berschneiden.
         </p>
       </div>
       <div>
         <h3>Tastaturbedienung</h3>
         <p>
-          Die Navigation per Tastatur ist ein essenzieller Bestandteil der Barrierefreiheit - doch
-          wenn die zugrundeliegende Website nicht entsprechend gestaltet ist (zum Beispiel durch
-          Tab-Index, sichtbare Fokuszust&auml;nde, und so weiter), hilft auch ein Overlay nicht
-          weiter. Browser unterst&uuml;tzen jedoch grunds&auml;tzlich die Tastatursteuerung, wenn
-          die Website korrekt programmiert ist.
+          Die Navigation per Tastatur ist ein essenzieller Bestandteil der Barrierefreiheit &ndash;
+          doch wenn die zugrundeliegende Website nicht entsprechend gestaltet ist (zum Beispiel
+          durch Tab-Index, sichtbare Fokuszust&auml;nde, und so weiter), hilft auch ein Overlay
+          nicht weiter. Browser unterst&uuml;tzen jedoch grunds&auml;tzlich die Tastatursteuerung,
+          wenn die Website korrekt programmiert ist.
         </p>
       </div>
     </div>

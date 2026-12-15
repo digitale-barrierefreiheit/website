@@ -17,19 +17,19 @@ import CardList from '~/components/patterns/CardList.vue'
       <h3>Barrierefreiheit betrifft weit mehr Menschen, als viele denken.</h3>
       <p>
         Nicht nur blinde oder sehbehinderte Menschen sto&szlig;en im digitalen Raum auf H&uuml;rden
-        - auch motorische Einschr&auml;nkungen, kognitive Belastungen,
+        &ndash; auch motorische Einschr&auml;nkungen, kognitive Belastungen,
         H&ouml;rbeeintr&auml;chtigungen oder neurologische Erkrankungen k&ouml;nnen dazu
         f&uuml;hren, dass digitale Angebote nur schwer oder gar nicht nutzbar sind.
       </p>
       <p>
         Ob man keine Maus bedienen kann, Inhalte nicht versteht oder Videos ohne Untertitel nicht
-        verfolgen kann - digitale Barrieren schlie&szlig;en aus, wo Teilhabe m&ouml;glich sein
+        verfolgen kann &ndash; digitale Barrieren schlie&szlig;en aus, wo Teilhabe m&ouml;glich sein
         sollte.
       </p>
       <p>
         Barrierefreiheit ist deshalb kein Spezialthema, sondern ein gesellschaftliches Anliegen. Sie
-        schafft Zug&auml;nglichkeit, Selbstbestimmung und Chancengleichheit - f&uuml;r Millionen
-        Menschen, jeden Tag.
+        schafft Zug&auml;nglichkeit, Selbstbestimmung und Chancengleichheit &ndash; f&uuml;r
+        Millionen Menschen, jeden Tag.
       </p>
     </div>
     <CardList class="affected-senses" joined>

@@ -43,7 +43,7 @@ const tableHeadingId = useId()
     <div class="comparison">
       <h3 :id="tableHeadingId">Tabellarische Gegen&uuml;berstellung</h3>
       <RatingLegend />
-      <p class="scroll-hint">Scrollen oder wischen Sie seitlich, um alle Anbieter zu sehen.</p>
+      <p class="scroll-hint">Scrolle oder wische seitlich, um alle Anbieter zu sehen.</p>
       <div class="table-scroll" role="region" tabindex="0" :aria-labelledby="tableHeadingId">
         <table :aria-labelledby="tableHeadingId">
           <thead>
@@ -107,7 +107,7 @@ const tableHeadingId = useId()
               </RatedCell>
             </tr>
             <tr>
-              <th scope="row">Zahl gepr&uuml;fter WCAG Richtlinien</th>
+              <th scope="row">Zahl gepr&uuml;fter WCAG-Richtlinien</th>
               <RatedCell rating="unknown">Nicht bekannt</RatedCell>
               <RatedCell rating="unknown">Nicht bekannt</RatedCell>
               <RatedCell rating="positive">49</RatedCell>

@@ -40,7 +40,7 @@ import providersImage from '~/assets/images/kb/accessibility-providers/anbieterv
       >
         <template #title>Overlay-Tools sind keine L&ouml;sung</template>
         <p>
-          Overlay-Tools wirken auf den ersten Blick hilfreich - doch sie schaffen keine echte
+          Overlay-Tools wirken auf den ersten Blick hilfreich &ndash; doch sie schaffen keine echte
           Barrierefreiheit und k&ouml;nnen bestehende Probleme sogar versch&auml;rfen.
         </p>
       </MediaTeaser>

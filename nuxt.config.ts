@@ -34,8 +34,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content:
-            'Digitale Barrierefreiheit e.V. - Wir setzen uns f&uuml;r digitale Inklusion ein!',
+          content: 'Digitale Barrierefreiheit e.V. – Wir setzen uns für digitale Inklusion ein!',
         },
       ],
     },

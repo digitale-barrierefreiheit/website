@@ -13,7 +13,7 @@ import { expectEnhancedTargetSize } from '../../../__tests__/accessibility/targe
 /**
  * Accessible name of the breadcrumb navigation.
  */
-const BREADCRUMB_NAVIGATION_NAME = 'Sie sind hier'
+const BREADCRUMB_NAVIGATION_NAME = 'Du bist hier'
 
 /**
  * Link of a breadcrumb trail to a page above the current page.

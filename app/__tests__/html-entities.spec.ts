@@ -6,19 +6,7 @@
  * @module
  */
 import { describe, expect, it } from 'vitest'
-import { readComponent, VUE_FILES } from './vue-components'
-
-/**
- * Template of a Vue component: everything between the `<template>` and `</template>` tags at the
- * start of a line, which nested templates, being indented, do not end.
- */
-const TEMPLATE_BLOCK = /^<template>$([\s\S]*?)^<\/template>$/m
-
-/**
- * TypeScript in a template: expressions in double curly braces and the values of bound attributes,
- * directives and event handlers.
- */
-const TYPESCRIPT_IN_TEMPLATE = /\{\{[\s\S]*?\}\}|\s(?::|@|v-[\w-]+)[\w.:-]*(?:="[^"]*")?/g
+import { readStaticMarkup, VUE_FILES } from './vue-components'
 
 /**
  * Character outside of ASCII.
@@ -32,9 +20,7 @@ const NON_ASCII_CHARACTER = /[^\x00-\x7F]/
  * @returns The lines in question, trimmed, or none if the component has no template.
  */
 function findNonAsciiMarkup(path: string): string[] {
-  const template = TEMPLATE_BLOCK.exec(readComponent(path))?.[1] ?? ''
-  return template
-    .replace(TYPESCRIPT_IN_TEMPLATE, '')
+  return readStaticMarkup(path)
     .split('\n')
     .filter((line) => NON_ASCII_CHARACTER.test(line))
     .map((line) => line.trim())

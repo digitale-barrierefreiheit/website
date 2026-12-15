@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test'
  * Explanations of the key figures, each of which stands in one paragraph with its figure.
  */
 const KEY_FIGURE_EXPLANATIONS = [
-  'Kommunale Websites sind nicht barrierefrei.',
+  'kommunale Websites sind nicht barrierefrei.',
   'Menschen in Deutschland leben mit einer Behinderung.',
   'der Bevölkerung stoßen auf digitale Barrieren beim Amt.',
   'Umsatzplus bei barrierefreien Onlineshops.',

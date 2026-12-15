@@ -12,13 +12,13 @@ import headerImage from '~/assets/images/kb/overlay-tools/overlaysheader.webp'
   <PageHeader :image="{ src: headerImage, width: 1536, height: 1024 }">
     <template #title>Overlay-Tools im Check: Schnelll&ouml;sung mit Nebenwirkungen</template>
     <p>
-      Overlay-Tools wirken auf den ersten Blick hilfreich - doch sie schaffen keine echte
+      Overlay-Tools wirken auf den ersten Blick hilfreich &ndash; doch sie schaffen keine echte
       Barrierefreiheit und k&ouml;nnen bestehende Probleme sogar versch&auml;rfen.
     </p>
     <template #introduction>
       <p>
-        Digitale Barrierefreiheit ist ein Menschenrecht und in Deutschland gesetzlich verankert -
-        unter anderem durch die Barrierefreie-Informationstechnik-Verordnung (<abbr
+        Digitale Barrierefreiheit ist ein Menschenrecht und in Deutschland gesetzlich verankert
+        &ndash; unter anderem durch die Barrierefreie-Informationstechnik-Verordnung (<abbr
           title="Barrierefreie-Informationstechnik-Verordnung"
           >BITV</abbr
         >) und das Barrierefreiheitsst&auml;rkungsgesetz (<abbr
@@ -33,7 +33,7 @@ import headerImage from '~/assets/images/kb/overlay-tools/overlaysheader.webp'
         die Oberfl&auml;che, nicht aber den Quellcode der Website und damit auch nicht deren
         strukturelle Zug&auml;nglichkeit. Zahlreiche Fachstellen, Behindertenverb&auml;nde und
         internationale Organisationen warnen deshalb: Overlay-Tools &uuml;berdecken Barrieren, sie
-        beheben sie nicht - und sind keine nachhaltige L&ouml;sung.
+        beheben sie nicht &ndash; und sind keine nachhaltige L&ouml;sung.
       </p>
     </template>
   </PageHeader>

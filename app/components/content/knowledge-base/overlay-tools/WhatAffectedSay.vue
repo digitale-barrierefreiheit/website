@@ -43,7 +43,7 @@ import Content from '@/components/layout/Content.vue'
           Sicherheitsgef&uuml;hl und richten mehr Schaden als Nutzen an.
         </blockquote>
         <figcaption>
-          Initiative &quot;<a href="https://overlayfactsheet.com/">Overlay Fact Sheet</a>&quot;
+          Initiative &bdquo;<a href="https://overlayfactsheet.com/">Overlay Fact Sheet</a>&ldquo;
           (600+ Fachleute weltweit)
         </figcaption>
       </figure>

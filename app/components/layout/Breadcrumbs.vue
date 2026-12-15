@@ -26,7 +26,7 @@ const currentPath = computed(() => trail.value.at(-1)?.path)
 </script>
 
 <template>
-  <nav class="breadcrumbs" aria-label="Sie sind hier">
+  <nav class="breadcrumbs" aria-label="Du bist hier">
     <ol>
       <li v-for="breadcrumb in trail" :key="breadcrumb.path">
         <span v-if="breadcrumb.path === currentPath" aria-current="page">{{
