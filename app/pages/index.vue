@@ -15,12 +15,14 @@ useHead({ title: 'Digitale Barrierefreiheit e.V. – Wir geben digitaler Inklusi
 </script>
 
 <template>
-  <Intro />
-  <BlueBar>
-    <WhatDrivesUs />
-  </BlueBar>
-  <OurVision />
-  <PaleBlueBar>
-    <AccessibilityValues />
-  </PaleBlueBar>
+  <div>
+    <Intro />
+    <BlueBar>
+      <WhatDrivesUs />
+    </BlueBar>
+    <OurVision />
+    <PaleBlueBar>
+      <AccessibilityValues />
+    </PaleBlueBar>
+  </div>
 </template>

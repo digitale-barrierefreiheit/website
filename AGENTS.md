@@ -29,6 +29,7 @@ This repository contains the website of **Digitale Barrierefreiheit e.V.**, a Ge
 - **Nuxt** with **Vue 3** single-file components and **TypeScript**.
 - **Tailwind CSS** v4, configured CSS-first in `app/assets/css/`. There is no `tailwind.config.js`.
 - **Vitest** for unit and component tests, **Playwright** with **axe-core** for end-to-end tests of the built site.
+- **ESLint** with the rules of `@nuxt/eslint` and **vue-tsc** (`nuxt typecheck`) for static checks; formatting is left to Prettier.
 - **Azure Static Web Apps** hosting via the Nitro `azure` preset, Node.js 22.
 
 Nuxt and Tailwind CSS SHOULD be kept at their latest stable versions; Dependabot (`.github/dependabot.yml`) proposes updates every week. `package.json` states the versions in use; follow the official documentation of exactly these versions rather than memory, because Nuxt 4 and Tailwind CSS 4 differ substantially from their predecessors. Add a dependency only if Nuxt, Vue or the web platform cannot reasonably do the job.
@@ -45,6 +46,8 @@ Two major versions are held back on purpose:
 | Install dependencies                                             | `npm ci`                       |
 | Start the development server on http://localhost:3000            | `npm run dev`                  |
 | Run unit and component tests (fast, for the TDD cycle)           | `npx vitest run`               |
+| Check the code with ESLint                                       | `npm run lint`                 |
+| Check the types of all TypeScript and Vue files                  | `npm run typecheck`            |
 | Run a single unit or component test file                         | `npx vitest run <path>`        |
 | Build for production (prerenders all routes to `.output/public`) | `npm run build`                |
 | Run all tests, including the end-to-end tests of the built site  | `npm run build && npm test`    |
@@ -53,13 +56,6 @@ Two major versions are held back on purpose:
 | Format files                                                     | `npx prettier --write <files>` |
 
 `npm test` runs Vitest and then Playwright. Playwright serves `.output/public` on port 4280 and stops with an error if the port is taken, so it never tests another server. It uses the Chromium at `CHROME_PATH`, which the devcontainer provides; without it, install a browser once with `npx playwright install chromium`. The text browser test needs Lynx, which the devcontainer and the CI workflow install; elsewhere install it with `sudo apt-get install lynx`. Only `npm run swa` needs the Azure Functions Core Tools.
-
-**Known gaps in the tooling:**
-
-- Vitest cannot test Vue components yet: `vitest.config.ts` includes neither the Vue plugin nor the Nuxt test environment of `@nuxt/test-utils`.
-- Linting and type checking are not set up: `eslint.config.mjs` imports packages that are not installed, and there are no `lint` or `typecheck` scripts.
-
-If one of these gaps blocks a task, tell the requester and propose fixing it as a separate change instead of working around it.
 
 ## Project structure
 
@@ -138,7 +134,7 @@ Everything MUST be tested, and the tests come first:
 3. Refactor while all tests stay green.
 
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
-- Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details.
+- Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details. They live in the `__tests__` folders of `app/components/`, `app/layouts/` and `app/pages/`, where Vitest runs them in the Nuxt environment, and mount components with `mountSuspended` from `@nuxt/test-utils/runtime`, e.g. `app/components/layout/__tests__/ContentWithRightAside.spec.ts`. All other `*.spec.ts` files are plain unit tests.
 - Logic such as composables and utilities is tested in all branches.
 - Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content and for link texts that say nothing about their destination. All of them MUST pass.
 - Test code follows the same rules as production code.
@@ -243,6 +239,7 @@ Rules that follow from this:
 A task is done when:
 
 - [ ] the tests were written first and all unit and component tests pass,
+- [ ] `npm run lint` and `npm run typecheck` report no problems,
 - [ ] `npm run build` succeeds and, for UI changes, `npm test` passes,
 - [ ] UI changes were checked manually as described under Accessibility, or the requester was told which checks are still open,
 - [ ] every declaration has a doc comment, and there are no inline comments and no Tailwind utility classes in templates,
