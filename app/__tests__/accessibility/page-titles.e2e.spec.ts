@@ -21,6 +21,14 @@ const PAGE_TITLES: Record<(typeof TEST_URLS)[number], string> = {
   '/kb/accessibility-providers':
     'Anbietervergleich Barrierefreiheit – Digitale Barrierefreiheit e.V.',
   '/kb/overlay-tools': 'Overlay-Tools – Digitale Barrierefreiheit e.V.',
+  '/legal-notice': 'Impressum – Digitale Barrierefreiheit e.V.',
+  '/privacy-policy': 'Datenschutzerklärung – Digitale Barrierefreiheit e.V.',
+  '/accessibility-statement': 'Erklärung zur Barrierefreiheit – Digitale Barrierefreiheit e.V.',
+  '/accessibility-statement/conformance-reports':
+    'Konformitätsberichte – Digitale Barrierefreiheit e.V.',
+  '/accessibility-statement/conformance-reports/website':
+    'Konformitätsbericht der Website – Digitale Barrierefreiheit e.V.',
+  '/sitemap': 'Seitenübersicht – Digitale Barrierefreiheit e.V.',
 }
 
 test.use({ javaScriptEnabled: false })

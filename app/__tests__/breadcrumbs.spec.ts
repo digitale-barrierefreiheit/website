@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { findBreadcrumbTrail } from '../breadcrumbs'
+import { TEST_URLS } from './routes'
 
 describe('findBreadcrumbTrail', () => {
   it('leads from the home page through the knowledge base to an article', () => {
@@ -13,6 +14,24 @@ describe('findBreadcrumbTrail', () => {
       { name: 'Startseite', path: '/' },
       { name: 'Wissenswertes', path: '/kb' },
       { name: 'Overlay-Tools', path: '/kb/overlay-tools' },
+    ])
+  })
+
+  it('leads from the home page through the accessibility statement to a conformance report', () => {
+    expect(findBreadcrumbTrail('/accessibility-statement/conformance-reports/website')).toEqual([
+      { name: 'Startseite', path: '/' },
+      { name: 'Erklärung zur Barrierefreiheit', path: '/accessibility-statement' },
+      { name: 'Konformitätsberichte', path: '/accessibility-statement/conformance-reports' },
+      {
+        name: 'Konformitätsbericht der Website',
+        path: '/accessibility-statement/conformance-reports/website',
+      },
+    ])
+  })
+
+  it('names every page of the website', () => {
+    expect(TEST_URLS.map((path) => findBreadcrumbTrail(path).at(-1)?.path ?? 'missing')).toEqual([
+      ...TEST_URLS,
     ])
   })
 

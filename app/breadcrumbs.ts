@@ -16,16 +16,27 @@ export interface Breadcrumb {
 }
 
 /**
- * Short names of the pages of the website by their paths. Every page needs one, and so does every
- * page above it.
+ * Home page, which starts every breadcrumb trail and the sitemap.
  */
-const PAGE_NAMES: ReadonlyMap<string, string> = new Map([
-  ['/', 'Startseite'],
+export const HOME_PAGE: Breadcrumb = { name: 'Startseite', path: '/' }
+
+/**
+ * Short names of the pages of the website by their paths, in the order in which the sitemap lists
+ * them below the page above them. Every page needs one, and so does every page above it.
+ */
+export const PAGE_NAMES: ReadonlyMap<string, string> = new Map([
+  [HOME_PAGE.path, HOME_PAGE.name],
   ['/accessibility', 'Barrierefreiheit'],
   ['/kb', 'Wissenswertes'],
   ['/kb/accessibility', 'Barrierefreiheit'],
   ['/kb/accessibility-providers', 'Anbietervergleich'],
   ['/kb/overlay-tools', 'Overlay-Tools'],
+  ['/legal-notice', 'Impressum'],
+  ['/privacy-policy', 'Datenschutzerklärung'],
+  ['/accessibility-statement', 'Erklärung zur Barrierefreiheit'],
+  ['/accessibility-statement/conformance-reports', 'Konformitätsberichte'],
+  ['/accessibility-statement/conformance-reports/website', 'Konformitätsbericht der Website'],
+  ['/sitemap', 'Seitenübersicht'],
 ])
 
 /**

@@ -61,22 +61,34 @@ Two major versions are held back on purpose:
 
 ```text
 app/
-  pages/                    Routes (file-based routing)
+  pages/                    Routes (file-based routing). Nuxt turns every .vue and .ts file in it
+                            into a route, except test files, so helpers of page tests live in
+                            app/__tests__/
   layouts/default/          Default layout: skip link, header, main content, footer
   components/
-    layout/                 Layout patterns: BaseLayout, Header, Footer, Main, Content, BlueBar,
-                            PaleBlueBar, PageHeader with Breadcrumbs, …
+    layout/                 Layout patterns: BaseLayout, Header, Footer with LegalNavigation,
+                            Main, Content, RunningText, BlueBar, PaleBlueBar, PageHeader with
+                            Breadcrumbs, …
     patterns/               Other reusable design patterns: CallToActionLink, Card, CardList,
-                            MediaTeaser
-    content/<area>/         Content sections of one page or area (home, knowledge-base/…)
+                            LinkList, MediaTeaser, ScrollableTable
+    content/<area>/         Content sections of one page or area (home, knowledge-base/…,
+                            legal-notice, privacy-policy, accessibility-statement,
+                            conformance-reports/…, sitemap)
     content/common/         Content sections shared by several pages, e.g. MembershipBanner
   assets/css/               main.css (entry) imports base.css (Tailwind, dark variant, theme
                             variables, color roles, base styles), utilities.css (custom utilities)
                             and global.css (element styles, e.g. type scale and focus indicator)
   assets/images/<area>/     Images, grouped like the content components
   navigation.ts             Entries of the primary navigation
-  breadcrumbs.ts            Short names of all pages for the breadcrumb trails
+  breadcrumbs.ts            Short names of all pages for the breadcrumb trails and the sitemap
+  sitemap.ts                Tree of all pages for the sitemap, built from breadcrumbs.ts
+  conformance-report.ts     Results of the conformance report of the website for WCAG 2.2 and
+                            EN 301 549, with the date of the report
+  dates.ts                  Formatting of dates for German readers
   __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
+  __tests__/page-sections.ts
+                            Helpers of the component tests of pages, which read their text,
+                            sections, links and definitions as visitors perceive them
   __tests__/images.ts       Shared end-to-end assertion that an image has loaded and loading of all
                             images of a page
   __tests__/file-links.ts   Shared end-to-end assertion that a link to a file states its format and
@@ -89,11 +101,13 @@ app/
                             end-to-end assertion of the 44 × 44 CSS pixel target size; contrast.ts:
                             shared measurement of the contrast of text over images and gradients
   __tests__/privacy/        Test that no route loads resources from third-party servers
+  __tests__/security/       Test that the built site serves its security.txt
   __tests__/performance/    Tests that no route loads more than its page weight budget and that
                             every image states its width and height
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
                             styles and writes non-ASCII characters in markup as HTML entities
-public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
+public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf and
+                            .well-known/security.txt
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
 vitest.config.ts            Unit and component tests
 playwright.config.ts        End-to-end tests (*.e2e.spec.ts) of the built site in .output/public
@@ -110,13 +124,14 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 - **Level AA is the minimum** for every page, component and state. **Level AAA** success criteria SHOULD be met wherever feasible, e.g. a contrast of at least 7:1 (1.4.6), link purpose from the link text alone (2.4.9), targets of at least 44 × 44 CSS pixels (2.5.5) and an easily understandable reading level (3.1.5).
 - Use semantic HTML first and ARIA only where HTML has no native means. Links (`<a>`, `<NuxtLink>`) navigate, buttons (`<button>`) trigger actions; never swap their roles.
 - Keep the page structure intact: the skip link in `BaseLayout.vue`, exactly one `<main>`, labelled landmarks such as `<nav aria-label="…">`, exactly one `<h1>` per page and heading levels without gaps.
-- Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it.
+- Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, which the legal texts, the conformance reports and the sitemap leave out, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it; the sitemap (`/sitemap`) lists every page by these names in their order.
 - Every page MUST have its own descriptive title (`useHead` or `useSeoMeta`), e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`.
 - Everything MUST be operable with the keyboard alone, in a logical focus order and with a clearly visible focus indicator that is not hidden by other content.
 - Informative images need a German text alternative of at most 80 characters, which fits on one line of a braille display; decorative images get `alt=""` or are CSS backgrounds. Every `<img>` states its `width` and `height`, so that the page does not shift while it loads.
 - Content MUST reflow without horizontal scrolling at a width of 320 CSS pixels (400 % zoom) and MUST stay usable with increased text spacing. Use relative units.
 - Motion animations MUST stop when the user prefers reduced motion (`motion-safe:` and `motion-reduce:` variants).
 - Links to files SHOULD state format and size, e.g. "Mitgliedsantrag (PDF, 120 KB)".
+- Links that stand on their own rather than in a sentence, e.g. after a colon, go into `LinkList.vue`: it makes them targets of 44 × 44 CSS pixels and keeps a link that wraps in one box, whose focus indicator meets 2.4.13 Focus Appearance.
 - Automated audits find only part of all barriers. UI changes additionally need manual checks: keyboard only, 400 % zoom, dark mode, print preview, disabled JavaScript and, where possible, a screen reader.
 
 ## Rendering and hosting
@@ -232,8 +247,11 @@ Rules that follow from this:
 
 - Resources MUST NOT be loaded from third-party servers at runtime: no fonts, scripts, styles, images, videos, maps, iframes, analytics or social media widgets. Host them on this website instead; `@nuxt/fonts` already does this for fonts.
 - Cookies, local storage, tracking, analytics and any processing of personal data, e.g. through forms, MUST NOT be added without the requester's explicit approval. They also require an updated privacy notice ("Datenschutzerklärung").
-- Legally required information, currently the provider identification in `app/components/layout/Footer.vue`, MUST stay reachable from every page.
-- Agents MUST NOT write or change legal texts (Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit) on their own; their content is provided or approved by the association.
+- Legally required information MUST stay reachable from every page: the provider identification in `app/components/layout/Footer.vue` and, through `LegalNavigation.vue` in the footer, the legal notice (`/legal-notice`), the privacy policy (`/privacy-policy`) and the accessibility statement (`/accessibility-statement`) with its feedback mechanism (`#feedback`).
+- Agents MUST NOT write or change legal texts (Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit) on their own; their content is provided or approved by the association. They live in `app/components/content/legal-notice/`, `privacy-policy/` and `accessibility-statement/`.
+- A change that affects accessibility, such as a new page, new content or a fixed barrier, updates the conformance report in `app/conformance-report.ts` in the same commit; point out to the requester when the accessibility statement needs an update, too. Both are reviewed at least once a year; `REPORT_DATE` states the date of the last review.
+- A new service of another provider that the website links to for use, such as a social media channel, needs an entry in the privacy policy and in the register of conformance reports (`/accessibility-statement/conformance-reports`).
+- `public/.well-known/security.txt` (RFC 9116) expires after at most a year. `app/__tests__/security-txt.spec.ts` fails from 30 days before its `Expires` date; renew the date then and keep the contact current.
 - Agents do not give legal advice. If a change may have legal implications, point them out and let the requester decide.
 
 ## Definition of done

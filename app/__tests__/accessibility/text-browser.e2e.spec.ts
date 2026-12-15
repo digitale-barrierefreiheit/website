@@ -42,6 +42,12 @@ const IMAGE_PLACEHOLDER = /\[(?:IMG|INLINE|LINK|[\w.-]+\.(?:avif|gif|jpe?g|png|s
 const UNRESOLVED_CHARACTER_REFERENCE = /&(?:[a-z]+|#x?[\da-f]+);/i
 
 /**
+ * Soft hyphen, which only marks where a word may break. Lynx leaves it out of every word that it
+ * does not break, as browsers do.
+ */
+const SOFT_HYPHEN = '\u00AD'
+
+/**
  * Reads a page of the built site the way a user of Lynx does.
  *
  * @param url - Absolute URL of the page.
@@ -76,7 +82,10 @@ for (const path of TEST_URLS) {
 
     test('shows its main heading', async ({ page }) => {
       await page.goto(path)
-      const mainHeading = await page.getByRole('heading', { level: 1 }).innerText()
+      const mainHeading = (await page.getByRole('heading', { level: 1 }).innerText()).replaceAll(
+        SOFT_HYPHEN,
+        '',
+      )
 
       expect(pageText.replace(/\s+/g, ' ')).toContain(mainHeading.replace(/\s+/g, ' '))
     })
