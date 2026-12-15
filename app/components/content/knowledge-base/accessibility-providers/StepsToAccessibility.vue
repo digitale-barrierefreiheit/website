@@ -85,6 +85,10 @@ h2 {
   @apply my-5;
 }
 
+p {
+  @apply max-w-reading;
+}
+
 .steps {
   @apply mt-8;
 }

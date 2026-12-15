@@ -273,6 +273,18 @@ h3 {
   @apply mt-10 mb-5;
 }
 
+.comparison-intro p {
+  @apply max-w-reading;
+}
+
+.comparison dl {
+  @apply md:grid md:grid-cols-[16rem_1fr] md:gap-x-8 md:gap-y-3 md:space-y-0;
+}
+
+.comparison dd {
+  @apply max-w-reading md:ml-0;
+}
+
 .comparison {
   @apply mb-section;
   container-type: inline-size;
