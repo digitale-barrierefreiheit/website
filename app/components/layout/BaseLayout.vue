@@ -18,7 +18,7 @@ defineSlots<{
 <template>
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
   <slot name="header" />
-  <div class="main-container" id="main">
+  <div id="main" class="main-container">
     <slot name="main">
       <slot />
     </slot>

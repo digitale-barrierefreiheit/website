@@ -1,37 +1,22 @@
 // @ts-check
+/**
+ * ESLint configuration: the rules for Vue, TypeScript and Nuxt that the module `@nuxt/eslint`
+ * generates for this project. Formatting is left to Prettier, so rules on formatting that
+ * contradict it are switched off.
+ *
+ * @module
+ */
 import withNuxt from './.nuxt/eslint.config.mjs'
 
-import pluginVue from 'eslint-plugin-vue'
-import vueTsEslintConfig from '@vue/eslint-config-typescript'
-import pluginVitest from '@vitest/eslint-plugin'
-import pluginCypress from 'eslint-plugin-cypress/flat'
-import skipFormatting from '@vue/eslint-config-prettier/skip-formatting'
-
-export default withNuxt([
+export default withNuxt(
   {
-    name: 'app/files-to-lint',
-    files: ['**/*.{ts,mts,tsx,vue}'],
+    name: 'app/ignored-files',
+    ignores: ['.output/**', '.nuxt/**', 'junit/**', 'test-results/**', 'playwright-report/**'],
   },
-
   {
-    name: 'app/files-to-ignore',
-    ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
+    name: 'app/formatting-by-prettier',
+    rules: {
+      'vue/html-self-closing': 'off',
+    },
   },
-
-  ...pluginVue.configs['flat/essential'],
-  ...vueTsEslintConfig(),
-
-  {
-    ...pluginVitest.configs.recommended,
-    files: ['src/**/__tests__/*'],
-  },
-
-  {
-    ...pluginCypress.configs.recommended,
-    files: [
-      'cypress/e2e/**/*.{cy,spec}.{js,ts,jsx,tsx}',
-      'cypress/support/**/*.{js,ts,jsx,tsx}'
-    ],
-  },
-  skipFormatting,
-])
+)

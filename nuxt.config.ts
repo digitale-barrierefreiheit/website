@@ -41,6 +41,11 @@ export default defineNuxtConfig({
   },
 
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/test-utils/module'],
+  typescript: {
+    nodeTsConfig: {
+      include: ['../playwright.config.ts', '../vitest.config.ts'],
+    },
+  },
   nitro: {
     preset: 'azure',
     azure: {

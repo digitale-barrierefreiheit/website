@@ -10,6 +10,8 @@ useHead({ title: 'Wissenswertes – Digitale Barrierefreiheit e.V.' })
 </script>
 
 <template>
-  <Heading />
-  <ArticleTeasers />
+  <div>
+    <Heading />
+    <ArticleTeasers />
+  </div>
 </template>

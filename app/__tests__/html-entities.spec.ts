@@ -11,7 +11,7 @@ import { readStaticMarkup, VUE_FILES } from './vue-components'
 /**
  * Character outside of ASCII.
  */
-const NON_ASCII_CHARACTER = /[^\x00-\x7F]/
+const NON_ASCII_CHARACTER = /\P{ASCII}/u
 
 /**
  * Finds the lines of the template of a component with characters outside of ASCII in markup.
