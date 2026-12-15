@@ -44,9 +44,24 @@ import Content from '@/components/layout/Content.vue'
   </ContentWithRightAside>
   <ClientOnly>
     <Content class="accessibility-images">
-      <img src="@/assets/images/home/downsyndrome.webp" alt="Junge an einem Tablet." />
-      <img src="@/assets/images/home/braille.webp" alt="Eine Hand, die Braille abtastet." />
-      <img src="@/assets/images/home/motorik.webp" alt="Ein Rollstuhlfahrer an einem Laptop." />
+      <img
+        src="@/assets/images/home/downsyndrome.webp"
+        width="1920"
+        height="1280"
+        alt="Junge an einem Tablet."
+      />
+      <img
+        src="@/assets/images/home/braille.webp"
+        width="1152"
+        height="768"
+        alt="Eine Hand, die Braille abtastet."
+      />
+      <img
+        src="@/assets/images/home/motorik.webp"
+        width="1152"
+        height="768"
+        alt="Ein Rollstuhlfahrer an einem Laptop."
+      />
     </Content>
   </ClientOnly>
 </template>

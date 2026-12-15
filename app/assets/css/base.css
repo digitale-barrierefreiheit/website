@@ -17,6 +17,8 @@
   --spacing-gutter: 1.25rem;
   --spacing-section: 3.5rem;
   --spacing-card: 1.5rem;
+
+  --container-reading: 56ch;
 }
 
 @media (width >= 40rem) {

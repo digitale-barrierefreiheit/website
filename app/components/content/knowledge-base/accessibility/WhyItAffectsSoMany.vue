@@ -15,7 +15,9 @@ import Content from '@/components/layout/Content.vue'
       <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/brille.webp"
-          alt="Brillenfassung mit runder Holzoptik auf gr&uuml;nlichem Untergrund &ndash; Symbol f&uuml;r visuelle Hilfsmittel."
+          width="1013"
+          height="798"
+          alt="Brille mit runder Holzfassung &ndash; Symbol f&uuml;r Sehhilfen"
         />
       </div>
       <div>
@@ -69,13 +71,17 @@ import Content from '@/components/layout/Content.vue'
       <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/prothese-1-683x1024.webp"
-          alt="Moderne Handprothese mit ausgestreckten Fingern, fotografiert vor grauem Hintergrund &ndash; als Symbol f&uuml;r motorische Unterst&uuml;tzung durch technische Hilfsmittel."
+          width="683"
+          height="1024"
+          alt="Handprothese mit ausgestreckten Fingern &ndash; Symbol f&uuml;r motorische Hilfsmittel"
         />
       </div>
       <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/brain-300x200.webp"
-          alt="Symbolgrafik eines Kopfes, aus dem viele geschwungene Pfeile in unterschiedliche Richtungen verlaufen &ndash; dargestellt auf grauem Hintergrund, als Sinnbild f&uuml;r kognitive Prozesse oder Herausforderungen."
+          width="300"
+          height="200"
+          alt="Kopf mit vielen Pfeilen &ndash; Sinnbild f&uuml;r kognitive Prozesse"
         />
       </div>
       <div>
@@ -117,6 +123,8 @@ import Content from '@/components/layout/Content.vue'
       <div class="topic-image">
         <img
           src="@/assets/images/kb/accessibility/audio.webp"
+          width="1024"
+          height="768"
           alt="Wei&szlig;e In-Ear-Kopfh&ouml;rer liegen auf einem Notenblatt mit musikalischer Notation."
         />
       </div>

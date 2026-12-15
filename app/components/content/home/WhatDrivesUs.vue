@@ -35,6 +35,8 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
       <div class="what-drives-us-image">
         <img
           src="@/assets/images/home/inklusion.webp"
+          width="768"
+          height="1024"
           alt="Symbolbild: Zwei H&auml;nde umfassen bunte Spielsteine, die Menschen symbolisieren."
         />
       </div>
@@ -56,6 +58,10 @@ import ContentWithRightAside from '~/components/layout/ContentWithRightAside.vue
 
 .what-drives-us header strong {
   @apply block my-5 text-lg sm:text-xl font-semibold;
+}
+
+.what-drives-us p {
+  @apply max-w-reading;
 }
 
 .what-drives-us .content em {

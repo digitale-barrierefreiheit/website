@@ -87,6 +87,10 @@ defineSlots<{
   @apply motion-safe:scale-104;
 }
 
+.media-teaser-text {
+  @apply max-w-reading;
+}
+
 .media-teaser-text :is(h2, h3) {
   @apply mt-0 mb-5;
 }
