@@ -1,16 +1,18 @@
 /**
  * Checks that the membership application, the PDF form with which people apply to become members
- * of the association, is accessible as WCAG 2.2 and PDF/UA require: it states its title and
- * language, is tagged, describes its logo, tags every form field and names it after its visible
- * label, marks the required fields and lets the keyboard follow its structure. It also checks that
- * the form keeps its origin in Microsoft Word and the corporate typeface Facit of the association.
- * Its size is checked through the links to it, e.g. in `membership-banner.e2e.spec.ts`.
+ * of the association, is accessible as WCAG 2.2 and PDF/UA require: besides the checks of every
+ * PDF file of the website in `accessible-pdf.ts`, it tags every form field and names it after its
+ * visible label, marks the required fields, asks for place and date only once and lets the keyboard
+ * follow its structure. Its size is checked through the links to it, e.g. in
+ * `membership-banner.e2e.spec.ts`.
  *
  * @module
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { checkAccessibleWordPdf } from './accessible-pdf'
+import { findPdfObjects, PDF_REFERENCE } from './pdf-documents'
 import { readPdfFile, readPdfReference, readPdfString } from './pdf-objects'
 
 /**
@@ -24,22 +26,12 @@ const MEMBERSHIP_APPLICATION_PATH = resolve(
 /**
  * Objects, data of streams and trailer of the membership application.
  */
-const { objects, streams, trailer } = readPdfFile(readFileSync(MEMBERSHIP_APPLICATION_PATH))
-
-/**
- * Reference to another object in the source of an object, e.g. `12 0 R`.
- */
-const REFERENCE = /(\d+)\s+\d+\s+R\b/g
+const MEMBERSHIP_APPLICATION = readPdfFile(readFileSync(MEMBERSHIP_APPLICATION_PATH))
 
 /**
  * Title of the document, which viewers show instead of the file name.
  */
 const TITLE = 'Mitgliedsantrag – Digitale Barrierefreiheit e.V.'
-
-/**
- * Title in the XMP metadata of the document, which Adobe Acrobat shows.
- */
-const XMP_TITLE = /<dc:title>\s*<rdf:Alt>\s*<rdf:li xml:lang="x-default">([^<]*)<\/rdf:li>/
 
 /**
  * Accessible name of every form field by the name of the field: the visible label of the field,
@@ -63,20 +55,24 @@ const ACCESSIBLE_NAMES: Record<string, string> = {
   GdB: 'GdB (Grad der Behinderung)',
   Krankheit: 'Ich leide unter folgender Erkrankung, die die Nutzung digitaler Dienste erschwert',
   Schwierigkeiten: 'Bei der Nutzung digitaler Dienste stoße ich regelmäßig auf folgende Probleme',
-  OrtDatumAntrag: 'Ort, Datum der Antragstellung',
+  OrtDatum: 'Ort, Datum',
   UnterschriftAntrag: 'Unterschrift der antragstellenden Person',
   IchWilligeInDieDatenverarbeitungEin:
     'Ich willige ein, dass der Verein Digitale Barrierefreiheit e.V. die von mir übermittelten Daten zu den genannten Zwecken elektronisch speichern und verarbeiten darf',
-  OrtDatumDatenschutzeinwilligung: 'Ort, Datum der Datenschutzeinwilligung',
   UnterschriftDatenschutzeinwilligung:
     'Unterschrift zur Einwilligung in die Datenspeicherung und -verarbeitung',
   Kontoinhaber: 'Kontoinhaber',
   IBAN: 'IBAN',
   Kreditinstitut: 'Kreditinstitut',
   BIC: 'BIC',
-  OrtDatumSEPAMandat: 'Ort, Datum des SEPA-Lastschriftmandats',
   UnterschriftKontoinhaber: 'Unterschrift des Kontoinhabers',
 }
+
+/**
+ * Visible label of the place and date of the three declarations that the form asks to sign: the
+ * application, the consent to the processing of the data and the SEPA direct debit mandate.
+ */
+const PLACE_AND_DATE_LABEL = 'Ort, Datum'
 
 /**
  * Accessible names of the fields of the personal details, which the form asks for as
@@ -103,26 +99,6 @@ const REQUIRED_FIELDS = [
 const REQUIRED_FLAG = 2
 
 /**
- * Finds the objects of the membership application whose source matches a pattern.
- *
- * @param pattern - Pattern that the source of the objects matches.
- * @returns The number and the source of every matching object, in the order of their numbers.
- */
-function findObjects(pattern: RegExp): [number, string][] {
-  return [...objects].filter(([, source]) => pattern.test(source)).sort(([a], [b]) => a - b)
-}
-
-/**
- * Finds the object that an entry of the trailer refers to, e.g. the catalog `/Root`.
- *
- * @param key - Key of the entry, without its slash.
- * @returns The source of the object, which is empty if there is none.
- */
-function findTrailerObject(key: string): string {
-  return objects.get(readPdfReference(trailer, key) ?? -1) ?? ''
-}
-
-/**
  * Finds the form field of a widget annotation: the widget itself if it is merged with its field,
  * or else its parent.
  *
@@ -133,7 +109,7 @@ function findField(widget: string): string {
   if (readPdfString(widget, 'T') !== undefined) {
     return widget
   }
-  return objects.get(readPdfReference(widget, 'Parent') ?? -1) ?? ''
+  return MEMBERSHIP_APPLICATION.objects.get(readPdfReference(widget, 'Parent') ?? -1) ?? ''
 }
 
 /**
@@ -144,9 +120,10 @@ function findField(widget: string): string {
  */
 function findContentOfFormElements(): Set<number> {
   const content = new Set<number>()
-  for (const [, element] of findObjects(/\/S\s*\/Form\b/)) {
-    for (const [, number] of element.matchAll(REFERENCE)) {
-      content.add(readPdfReference(objects.get(Number(number)) ?? '', 'Obj') ?? Number(number))
+  for (const [, element] of findPdfObjects(MEMBERSHIP_APPLICATION, /\/S\s*\/Form\b/)) {
+    for (const [, number] of element.matchAll(PDF_REFERENCE)) {
+      const object = MEMBERSHIP_APPLICATION.objects.get(Number(number)) ?? ''
+      content.add(readPdfReference(object, 'Obj') ?? Number(number))
     }
   }
   return content
@@ -163,9 +140,11 @@ function readFieldFlags(field: string): number {
 }
 
 /**
- * Widget annotations of the membership application, one for each form field.
+ * Widget annotations of the membership application, with which its form fields appear on its
+ * pages: one for each field, except for the field of place and date, which appears at every
+ * signature.
  */
-const WIDGETS = findObjects(/\/Subtype\s*\/Widget\b/)
+const WIDGETS = findPdfObjects(MEMBERSHIP_APPLICATION, /\/Subtype\s*\/Widget\b/)
 
 /**
  * Form fields of the widget annotations, in the order of the widgets.
@@ -173,43 +152,10 @@ const WIDGETS = findObjects(/\/Subtype\s*\/Widget\b/)
 const FIELDS = WIDGETS.map(([, widget]) => findField(widget))
 
 describe('membership application', () => {
-  it('has a title that names the form and the association', () => {
-    expect(readPdfString(findTrailerObject('Info'), 'Title')).toBe(TITLE)
-  })
-
-  it('states the same title in its XMP metadata', () => {
-    const metadata = streams.get(readPdfReference(findTrailerObject('Root'), 'Metadata') ?? -1)
-    const xmp = Buffer.from(metadata ?? '', 'latin1').toString('utf8')
-
-    expect(XMP_TITLE.exec(xmp)?.[1]).toBe(TITLE)
-  })
-
-  it('shows its title instead of its file name', () => {
-    expect(findTrailerObject('Root')).toMatch(/\/DisplayDocTitle\s+true\b/)
-  })
-
-  it('states that its language is German', () => {
-    expect(readPdfString(findTrailerObject('Root'), 'Lang')).toMatch(/^de(-DE)?$/i)
-  })
-
-  it('is tagged', () => {
-    const catalog = findTrailerObject('Root')
-
-    expect(catalog).toMatch(/\/MarkInfo\s*<<\s*\/Marked\s+true\b/)
-    expect(readPdfReference(catalog, 'StructTreeRoot')).toBeDefined()
-  })
-
-  it('describes every figure with a text alternative', () => {
-    const figures = findObjects(/\/S\s*\/Figure\b/)
-
-    expect(figures.length).toBeGreaterThan(0)
-    for (const [number, figure] of figures) {
-      expect(readPdfString(figure, 'Alt')?.trim(), `figure ${number}`).toBeTruthy()
-    }
-  })
+  checkAccessibleWordPdf(MEMBERSHIP_APPLICATION, TITLE)
 
   it('lets the keyboard follow the order of its structure', () => {
-    const pages = findObjects(/\/Type\s*\/Page\b/)
+    const pages = findPdfObjects(MEMBERSHIP_APPLICATION, /\/Type\s*\/Page\b/)
 
     expect(pages.length).toBeGreaterThan(0)
     for (const [number, page] of pages) {
@@ -246,11 +192,15 @@ describe('membership application', () => {
     ).toEqual(new Set(REQUIRED_FIELDS))
   })
 
-  it('was created in Microsoft Word', () => {
-    expect(readPdfString(findTrailerObject('Info'), 'Creator')).toMatch(/\bWord\b/)
-  })
+  it('asks for place and date once for all three signatures', () => {
+    const fieldsOfPlaceAndDate = FIELDS.filter((field) =>
+      readPdfString(field, 'TU')?.startsWith(PLACE_AND_DATE_LABEL),
+    )
+    const namesOfPlaceAndDate = new Set(
+      fieldsOfPlaceAndDate.map((field) => readPdfString(field, 'T')),
+    )
 
-  it('is set in the corporate typeface Facit', () => {
-    expect(findObjects(/\/BaseFont\s*\/(?:[A-Z]{6}\+)?Facit-Regular\b/).length).toBeGreaterThan(0)
+    expect(fieldsOfPlaceAndDate).toHaveLength(3)
+    expect(namesOfPlaceAndDate.size).toBe(1)
   })
 })

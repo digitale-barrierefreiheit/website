@@ -3,9 +3,10 @@
  * Provider identification of the legal notice, as § 5 DDG requires: the association as the
  * provider of the website and of its profiles in social networks with its postal address, which is
  * its address in the register of associations, the members of the board who represent it, two
- * quick ways to contact it and its entry in the register of associations, and the person
- * responsible for the content under § 18 Abs. 2 MStV.
+ * quick ways to contact it and its entry in the register of associations with its statutes, and
+ * the person responsible for the content under § 18 Abs. 2 MStV.
  */
+import LinkList from '~/components/patterns/LinkList.vue'
 </script>
 
 <template>
@@ -39,6 +40,9 @@
   <section>
     <h2>Registereintrag</h2>
     <p>Vereinsregister des Amtsgerichts N&uuml;rnberg, VR 203143</p>
+    <LinkList>
+      <li><a href="/files/satzung.pdf">Satzung (PDF, 388&nbsp;KB)</a></li>
+    </LinkList>
   </section>
   <section>
     <h2>Verantwortlich f&uuml;r den Inhalt</h2>

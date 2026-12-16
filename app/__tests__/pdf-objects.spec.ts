@@ -6,7 +6,7 @@
  */
 import { deflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
-import { readPdfFile, readPdfReference, readPdfString } from './pdf-objects'
+import { readPdfFile, readPdfReference, readPdfString, unescapePdfString } from './pdf-objects'
 
 /**
  * Builds a PDF file from its lines, as far as the reader needs it, without a cross-reference
@@ -162,5 +162,14 @@ describe('readPdfReference', () => {
   it('returns nothing if the entry is missing or is no reference', () => {
     expect(readPdfReference('<</Root 10 0 R>>', 'Info')).toBeUndefined()
     expect(readPdfReference('<</Size 12>>', 'Size')).toBeUndefined()
+  })
+})
+
+describe('unescapePdfString', () => {
+  it('replaces escaped characters, octal codes and line continuations with their bytes', () => {
+    expect(
+      unescapePdfString(String.raw`\(\247 1\)\tA\\B\
+C`),
+    ).toBe('(§ 1)\tA\\BC')
   })
 })

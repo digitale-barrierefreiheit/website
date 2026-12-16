@@ -97,6 +97,13 @@ app/
                             size
   __tests__/pdf-objects.ts  Reader of the objects of PDF files, with which the tests check their
                             title, language, tags and form fields
+  __tests__/pdf-documents.ts
+                            Queries of these objects, e.g. the fonts of the pages
+  __tests__/pdf-tagged-text.ts
+                            Reader of the text of the structure elements of tagged PDF files
+  __tests__/accessible-pdf.ts
+                            Checks that every PDF file shares: title, language, tags, text
+                            alternatives, embedded fonts, Word and Facit
   __tests__/accessibility/  WCAG, contrast-over-backgrounds, page title, reflow, text-spacing,
                             word-break, reduced-motion, text-size, heading-size, focus-appearance,
                             print-contrast, text-browser, without-scripts-and-styles, landmarks,
@@ -136,7 +143,7 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 - Content MUST reflow without horizontal scrolling at a width of 320 CSS pixels (400 % zoom) and MUST stay usable with increased text spacing. Use relative units.
 - Motion animations MUST stop when the user prefers reduced motion (`motion-safe:` and `motion-reduce:` variants).
 - Links to files SHOULD state format and size, e.g. "Mitgliedsantrag (PDF, 120 KB)".
-- PDF files MUST be as accessible as the pages: a title that viewers show instead of the file name, the language, tags for all content, text alternatives and form fields whose names contain their visible labels. The association writes them in Microsoft Word in its corporate typeface Facit and exports them with Adobe Acrobat. Agents MUST NOT change their design, typeface, wording or tool chain without the requester's approval; accessibility fixes keep their appearance. After a change, update the size in the link text. `app/__tests__/membership-application.spec.ts` checks the membership application.
+- PDF files MUST be as accessible as the pages: a title that viewers show instead of the file name, the language, tags for all content, text alternatives and form fields whose names contain their visible labels. The association writes them in Microsoft Word in its corporate typeface Facit and exports them with Adobe Acrobat. Agents MUST NOT change their design, typeface, wording or tool chain without the requester's approval; accessibility fixes keep their appearance. After a change, update the size in the link text. `app/__tests__/accessible-pdf.ts` holds the checks that every PDF file shares; `app/__tests__/membership-application.spec.ts` checks the membership application and `app/__tests__/statutes.spec.ts` the statutes (Satzung).
 - Links that stand on their own rather than in a sentence, e.g. after a colon, go into `LinkList.vue`: it makes them targets of 44 × 44 CSS pixels and keeps a link that wraps in one box, whose focus indicator meets 2.4.13 Focus Appearance.
 - Automated audits find only part of all barriers. UI changes additionally need manual checks: keyboard only, 400 % zoom, dark mode, print preview, disabled JavaScript and, where possible, a screen reader.
 

@@ -2,7 +2,7 @@
  * Checks the legal notice ("Impressum"): it gives what § 5 DDG requires, that is the association as
  * the provider of the website with its postal address, which is its address in the register of
  * associations, the members of the board who represent it, two quick ways to contact it and its
- * entry in the register, and who is responsible for the content under § 18 Abs. 2 MStV. Besides
+ * entry in the register with its statutes, and who is responsible for the content under § 18 Abs. 2 MStV. Besides
  * that, it states only the charitable status of the association and the trademarks of the badges
  * of the app stores, whose guidelines require this notice, without a lead or an introduction.
  *
@@ -100,6 +100,14 @@ describe('legal notice', () => {
 
     expect(registration).toContain('Vereinsregister des Amtsgerichts Nürnberg')
     expect(registration).toContain('VR 203143')
+  })
+
+  it('links to the statutes of the association with the entry in the register', async () => {
+    const page = await mountSuspended(LegalNoticePage)
+    const registration = findSection(page.element, 'Registereintrag')
+
+    expect(listLinkTargets(registration)).toEqual(['/files/satzung.pdf'])
+    expect(readText(registration.querySelector('a'))).toMatch(/^Satzung \(PDF, \d+ KB\)$/)
   })
 
   it('names who is responsible for the editorial content', async () => {

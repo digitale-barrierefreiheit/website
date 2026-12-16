@@ -1,7 +1,8 @@
 /**
  * Results of the conformance report of the website, which follows the structure of the VPAT® 2.5Rev
- * EU: how far the web pages and the membership application in PDF format meet every success
- * criterion of WCAG 2.2 and the clauses of EN 301 549 V3.2.1, with remarks that explain each rating.
+ * EU: how far the web pages and the membership application and the statutes in PDF format meet
+ * every success criterion of WCAG 2.2 and the clauses of EN 301 549 V3.2.1, with remarks that
+ * explain each rating.
  *
  * @module
  */
@@ -63,7 +64,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'A',
     conformance: 'supports',
     remarks:
-      'Informative Bilder und Symbole haben Textalternativen, dekorative Bilder sind für Hilfsmittel verborgen. Das Logo im Mitgliedsantrag (PDF) hat einen Alternativtext.',
+      'Informative Bilder und Symbole haben Textalternativen, dekorative Bilder sind für Hilfsmittel verborgen. Das Logo im Mitgliedsantrag und in der Satzung (PDF) hat einen Alternativtext.',
   },
   {
     id: '1.2.1',
@@ -134,7 +135,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'A',
     conformance: 'supports',
     remarks:
-      'Überschriften, Listen, Tabellen, Landmarken und Beschriftungen sind im Code ausgezeichnet. Der Mitgliedsantrag (PDF) ist getaggt: Seine Überschriften, Absätze und alle Formularfelder sind in der Struktur enthalten, die Screenreader vorlesen, und seine Pflichtfelder sind als solche ausgezeichnet.',
+      'Überschriften, Listen, Tabellen, Landmarken und Beschriftungen sind im Code ausgezeichnet. Der Mitgliedsantrag (PDF) ist getaggt: Seine Überschriften, Absätze und alle Formularfelder sind in der Struktur enthalten, die Screenreader vorlesen, und seine Pflichtfelder sind als solche ausgezeichnet. Die Satzung (PDF) ist getaggt: Ihre Überschriften, Absätze und nummerierten Listen sind ausgezeichnet.',
   },
   {
     id: '1.3.2',
@@ -234,7 +235,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'AAA',
     conformance: 'partially-supports',
     remarks:
-      'Webseiten: Zeilen sind höchstens 80 Zeichen lang, Text ist linksbündig und hat einen Zeilenabstand des 1,6-Fachen. Farben und Abstände lassen sich im Browser anpassen, und Text lässt sich auf das Doppelte vergrößern, ohne seitlich zu scrollen. Mitgliedsantrag (PDF): Einige Zeilen sind bis zu 91 Zeichen lang, und der Zeilenabstand beträgt etwa das 1,4-Fache.',
+      'Webseiten: Zeilen sind höchstens 80 Zeichen lang, Text ist linksbündig und hat einen Zeilenabstand des 1,6-Fachen. Farben und Abstände lassen sich im Browser anpassen, und Text lässt sich auf das Doppelte vergrößern, ohne seitlich zu scrollen. Mitgliedsantrag und Satzung (PDF): Einige Zeilen sind bis zu 94 Zeichen lang, und der Zeilenabstand beträgt etwa das 1,4-Fache.',
   },
   {
     id: '1.4.9',
@@ -384,7 +385,7 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     level: 'A',
     conformance: 'supports',
     remarks:
-      'Jede Seite hat einen eigenen, beschreibenden Titel. Der Mitgliedsantrag (PDF) hat den Titel „Mitgliedsantrag – Digitale Barrierefreiheit e.V.“, den Programme statt des Dateinamens anzeigen.',
+      'Jede Seite hat einen eigenen, beschreibenden Titel. Der Mitgliedsantrag (PDF) hat den Titel „Mitgliedsantrag – Digitale Barrierefreiheit e.V.“, den Programme statt des Dateinamens anzeigen, die Satzung (PDF) den Titel „Satzung – Digitale Barrierefreiheit e.V.“.',
   },
   {
     id: '2.4.3',
@@ -532,7 +533,8 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     name: 'Sprache der Seite',
     level: 'A',
     conformance: 'supports',
-    remarks: 'Jede Seite und der Mitgliedsantrag (PDF) sind als deutschsprachig ausgezeichnet.',
+    remarks:
+      'Jede Seite, der Mitgliedsantrag und die Satzung (PDF) sind als deutschsprachig ausgezeichnet.',
   },
   {
     id: '3.1.2',
@@ -669,9 +671,9 @@ export const WCAG_RESULTS: readonly WcagResult[] = [
     id: '3.3.7',
     name: 'Redundante Eingabe',
     level: 'A',
-    conformance: 'partially-supports',
+    conformance: 'supports',
     remarks:
-      'Mitgliedsantrag (PDF): Ort und Datum sind dreimal einzutragen, für den Antrag, die Einwilligung und das SEPA-Lastschriftmandat. Die Webseiten haben keine Formulare.',
+      'Im Mitgliedsantrag (PDF) trägst du Ort und Datum nur einmal ein. Sie gelten dann für den Antrag, die Einwilligung und das SEPA-Lastschriftmandat. Die Webseiten haben keine Formulare.',
   },
   {
     id: '3.3.8',
@@ -725,7 +727,7 @@ export const EN_301_549_RESULTS: readonly CriterionResult[] = [
     name: 'Nutzung ohne Sehvermögen',
     conformance: 'partially-supports',
     remarks:
-      'Die Webseiten sind für Screenreader ausgezeichnet und mit der Tastatur bedienbar. Der Mitgliedsantrag (PDF) ist getaggt, verlangt aber Unterschriften von Hand.',
+      'Die Webseiten sind für Screenreader ausgezeichnet und mit der Tastatur bedienbar. Mitgliedsantrag und Satzung (PDF) sind getaggt. Der Antrag verlangt aber Unterschriften von Hand.',
   },
   {
     id: '4.2.2',
@@ -829,7 +831,7 @@ export const EN_301_549_RESULTS: readonly CriterionResult[] = [
     name: 'Nicht-Web-Dokumente',
     conformance: 'supports',
     remarks:
-      'Der Mitgliedsantrag (PDF) erfüllt die Anforderungen dieses Kapitels: Er hat einen Dokumenttitel, ist getaggt und als deutschsprachig ausgezeichnet, sein Logo hat einen Alternativtext, und alle Formularfelder sind getaggt und nach ihren Beschriftungen benannt.',
+      'Der Mitgliedsantrag (PDF) erfüllt die Anforderungen dieses Kapitels: Er hat einen Dokumenttitel, ist getaggt und als deutschsprachig ausgezeichnet, sein Logo hat einen Alternativtext, und alle Formularfelder sind getaggt und nach ihren Beschriftungen benannt. Die Satzung (PDF) hat einen Dokumenttitel, ist getaggt und als deutschsprachig ausgezeichnet, und ihr Logo hat einen Alternativtext.',
   },
   {
     id: '11',

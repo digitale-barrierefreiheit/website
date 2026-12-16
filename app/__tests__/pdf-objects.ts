@@ -215,7 +215,18 @@ function readLiteralString(source: string, start: number): string {
     }
     end += 1
   }
-  return source.slice(start, end).replace(ESCAPE_SEQUENCE, unescapeCharacter)
+  return unescapePdfString(source.slice(start, end))
+}
+
+/**
+ * Replaces the escape sequences of a literal string with the bytes that they stand for, e.g. in the
+ * text that a content stream shows.
+ *
+ * @param body - Characters of the string between its parentheses, as Latin-1 characters.
+ * @returns The bytes of the string, as Latin-1 characters.
+ */
+export function unescapePdfString(body: string): string {
+  return body.replace(ESCAPE_SEQUENCE, unescapeCharacter)
 }
 
 /**

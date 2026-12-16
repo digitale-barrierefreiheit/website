@@ -1,7 +1,7 @@
 /**
  * Checks the accessibility statement, which follows the model of the EU Implementing Decision
  * 2018/1523 and § 7 BITV 2.0 and consists only of its sections, without a lead or an introduction:
- * it states how far the website conforms, which content is not yet accessible and how the
+ * it states how far the website conforms, points out the handwritten signatures and how the
  * statement was made, and it offers a feedback mechanism and the way to the conciliation body.
  *
  * @module
@@ -18,7 +18,6 @@ import { findSection, listLinkTargets, readText } from '../../__tests__/page-sec
 const SECTIONS = [
   'Geltungsbereich',
   'Stand der Vereinbarkeit',
-  'Nicht barrierefreie Inhalte',
   'Erstellung dieser Erklärung',
   'Barriere melden',
   'Schlichtungsverfahren',
@@ -28,6 +27,13 @@ const SECTIONS = [
  * Website of the conciliation body under § 16 BGG.
  */
 const CONCILIATION_BODY = 'https://www.schlichtungsstelle-bgg.de/'
+
+/**
+ * Notice on the handwritten signatures that the membership application asks for, which the
+ * association keeps for legal certainty and names for transparency.
+ */
+const SIGNATURE_NOTICE =
+  'Unser Mitgliedsantrag als PDF verlangt aus Gründen der Rechtssicherheit noch Unterschriften von Hand.'
 
 describe('accessibility statement', () => {
   it('shows nothing but its title in its header', async () => {
@@ -47,16 +53,15 @@ describe('accessibility statement', () => {
     const page = await mountSuspended(AccessibilityStatementPage)
 
     expect(readText(findSection(page.element, 'Stand der Vereinbarkeit'))).toContain(
-      'teilweise vereinbar',
+      'vollständig vereinbar',
     )
   })
 
-  it('lists the barriers of the membership application', async () => {
+  it('points out the handwritten signatures of the membership application', async () => {
     const page = await mountSuspended(AccessibilityStatementPage)
-    const barriers = findSection(page.element, 'Nicht barrierefreie Inhalte')
+    const status = findSection(page.element, 'Stand der Vereinbarkeit')
 
-    expect(readText(barriers)).toContain('Mitgliedsantrag')
-    expect(barriers.querySelectorAll('li').length).toBeGreaterThan(0)
+    expect([...status.querySelectorAll('p')].map(readText)).toContain(SIGNATURE_NOTICE)
   })
 
   it('states when and how the statement was made', async () => {

@@ -18,7 +18,7 @@ import { formatLongDate } from '~/dates'
       <dt>Beschreibung</dt>
       <dd>
         Informationen &uuml;ber den Verein und &uuml;ber digitale Barrierefreiheit, Artikel zum
-        Wissen &uuml;ber Barrierefreiheit und der Mitgliedsantrag als PDF
+        Wissen &uuml;ber Barrierefreiheit, der Mitgliedsantrag und die Satzung als PDF
       </dd>
       <dt>Datum</dt>
       <dd>

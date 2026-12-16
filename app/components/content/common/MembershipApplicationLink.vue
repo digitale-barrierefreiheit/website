@@ -8,7 +8,7 @@ import CallToActionLink from '~/components/patterns/CallToActionLink.vue'
 
 <template>
   <CallToActionLink href="/files/mitgliedsantrag.pdf">
-    Mitglied werden <span class="file-description">(PDF, 95&nbsp;KB)</span>
+    Mitglied werden <span class="file-description">(PDF, 96&nbsp;KB)</span>
   </CallToActionLink>
 </template>
 
