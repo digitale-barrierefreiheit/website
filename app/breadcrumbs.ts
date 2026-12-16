@@ -26,7 +26,6 @@ export const HOME_PAGE: Breadcrumb = { name: 'Startseite', path: '/' }
  */
 export const PAGE_NAMES: ReadonlyMap<string, string> = new Map([
   [HOME_PAGE.path, HOME_PAGE.name],
-  ['/accessibility', 'Barrierefreiheit'],
   ['/kb', 'Wissenswertes'],
   ['/kb/accessibility', 'Barrierefreiheit'],
   ['/kb/accessibility-providers', 'Anbietervergleich'],

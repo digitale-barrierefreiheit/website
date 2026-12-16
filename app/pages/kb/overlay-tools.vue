@@ -2,7 +2,7 @@
 /**
  * Article of the knowledge base about overlay tools and why they do not make websites accessible.
  */
-import { useHead } from '#imports'
+import { usePageMetadata } from '~/composables/usePageMetadata'
 import BlueBar from '@/components/layout/BlueBar.vue'
 import PaleBlueBar from '@/components/layout/PaleBlueBar.vue'
 
@@ -11,7 +11,11 @@ import WhyNotASolution from '@/components/content/knowledge-base/overlay-tools/W
 import WhatAffectedSay from '@/components/content/knowledge-base/overlay-tools/WhatAffectedSay.vue'
 import WhatABrowserCan from '@/components/content/knowledge-base/overlay-tools/WhatABrowserCan.vue'
 
-useHead({ title: 'Overlay-Tools – Digitale Barrierefreiheit e.V.' })
+usePageMetadata({
+  title: 'Overlay-Tools – Digitale Barrierefreiheit e.V.',
+  description:
+    'Overlay-Tools versprechen Barrierefreiheit per Mausklick. Warum sie keine echte Lösung sind, was Betroffene sagen und was dein Browser längst selbst kann.',
+})
 </script>
 
 <template>

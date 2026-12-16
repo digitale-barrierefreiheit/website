@@ -2,12 +2,15 @@
 /**
  * Breadcrumb navigation that shows where the current page lies in the structure of the website and
  * links to the pages above it, as WCAG success criterion 2.4.8 Location asks. It ends with the
- * current page, which it marks as such instead of linking to it.
+ * current page, which it marks as such instead of linking to it. Search engines read the same trail
+ * from its structured data and show it in their results.
  */
 import { computed } from 'vue'
 import { NuxtLink } from '#components'
 import { useRoute } from '#imports'
 import { findBreadcrumbTrail } from '~/breadcrumbs'
+import { useStructuredData } from '~/composables/useStructuredData'
+import { createBreadcrumbList } from '~/structured-data'
 
 /**
  * Current route of the website.
@@ -23,6 +26,8 @@ const trail = computed(() => findBreadcrumbTrail(route.path))
  * Path of the current page, which ends the trail.
  */
 const currentPath = computed(() => trail.value.at(-1)?.path)
+
+useStructuredData(() => [createBreadcrumbList(trail.value)])
 </script>
 
 <template>

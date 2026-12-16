@@ -103,8 +103,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeMenuOnPoi
     ref="navigationElement"
     class="primary-navigation"
     aria-label="Hauptnavigation"
-    itemtype="https://schema.org/SiteNavigationElement"
-    itemscope
     @keydown.escape="closeMenuAndFocusButton"
     @focusout="closeMenuWhenFocusLeaves"
   >

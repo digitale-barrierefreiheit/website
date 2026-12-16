@@ -31,7 +31,7 @@ const navigation: NavigationEntry[] = [
   },
   {
     name: 'Barrierefreiheit',
-    to: '/accessibility',
+    to: '/kb/accessibility',
   },
   {
     name: 'Wissenswertes',

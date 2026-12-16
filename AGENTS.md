@@ -64,6 +64,7 @@ app/
   pages/                    Routes (file-based routing). Nuxt turns every .vue and .ts file in it
                             into a route, except test files, so helpers of page tests live in
                             app/__tests__/
+  error.vue                 Error page, e.g. for a page that does not exist, in the default layout
   layouts/default/          Default layout: skip link, header, main content, footer
   components/
     layout/                 Layout patterns: BaseLayout, Header, Footer with LegalNavigation,
@@ -73,15 +74,20 @@ app/
                             LinkList, MediaTeaser, ScrollableTable
     content/<area>/         Content sections of one page or area (home, knowledge-base/…,
                             legal-notice, privacy-policy, accessibility-statement,
-                            conformance-reports/…, sitemap)
+                            conformance-reports/…, sitemap, error)
     content/common/         Content sections shared by several pages, e.g. MembershipBanner
   assets/css/               main.css (entry) imports base.css (Tailwind, dark variant, theme
                             variables, color roles, base styles), utilities.css (custom utilities)
                             and global.css (element styles, e.g. type scale and focus indicator)
   assets/images/<area>/     Images, grouped like the content components
+  composables/              usePageMetadata (title, description, canonical address and preview of
+                            shared links of a page) and useStructuredData (JSON-LD of a page)
   navigation.ts             Entries of the primary navigation
   breadcrumbs.ts            Short names of all pages for the breadcrumb trails and the sitemap
   sitemap.ts                Tree of all pages for the sitemap, built from breadcrumbs.ts
+  site.ts                   Name and canonical domain of the website, canonical and absolute URLs
+  structured-data.ts        JSON-LD about the association, the website and breadcrumb trails
+  error-names.ts            Names of errors that the error page shows
   conformance-report.ts     Results of the conformance report of the website for WCAG 2.2 and
                             EN 301 549, with the date of the report
   dates.ts                  Formatting of dates for German readers
@@ -116,10 +122,15 @@ app/
                             headers, and that no page violates its Content Security Policy
   __tests__/performance/    Tests that no route loads more than its page weight budget and that
                             every image states its width and height
+  __tests__/seo/            Canonical address, description, preview of shared links, structured
+                            data and internal links of all routes; redirects of the static web app;
+                            page-elements.ts: shared reading of elements of a page and of its
+                            prerendered HTML; client-side-navigation.ts: shared following of a link
+                            without loading a new document
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
                             styles and writes non-ASCII characters in markup as HTML entities
-public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf and
-                            .well-known/security.txt
+public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf,
+                            .well-known/security.txt, robots.txt and sitemap.xml for search engines
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
 vitest.config.ts            Unit and component tests
 playwright.config.ts        End-to-end tests (*.e2e.spec.ts) of the built site in .output/public
@@ -137,7 +148,7 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 - Use semantic HTML first and ARIA only where HTML has no native means. Links (`<a>`, `<NuxtLink>`) navigate, buttons (`<button>`) trigger actions; never swap their roles.
 - Keep the page structure intact: the skip link in `BaseLayout.vue`, exactly one `<main>`, labelled landmarks such as `<nav aria-label="…">`, exactly one `<h1>` per page and heading levels without gaps.
 - Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, which the legal texts, the conformance reports and the sitemap leave out, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction, which the legal texts and the conformance reports leave out as well. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it; the sitemap (`/sitemap`) lists every page by these names in their order.
-- Every page MUST have its own descriptive title (`useHead` or `useSeoMeta`), e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`.
+- Every page MUST have its own descriptive title, e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`, which it sets with `usePageMetadata` (see [Search engines](#search-engines)).
 - Everything MUST be operable with the keyboard alone, in a logical focus order and with a clearly visible focus indicator that is not hidden by other content.
 - Informative images need a German text alternative of at most 80 characters, which fits on one line of a braille display; decorative images get `alt=""` or are CSS backgrounds. Every `<img>` states its `width` and `height`, so that the page does not shift while it loads.
 - Content MUST reflow without horizontal scrolling at a width of 320 CSS pixels (400 % zoom) and MUST stay usable with increased text spacing. Use relative units.
@@ -154,6 +165,19 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
   - Server-side rendering MUST NOT be disabled. Check the prerendered HTML in `.output/public/<route>/index.html` after `npm run build`.
 - The website is hosted on **Azure Static Web Apps** at the lowest possible cost. Prefer work at build time over work at request time; additional Azure resources or paid plans need the requester's agreement.
 - **This project contains no server-side business logic**, such as API routes or server middleware in `server/`; that belongs in separate API projects. If a task needs server-side logic, e.g. a contact form or an online membership application, stop and design the solution together with the requester (API project, interface, data protection, costs) before implementing anything.
+- Requests for pages that do not exist reach the server function, which renders `app/error.vue` with the status 404. The error page is German, keeps the header and footer of the website and is not indexed.
+
+## Search engines
+
+The association wants to be found first when people in Germany search for digital accessibility. Accessibility comes first here, too: search engines rely on the same semantic HTML, meaningful headings and link texts that assistive technologies need, and no change for search engines may add a barrier.
+
+- Every page has one address: its canonical address on `https://digitale-barrierefreiheit.org` (`SITE_ORIGIN` in `app/site.ts`), without a slash at the end except for the home page. The static web app redirects addresses with a slash at the end (`trailingSlash: 'never'`); the other domains redirect to the default domain set in Azure.
+- Every page calls `usePageMetadata` with its title and a description of its own of 50 to 160 characters, in German and addressing readers with "du". It sets the canonical link and the preview of shared links (Open Graph) with the image `app/assets/images/share-preview.jpg` and its text alternative.
+- Structured data is written in JSON-LD with `useStructuredData` and the functions of `app/structured-data.ts`, never as microdata. The details of the association there agree with the provider identification and the social media links in the footer; a change to one needs the same change to the other.
+- Search engines such as Google also read pages with their scripts. A page therefore states the same metadata and structured data before and after its scripts run, and following a link in the browser replaces them completely with those of the page it leads to. Their addresses come from `toCanonicalUrl` and `toAbsoluteUrl` in `app/site.ts`, never from the host that serves the page: in the browser, an imported image has an absolute address on that host, e.g. a preview environment, which `toAbsoluteUrl` moves to `SITE_ORIGIN`.
+- `public/sitemap.xml` lists the canonical address of every page, in the order of `TEST_URLS`.
+- Internal links lead directly to canonical addresses. When a page moves, its old address redirects permanently (status 301) to the new one, both in `nitro.azure.config.routes` for Azure and in `nitro.routeRules` for other servers, as `/accessibility` does.
+- Decisions with legal or organizational consequences stay with the association, e.g. which contact details are public, whether the association states its tax-exempt status in structured data, and whether `robots.txt` admits crawlers that train AI models.
 
 ## Test-driven development
 
@@ -164,9 +188,9 @@ Everything MUST be tested, and the tests come first:
 3. Refactor while all tests stay green.
 
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
-- Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details. They live in the `__tests__` folders of `app/components/`, `app/layouts/` and `app/pages/`, where Vitest runs them in the Nuxt environment, and mount components with `mountSuspended` from `@nuxt/test-utils/runtime`, e.g. `app/components/layout/__tests__/ContentWithRightAside.spec.ts`. All other `*.spec.ts` files are plain unit tests.
+- Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details. They live in the `__tests__` folders of `app/components/`, `app/layouts/` and `app/pages/`, and the test of the error page in `app/__tests__/error.spec.ts`, where Vitest runs them in the Nuxt environment, and mount components with `mountSuspended` from `@nuxt/test-utils/runtime`, e.g. `app/components/layout/__tests__/ContentWithRightAside.spec.ts`. All other `*.spec.ts` files are plain unit tests.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for violations of the Content Security Policy, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content, for link texts that say nothing about their destination, for lines of running text of more than 80 characters on wide screens, for text alternatives of more than 80 characters and for images without width and height. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts` and in `public/sitemap.xml`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for violations of the Content Security Policy, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content, for link texts that say nothing about their destination, for lines of running text of more than 80 characters on wide screens, for text alternatives of more than 80 characters, for images without width and height, for a canonical address, a description of its own and a preview of shared links with a text alternative, for structured data that agrees with the footer and the breadcrumb navigation, for metadata and structured data that stay as prerendered when the scripts run and that following a link replaces completely, for internal links that lead to canonical addresses and, in the generated configuration of the static web app, for the redirects. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code

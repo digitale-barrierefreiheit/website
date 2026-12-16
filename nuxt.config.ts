@@ -32,12 +32,6 @@ export default defineNuxtConfig({
           href: '/favicon.ico',
         },
       ],
-      meta: [
-        {
-          name: 'description',
-          content: 'Digitale Barrierefreiheit e.V. – Wir setzen uns für digitale Inklusion ein!',
-        },
-      ],
     },
   },
 
@@ -56,11 +50,17 @@ export default defineNuxtConfig({
           apiRuntime: 'node:22',
         },
         globalHeaders: { ...SECURITY_HEADERS },
+        trailingSlash: 'never',
         routes: [
           {
             route: '/MFASetup',
             methods: ['get'],
             redirect: 'https://aka.ms/MFASetup?tenantId=ac15cb84-808c-4369-be40-35d1df7f7824',
+            statusCode: 301,
+          },
+          {
+            route: '/accessibility',
+            redirect: '/kb/accessibility',
             statusCode: 301,
           },
         ],
@@ -70,6 +70,9 @@ export default defineNuxtConfig({
       '/**': { prerender: true },
       '/MFASetup': {
         redirect: 'https://aka.ms/MFASetup?tenantId=ac15cb84-808c-4369-be40-35d1df7f7824',
+      },
+      '/accessibility': {
+        redirect: { to: '/kb/accessibility', statusCode: 301 },
       },
     },
   },

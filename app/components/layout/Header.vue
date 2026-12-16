@@ -9,7 +9,7 @@ import SiteLogo from '~/components/layout/SiteLogo.vue'
 <template>
   <header class="site-header">
     <div class="site-header-bar">
-      <div class="site-header-logo" itemtype="https://schema.org/Organization" itemscope>
+      <div class="site-header-logo">
         <SiteLogo />
       </div>
       <PrimaryNavigation />
