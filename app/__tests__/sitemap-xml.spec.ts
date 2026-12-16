@@ -1,7 +1,8 @@
 /**
  * Checks the XML sitemap `public/sitemap.xml`, which tells search engines the canonical address of
- * every page of the website, following the sitemap protocol (https://www.sitemaps.org/protocol.html).
- * The sitemap for visitors, the page `/sitemap`, is checked in `sitemap.spec.ts`.
+ * every page of the website, following the sitemap protocol
+ * (https://www.sitemaps.org/protocol.html). The sitemap for visitors, the page `/sitemap`, is
+ * checked in `sitemap.spec.ts`.
  *
  * @module
  */

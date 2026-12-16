@@ -1,8 +1,8 @@
 /**
  * Checks that the internal links of every page of the built site lead directly to the canonical
- * addresses of pages, so that neither visitors nor crawlers take a detour over a redirect and search
- * engines find every page under the one address under which they index it. Links to files, such as
- * the membership application, are left out.
+ * addresses of pages, so that neither visitors nor crawlers take a detour over a redirect and
+ * search engines find every page under the one address under which they index it. Links to files,
+ * such as the membership application, are left out.
  *
  * @module
  */

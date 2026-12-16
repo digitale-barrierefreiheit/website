@@ -1,10 +1,10 @@
 /**
  * Checks the structured data of the built site, from which search engines learn who runs the
  * website and where a page lies in it. The data must agree with what the pages show: with the
- * provider identification and the social media links in the footer and with the breadcrumb
- * navigation. It is checked in the prerendered pages without JavaScript, as crawlers read them, and
- * once more after the scripts have run and after following a link, as crawlers that run scripts
- * read them.
+ * provider identification in the footer and in the legal notice, with the social media links in the
+ * footer and with the breadcrumb navigation. It is checked in the prerendered pages without
+ * JavaScript, as crawlers read them, and once more after the scripts have run and after following a
+ * link, as crawlers that run scripts read them.
  *
  * @module
  */
@@ -48,6 +48,13 @@ interface Organization extends StructuredDataNode {
     postalCode: string
     /** Town. */
     addressLocality: string
+  }
+  /** Entry of the association in the register of associations. */
+  identifier: {
+    /** Register with its court, e.g. `Vereinsregister des Amtsgerichts Nürnberg`. */
+    propertyID: string
+    /** Register number. */
+    value: string
   }
   /** Addresses of the profiles of the association on social media. */
   sameAs: string[]
@@ -136,6 +143,25 @@ test.describe('/', () => {
     await expect(footer.locator('address')).toContainText(
       `${address.postalCode} ${address.addressLocality}`,
     )
+  })
+
+  test('gives the contact details and the register entry of the legal notice', async ({ page }) => {
+    const { email, telephone, address, identifier } = await findOrganization(page)
+
+    await page.goto('/legal-notice')
+    const legalNotice = page.getByRole('main')
+
+    await expect(legalNotice.locator(`a[href="mailto:${email}"]`)).toHaveCount(1)
+    await expect(legalNotice.locator(`a[href="tel:${telephone.replaceAll(' ', '')}"]`)).toHaveCount(
+      1,
+    )
+    await expect(legalNotice.locator('address')).toContainText(
+      `Postfach ${address.postOfficeBoxNumber}`,
+    )
+    await expect(legalNotice.locator('address')).toContainText(
+      `${address.postalCode} ${address.addressLocality}`,
+    )
+    await expect(legalNotice).toContainText(`${identifier.propertyID}, ${identifier.value}`)
   })
 
   test('links the association to the social media profiles that the footer links to', async ({

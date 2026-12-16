@@ -3,7 +3,7 @@
  * Privacy policy of the website: which personal data the association processes, for which purposes
  * and on which legal basis, which rights the people concerned have and the date of its version.
  */
-import { useHead } from '#imports'
+import { usePageMetadata } from '~/composables/usePageMetadata'
 import RunningText from '~/components/layout/RunningText.vue'
 import Heading from '~/components/content/privacy-policy/Heading.vue'
 import Controller from '~/components/content/privacy-policy/Controller.vue'
@@ -16,7 +16,11 @@ import ExternalLinks from '~/components/content/privacy-policy/ExternalLinks.vue
 import DataSubjectRights from '~/components/content/privacy-policy/DataSubjectRights.vue'
 import RevisionDate from '~/components/content/privacy-policy/RevisionDate.vue'
 
-useHead({ title: 'Datenschutzerklärung – Digitale Barrierefreiheit e.V.' })
+usePageMetadata({
+  title: 'Datenschutzerklärung – Digitale Barrierefreiheit e.V.',
+  description:
+    'Unsere Datenschutzerklärung: welche Daten beim Besuch der Website, bei Kontakt und Mitgliedschaft verarbeitet werden und welche Rechte du hast.',
+})
 </script>
 
 <template>
