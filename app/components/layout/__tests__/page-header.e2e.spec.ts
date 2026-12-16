@@ -81,7 +81,6 @@ const EXPECTED_TRAILS: ExpectedTrail[] = [
     currentPage: 'Konformitätsbericht der Website',
   },
   { path: '/sitemap', pagesAbove: [HOME_PAGE], currentPage: 'Seitenübersicht' },
-  { path: '/accessibility', pagesAbove: [HOME_PAGE], currentPage: 'Barrierefreiheit' },
   { path: '/kb', pagesAbove: [HOME_PAGE], currentPage: 'Wissenswertes' },
   {
     path: '/kb/accessibility',

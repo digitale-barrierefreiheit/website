@@ -36,9 +36,9 @@ describe('findBreadcrumbTrail', () => {
   })
 
   it('leads from the home page to a page directly below it', () => {
-    expect(findBreadcrumbTrail('/accessibility')).toEqual([
+    expect(findBreadcrumbTrail('/kb')).toEqual([
       { name: 'Startseite', path: '/' },
-      { name: 'Barrierefreiheit', path: '/accessibility' },
+      { name: 'Wissenswertes', path: '/kb' },
     ])
   })
 

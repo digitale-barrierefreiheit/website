@@ -9,7 +9,6 @@
  */
 export const TEST_URLS = [
   '/',
-  '/accessibility',
   '/kb',
   '/kb/accessibility',
   '/kb/accessibility-providers',

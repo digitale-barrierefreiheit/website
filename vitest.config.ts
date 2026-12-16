@@ -11,9 +11,13 @@ import { defineVitestProject } from '@nuxt/test-utils/config'
 import { configDefaults, defineConfig } from 'vitest/config'
 
 /**
- * Test files of components, layouts and pages, which need the Nuxt environment.
+ * Test files of components, layouts and pages and of the error page `app/error.vue`, which need the
+ * Nuxt environment.
  */
-const COMPONENT_TESTS = ['app/{components,layouts,pages}/**/__tests__/*.spec.ts']
+const COMPONENT_TESTS = [
+  'app/{components,layouts,pages}/**/__tests__/*.spec.ts',
+  'app/__tests__/error.spec.ts',
+]
 
 /**
  * Test files that Vitest never runs: the end-to-end tests of the built site.

@@ -15,7 +15,6 @@ import { TEST_URLS } from '../routes'
  */
 const PAGE_TITLES: Record<(typeof TEST_URLS)[number], string> = {
   '/': 'Digitale Barrierefreiheit e.V. – Wir geben digitaler Inklusion eine Stimme',
-  '/accessibility': 'Barrierefreiheit – Digitale Barrierefreiheit e.V.',
   '/kb': 'Wissenswertes – Digitale Barrierefreiheit e.V.',
   '/kb/accessibility': 'Barrierefreiheit – Digitale Barrierefreiheit e.V.',
   '/kb/accessibility-providers':
