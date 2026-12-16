@@ -2,11 +2,12 @@
 /**
  * Comparison of providers of accessibility audits: how the association collected the information,
  * a table of the answers of the providers to its criteria with their ratings, and the definitions
- * of the criteria. On narrow screens only the table scrolls sideways, in a region that keyboard
- * users can reach, while the column of the criteria stays in view.
+ * of the criteria. On narrow screens only the table scrolls sideways, while the column of the
+ * criteria stays in view.
  */
 import { useId } from 'vue'
 import Content from '@/components/layout/Content.vue'
+import ScrollableTable from '@/components/patterns/ScrollableTable.vue'
 import RatedCell from './RatedCell.vue'
 import RatingLegend from './RatingLegend.vue'
 
@@ -43,8 +44,10 @@ const tableHeadingId = useId()
     <div class="comparison">
       <h3 :id="tableHeadingId">Tabellarische Gegen&uuml;berstellung</h3>
       <RatingLegend />
-      <p class="scroll-hint">Scrolle oder wische seitlich, um alle Anbieter zu sehen.</p>
-      <div class="table-scroll" role="region" tabindex="0" :aria-labelledby="tableHeadingId">
+      <ScrollableTable
+        :labelled-by="tableHeadingId"
+        scroll-hint="Scrolle oder wische seitlich, um alle Anbieter zu sehen."
+      >
         <table :aria-labelledby="tableHeadingId">
           <thead>
             <tr>
@@ -209,7 +212,7 @@ const tableHeadingId = useId()
             </tr>
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       <h3>Unsere Kriterien</h3>
       <dl>
         <dt id="dt-vollstaendige-pruefung">Vollst&auml;ndige Pr&uuml;fung</dt>
@@ -287,37 +290,24 @@ h3 {
 
 .comparison {
   @apply mb-section;
-  container-type: inline-size;
 }
 
-.scroll-hint {
-  @apply hidden;
+table {
+  @apply border-separate border-spacing-0 border-0 border-t border-l;
 }
 
-@container (width < 38rem) {
-  .scroll-hint {
-    @apply block;
-  }
-}
-
-.table-scroll {
-  @apply overflow-x-auto scroll-pl-36;
-  @apply print:overflow-visible;
-}
-
-.table-scroll table {
-  @apply w-full min-w-[38rem] border-separate border-spacing-0 border-0 border-t border-l;
-  @apply print:min-w-0;
-}
-
-.table-scroll th,
-.table-scroll td {
+th,
+td {
   @apply p-3 border-0 border-r border-b;
 }
 
-.table-scroll tr > :first-child {
+tr > :first-child {
   @apply sticky left-0 z-1 shadow-[0.25rem_0_0.375rem_-0.125rem_rgb(0_0_0/0.35)];
   @apply print:static print:shadow-none;
+}
+
+thead th.provider a {
+  @apply scroll-ml-36;
 }
 
 table th {

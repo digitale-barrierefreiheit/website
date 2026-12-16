@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
  * Footer of every page: the channels of the association, such as its app and its social media
- * profiles, above its provider identification, separated by a line from blue to yellow. Print keeps
- * the provider identification and leaves out the channels.
+ * profiles, above its provider identification, separated by a line from blue to yellow, and below
+ * them the navigation to the legal information and the service pages. Print keeps the provider
+ * identification and leaves out the channels and the navigation.
  */
+import LegalNavigation from '~/components/layout/LegalNavigation.vue'
 import MobileAppLinks from '~/components/layout/MobileAppLinks.vue'
 import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
 </script>
@@ -38,7 +40,7 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
       <div id="registerinfo">
         <p>
           eingetragen im <strong>Vereinsregister</strong> des<br />
-          Amtsgericht N&uuml;rnberg
+          Amtsgerichts N&uuml;rnberg
         </p>
         <p><strong>Registernummer:</strong> VR 203143<br /></p>
       </div>
@@ -52,6 +54,9 @@ import SocialMediaLinks from '~/components/layout/SocialMediaLinks.vue'
           <li>Herr Markus Wilfinger</li>
         </ul>
       </div>
+    </div>
+    <div class="service">
+      <LegalNavigation />
     </div>
   </footer>
 </template>
@@ -81,6 +86,11 @@ footer > .channels {
   @apply print:hidden;
   border-image: linear-gradient(to right, var(--color-brand-blue-light), var(--color-brand-yellow))
     1;
+}
+
+footer > .service {
+  @apply pt-0;
+  @apply print:hidden;
 }
 
 footer address {

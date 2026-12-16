@@ -61,26 +61,49 @@ Two major versions are held back on purpose:
 
 ```text
 app/
-  pages/                    Routes (file-based routing)
+  pages/                    Routes (file-based routing). Nuxt turns every .vue and .ts file in it
+                            into a route, except test files, so helpers of page tests live in
+                            app/__tests__/
   layouts/default/          Default layout: skip link, header, main content, footer
   components/
-    layout/                 Layout patterns: BaseLayout, Header, Footer, Main, Content, BlueBar,
-                            PaleBlueBar, PageHeader with Breadcrumbs, …
+    layout/                 Layout patterns: BaseLayout, Header, Footer with LegalNavigation,
+                            Main, Content, RunningText, BlueBar, PaleBlueBar, PageHeader with
+                            Breadcrumbs, …
     patterns/               Other reusable design patterns: CallToActionLink, Card, CardList,
-                            MediaTeaser
-    content/<area>/         Content sections of one page or area (home, knowledge-base/…)
+                            LinkList, MediaTeaser, ScrollableTable
+    content/<area>/         Content sections of one page or area (home, knowledge-base/…,
+                            legal-notice, privacy-policy, accessibility-statement,
+                            conformance-reports/…, sitemap)
     content/common/         Content sections shared by several pages, e.g. MembershipBanner
   assets/css/               main.css (entry) imports base.css (Tailwind, dark variant, theme
                             variables, color roles, base styles), utilities.css (custom utilities)
                             and global.css (element styles, e.g. type scale and focus indicator)
   assets/images/<area>/     Images, grouped like the content components
   navigation.ts             Entries of the primary navigation
-  breadcrumbs.ts            Short names of all pages for the breadcrumb trails
+  breadcrumbs.ts            Short names of all pages for the breadcrumb trails and the sitemap
+  sitemap.ts                Tree of all pages for the sitemap, built from breadcrumbs.ts
+  conformance-report.ts     Results of the conformance report of the website for WCAG 2.2 and
+                            EN 301 549, with the date of the report
+  dates.ts                  Formatting of dates for German readers
+  security-headers.ts       Security headers of all responses, e.g. the Content Security Policy,
+                            which nuxt.config.ts passes to Azure Static Web Apps
   __tests__/routes.ts       TEST_URLS: all routes that the end-to-end tests check
+  __tests__/page-sections.ts
+                            Helpers of the component tests of pages, which read their text,
+                            sections, links and definitions as visitors perceive them
   __tests__/images.ts       Shared end-to-end assertion that an image has loaded and loading of all
                             images of a page
   __tests__/file-links.ts   Shared end-to-end assertion that a link to a file states its format and
                             size
+  __tests__/pdf-objects.ts  Reader of the objects of PDF files, with which the tests check their
+                            title, language, tags and form fields
+  __tests__/pdf-documents.ts
+                            Queries of these objects, e.g. the fonts of the pages
+  __tests__/pdf-tagged-text.ts
+                            Reader of the text of the structure elements of tagged PDF files
+  __tests__/accessible-pdf.ts
+                            Checks that every PDF file shares: title, language, tags, text
+                            alternatives, embedded fonts, Word and Facit
   __tests__/accessibility/  WCAG, contrast-over-backgrounds, page title, reflow, text-spacing,
                             word-break, reduced-motion, text-size, heading-size, focus-appearance,
                             print-contrast, text-browser, without-scripts-and-styles, landmarks,
@@ -89,11 +112,14 @@ app/
                             end-to-end assertion of the 44 × 44 CSS pixel target size; contrast.ts:
                             shared measurement of the contrast of text over images and gradients
   __tests__/privacy/        Test that no route loads resources from third-party servers
+  __tests__/security/       Tests that the built site serves its security.txt and its security
+                            headers, and that no page violates its Content Security Policy
   __tests__/performance/    Tests that no route loads more than its page weight budget and that
                             every image states its width and height
   __tests__/*.spec.ts       Tests of conventions for all files, e.g. that every component scopes its
                             styles and writes non-ASCII characters in markup as HTML entities
-public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf
+public/                     Static files served as they are, e.g. files/mitgliedsantrag.pdf and
+                            .well-known/security.txt
 nuxt.config.ts              Nuxt, head and Nitro configuration (Azure preset, prerendering, redirects)
 vitest.config.ts            Unit and component tests
 playwright.config.ts        End-to-end tests (*.e2e.spec.ts) of the built site in .output/public
@@ -110,13 +136,15 @@ The website MUST be accessible and conform to WCAG 2.2 at a high level:
 - **Level AA is the minimum** for every page, component and state. **Level AAA** success criteria SHOULD be met wherever feasible, e.g. a contrast of at least 7:1 (1.4.6), link purpose from the link text alone (2.4.9), targets of at least 44 × 44 CSS pixels (2.5.5) and an easily understandable reading level (3.1.5).
 - Use semantic HTML first and ARIA only where HTML has no native means. Links (`<a>`, `<NuxtLink>`) navigate, buttons (`<button>`) trigger actions; never swap their roles.
 - Keep the page structure intact: the skip link in `BaseLayout.vue`, exactly one `<main>`, labelled landmarks such as `<nav aria-label="…">`, exactly one `<h1>` per page and heading levels without gaps.
-- Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it.
+- Every page below the home page starts with `PageHeader.vue`: its decorative key image across the width of the screen, which the legal texts, the conformance reports and the sitemap leave out, the breadcrumb navigation, which shows where the page lies in the website (2.4.8), the `<h1>` and an optional lead and introduction, which the legal texts and the conformance reports leave out as well. Every page needs a short name in `app/breadcrumbs.ts`, and so does every page above it; the sitemap (`/sitemap`) lists every page by these names in their order.
 - Every page MUST have its own descriptive title (`useHead` or `useSeoMeta`), e.g. `Overlay-Tools – Digitale Barrierefreiheit e.V.`.
 - Everything MUST be operable with the keyboard alone, in a logical focus order and with a clearly visible focus indicator that is not hidden by other content.
 - Informative images need a German text alternative of at most 80 characters, which fits on one line of a braille display; decorative images get `alt=""` or are CSS backgrounds. Every `<img>` states its `width` and `height`, so that the page does not shift while it loads.
 - Content MUST reflow without horizontal scrolling at a width of 320 CSS pixels (400 % zoom) and MUST stay usable with increased text spacing. Use relative units.
 - Motion animations MUST stop when the user prefers reduced motion (`motion-safe:` and `motion-reduce:` variants).
 - Links to files SHOULD state format and size, e.g. "Mitgliedsantrag (PDF, 120 KB)".
+- PDF files MUST be as accessible as the pages: a title that viewers show instead of the file name, the language, tags for all content, text alternatives and form fields whose names contain their visible labels. The association writes them in Microsoft Word in its corporate typeface Facit and exports them with Adobe Acrobat. Agents MUST NOT change their design, typeface, wording or tool chain without the requester's approval; accessibility fixes keep their appearance. After a change, update the size in the link text. `app/__tests__/accessible-pdf.ts` holds the checks that every PDF file shares; `app/__tests__/membership-application.spec.ts` checks the membership application and `app/__tests__/statutes.spec.ts` the statutes (Satzung).
+- Links that stand on their own rather than in a sentence, e.g. after a colon, go into `LinkList.vue`: it makes them targets of 44 × 44 CSS pixels and keeps a link that wraps in one box, whose focus indicator meets 2.4.13 Focus Appearance.
 - Automated audits find only part of all barriers. UI changes additionally need manual checks: keyboard only, 400 % zoom, dark mode, print preview, disabled JavaScript and, where possible, a screen reader.
 
 ## Rendering and hosting
@@ -138,7 +166,7 @@ Everything MUST be tested, and the tests come first:
 - Name test files after the unit under test: `<Unit>.spec.ts` for unit and component tests (Vitest), `<topic>.e2e.spec.ts` for end-to-end tests against the built site (Playwright).
 - Component tests check the rendered semantics (elements, landmarks, heading levels, accessible names, text alternatives, link targets, `lang` attributes), not CSS classes or implementation details. They live in the `__tests__` folders of `app/components/`, `app/layouts/` and `app/pages/`, where Vitest runs them in the Nuxt environment, and mount components with `mountSuspended` from `@nuxt/test-utils/runtime`, e.g. `app/components/layout/__tests__/ContentWithRightAside.spec.ts`. All other `*.spec.ts` files are plain unit tests.
 - Logic such as composables and utilities is tested in all branches.
-- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content, for link texts that say nothing about their destination, for lines of running text of more than 80 characters on wide screens, for text alternatives of more than 80 characters and for images without width and height. All of them MUST pass.
+- Every route MUST be listed in `TEST_URLS` in `app/__tests__/routes.ts`. The end-to-end tests check every listed route for the WCAG 2.2 level A, AA and AAA rules and best practices of axe-core in light and dark mode, on a wide and a 320 CSS pixel narrow screen, for text over images and gradients, which axe-core cannot check, with a contrast of at least 7:1, or 4.5:1 if it is large, in the same modes and on the same screens, for a descriptive title, for horizontal scrolling at 320 CSS pixels, for content that is cut off or scrolls sideways with increased text spacing, for words broken apart at the narrowest width of every breakpoint, for motion when reduced motion is preferred, for text of at least 16 CSS pixels that grows with the font size set in the browser, for headings that are larger than the body text and get smaller from level to level, for a focus indicator of every focusable element that meets success criterion 2.4.13 Focus Appearance in light and dark mode, for printed text with a contrast of at least 7:1 in light and dark mode, for header, main content and footer that start at the same left edge on screens and on paper, for the main heading on the first screen of a phone, for cards in rows of equal widths without a card alone in the last row, for a page weight of at most 1 MB, for requests to third-party servers, for violations of the Content Security Policy, for the text that the text browser Lynx shows (skip link first, main heading, no control that needs JavaScript, no image without a text alternative, no unresolved character reference), for the same text without JavaScript as with it, for symbols that keep their size without styles, for complementary landmarks inside the main content, for link texts that say nothing about their destination, for lines of running text of more than 80 characters on wide screens, for text alternatives of more than 80 characters and for images without width and height. All of them MUST pass.
 - Test code follows the same rules as production code.
 
 ## Architecture and code
@@ -230,10 +258,13 @@ EU and German law apply, among others:
 
 Rules that follow from this:
 
-- Resources MUST NOT be loaded from third-party servers at runtime: no fonts, scripts, styles, images, videos, maps, iframes, analytics or social media widgets. Host them on this website instead; `@nuxt/fonts` already does this for fonts.
+- Resources MUST NOT be loaded from third-party servers at runtime: no fonts, scripts, styles, images, videos, maps, iframes, analytics or social media widgets. Host them on this website instead; `@nuxt/fonts` already does this for fonts. The Content Security Policy in `app/security-headers.ts` allows only resources of the website itself and forbids embedding it in other websites.
 - Cookies, local storage, tracking, analytics and any processing of personal data, e.g. through forms, MUST NOT be added without the requester's explicit approval. They also require an updated privacy notice ("Datenschutzerklärung").
-- Legally required information, currently the provider identification in `app/components/layout/Footer.vue`, MUST stay reachable from every page.
-- Agents MUST NOT write or change legal texts (Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit) on their own; their content is provided or approved by the association.
+- Legally required information MUST stay reachable from every page: the provider identification in `app/components/layout/Footer.vue` and, through `LegalNavigation.vue` in the footer, the legal notice (`/legal-notice`), the privacy policy (`/privacy-policy`) and the accessibility statement (`/accessibility-statement`) with its feedback mechanism (`#feedback`).
+- Agents MUST NOT write or change legal texts (Impressum, Datenschutzerklärung, Erklärung zur Barrierefreiheit) on their own; their content is provided or approved by the association. They live in `app/components/content/legal-notice/`, `privacy-policy/` and `accessibility-statement/`. Legal texts and conformance reports state only what the law requires and readers need, as briefly as possible, without leads, introductions, summaries or explanations.
+- A change that affects accessibility, such as a new page, new content or a fixed barrier, updates the conformance report in `app/conformance-report.ts` in the same commit; point out to the requester when the accessibility statement needs an update, too. Both are reviewed at least once a year; `REPORT_DATE` states the date of the last review.
+- A new service of another provider that the website links to for use, such as a social media channel, needs an entry in the privacy policy and in the register of conformance reports (`/accessibility-statement/conformance-reports`).
+- `public/.well-known/security.txt` (RFC 9116) expires after at most a year. `app/__tests__/security-txt.spec.ts` fails from 30 days before its `Expires` date; renew the date then and keep the contact current.
 - Agents do not give legal advice. If a change may have legal implications, point them out and let the requester decide.
 
 ## Definition of done

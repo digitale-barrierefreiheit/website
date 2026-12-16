@@ -7,6 +7,7 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import { SECURITY_HEADERS } from './app/security-headers'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -54,6 +55,7 @@ export default defineNuxtConfig({
           os: 'linux',
           apiRuntime: 'node:22',
         },
+        globalHeaders: { ...SECURITY_HEADERS },
         routes: [
           {
             route: '/MFASetup',

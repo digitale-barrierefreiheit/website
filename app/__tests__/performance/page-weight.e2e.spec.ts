@@ -6,7 +6,7 @@
  *
  * @module
  */
-import { expect, test } from '@playwright/test'
+import { expect, test, type Request } from '@playwright/test'
 import { loadAllImages } from '../images'
 import { TEST_URLS } from '../routes'
 
@@ -18,12 +18,19 @@ const PAGE_WEIGHT_BUDGET = 1_000_000
 for (const path of TEST_URLS) {
   test(`${path} loads at most ${PAGE_WEIGHT_BUDGET / 1_000_000} MB`, async ({ page }) => {
     const responseSizes: Promise<number>[] = []
-    page.on('requestfinished', (request) => {
+    /**
+     * Records the size of the body of a response once its request has finished.
+     *
+     * @param request - The finished request.
+     */
+    const recordResponseSize = (request: Request) => {
       responseSizes.push(request.sizes().then((sizes) => sizes.responseBodySize))
-    })
+    }
+    page.on('requestfinished', recordResponseSize)
 
     await page.goto(path, { waitUntil: 'networkidle' })
     await loadAllImages(page)
+    page.off('requestfinished', recordResponseSize)
 
     const pageWeight = (await Promise.all(responseSizes)).reduce((sum, size) => sum + size, 0)
     expect(pageWeight).toBeLessThanOrEqual(PAGE_WEIGHT_BUDGET)

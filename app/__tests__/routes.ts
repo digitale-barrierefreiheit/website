@@ -14,4 +14,10 @@ export const TEST_URLS = [
   '/kb/accessibility',
   '/kb/accessibility-providers',
   '/kb/overlay-tools',
+  '/legal-notice',
+  '/privacy-policy',
+  '/accessibility-statement',
+  '/accessibility-statement/conformance-reports',
+  '/accessibility-statement/conformance-reports/website',
+  '/sitemap',
 ] as const

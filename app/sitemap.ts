@@ -1,0 +1,55 @@
+/**
+ * Sitemap of the website: all its pages in their hierarchy, so that visitors can find every page in
+ * more than one way, as WCAG success criterion 2.4.5 Multiple Ways asks.
+ *
+ * @module
+ */
+import { HOME_PAGE, PAGE_NAMES } from './breadcrumbs'
+
+/**
+ * Page in the sitemap with the pages directly below it.
+ */
+export interface SitemapPage {
+  /** Short name of the page. */
+  name: string
+  /** Path of the page. */
+  path: string
+  /** Pages directly below the page, in the order of {@link PAGE_NAMES}. */
+  subpages: SitemapPage[]
+}
+
+/**
+ * Finds the path of the page directly above a page.
+ *
+ * @param path - Path of a page below the home page.
+ * @returns The path without its last segment, or the path of the home page for a page directly
+ *   below it.
+ */
+function findParentPath(path: string): string {
+  return path.slice(0, path.lastIndexOf('/')) || HOME_PAGE.path
+}
+
+/**
+ * Builds the part of the sitemap that starts at a page.
+ *
+ * @param path - Path of the page.
+ * @param name - Short name of the page.
+ * @returns The page with all pages below it.
+ */
+function buildPage(path: string, name: string): SitemapPage {
+  const subpages = [...PAGE_NAMES]
+    .filter(
+      ([subpagePath]) => subpagePath !== HOME_PAGE.path && findParentPath(subpagePath) === path,
+    )
+    .map(([subpagePath, subpageName]) => buildPage(subpagePath, subpageName))
+  return { name, path, subpages }
+}
+
+/**
+ * Builds the sitemap of the website from the short names of its pages.
+ *
+ * @returns The home page with all pages below it.
+ */
+export function buildSitemap(): SitemapPage {
+  return buildPage(HOME_PAGE.path, HOME_PAGE.name)
+}

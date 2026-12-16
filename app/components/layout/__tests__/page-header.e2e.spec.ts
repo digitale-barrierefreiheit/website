@@ -48,9 +48,39 @@ const HOME_PAGE: BreadcrumbLink = { name: 'Startseite', href: '/' }
 const KNOWLEDGE_BASE: BreadcrumbLink = { name: 'Wissenswertes', href: '/kb' }
 
 /**
+ * Link of the breadcrumb trails of the conformance reports to the accessibility statement.
+ */
+const ACCESSIBILITY_STATEMENT: BreadcrumbLink = {
+  name: 'Erklärung zur Barrierefreiheit',
+  href: '/accessibility-statement',
+}
+
+/**
  * Expected breadcrumb trails of all pages below the home page.
  */
 const EXPECTED_TRAILS: ExpectedTrail[] = [
+  { path: '/legal-notice', pagesAbove: [HOME_PAGE], currentPage: 'Impressum' },
+  { path: '/privacy-policy', pagesAbove: [HOME_PAGE], currentPage: 'Datenschutzerklärung' },
+  {
+    path: '/accessibility-statement',
+    pagesAbove: [HOME_PAGE],
+    currentPage: 'Erklärung zur Barrierefreiheit',
+  },
+  {
+    path: '/accessibility-statement/conformance-reports',
+    pagesAbove: [HOME_PAGE, ACCESSIBILITY_STATEMENT],
+    currentPage: 'Konformitätsberichte',
+  },
+  {
+    path: '/accessibility-statement/conformance-reports/website',
+    pagesAbove: [
+      HOME_PAGE,
+      ACCESSIBILITY_STATEMENT,
+      { name: 'Konformitätsberichte', href: '/accessibility-statement/conformance-reports' },
+    ],
+    currentPage: 'Konformitätsbericht der Website',
+  },
+  { path: '/sitemap', pagesAbove: [HOME_PAGE], currentPage: 'Seitenübersicht' },
   { path: '/accessibility', pagesAbove: [HOME_PAGE], currentPage: 'Barrierefreiheit' },
   { path: '/kb', pagesAbove: [HOME_PAGE], currentPage: 'Wissenswertes' },
   {

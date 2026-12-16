@@ -1,0 +1,37 @@
+<script setup lang="ts">
+/**
+ * Privacy policy of the website: which personal data the association processes, for which purposes
+ * and on which legal basis, which rights the people concerned have and the date of its version.
+ */
+import { useHead } from '#imports'
+import RunningText from '~/components/layout/RunningText.vue'
+import Heading from '~/components/content/privacy-policy/Heading.vue'
+import Controller from '~/components/content/privacy-policy/Controller.vue'
+import DataProtectionOfficer from '~/components/content/privacy-policy/DataProtectionOfficer.vue'
+import WebsiteVisit from '~/components/content/privacy-policy/WebsiteVisit.vue'
+import Contact from '~/components/content/privacy-policy/Contact.vue'
+import Membership from '~/components/content/privacy-policy/Membership.vue'
+import MemberArea from '~/components/content/privacy-policy/MemberArea.vue'
+import ExternalLinks from '~/components/content/privacy-policy/ExternalLinks.vue'
+import DataSubjectRights from '~/components/content/privacy-policy/DataSubjectRights.vue'
+import RevisionDate from '~/components/content/privacy-policy/RevisionDate.vue'
+
+useHead({ title: 'Datenschutzerklärung – Digitale Barrierefreiheit e.V.' })
+</script>
+
+<template>
+  <article>
+    <Heading />
+    <RunningText>
+      <Controller />
+      <DataProtectionOfficer />
+      <WebsiteVisit />
+      <Contact />
+      <Membership />
+      <MemberArea />
+      <ExternalLinks />
+      <DataSubjectRights />
+      <RevisionDate />
+    </RunningText>
+  </article>
+</template>
