@@ -1,9 +1,9 @@
 /**
  * Checks the privacy policy: it gives only the information that Art. 13 GDPR requires, such as the
  * controller, the data protection officer, the processing when the website or the design manual is
- * visited, when people contact the association, become members or donate, and the rights of the
- * data subjects, presents the right to object separately, as Art. 21 (4) GDPR requires, and states
- * the date of its version, without a lead or an introduction.
+ * visited, when people contact the association, become members, sign in to the member area or
+ * donate, and the rights of the data subjects, presents the right to object separately, as
+ * Art. 21 (4) GDPR requires, and states the date of its version, without a lead or an introduction.
  *
  * @module
  */
@@ -206,6 +206,27 @@ describe('privacy policy', () => {
     expect(membership).toContain('mit Wirkung für die Zukunft widerrufen')
   })
 
+  it('describes every page that members sign in to as one member area', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const memberArea = readText(findSection(page.element, 'Mitgliederbereich'))
+
+    expect(memberArea).toContain(
+      'alle unsere Seiten, auf denen du dich mit deinem Konto vom Verein anmeldest',
+    )
+    expect(memberArea).toContain('Microsoft 365 (SharePoint Online)')
+    expect(memberArea).toContain('wie unsere Website bei Azure Static Web Apps')
+  })
+
+  it('names the cookies of the sign-in, their lifetime and why they need no consent', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const memberArea = readText(findSection(page.element, 'Mitgliederbereich'))
+
+    expect(memberArea).toContain(
+      'Dazu kommen nur Cookies für die Anmeldung. Sie gelten höchstens acht Stunden.',
+    )
+    expect(memberArea).toContain('(§ 25 Absatz 2 Nummer 2 TDDDG)')
+  })
+
   it('names the data that protect the sign-in and the legal basis', async () => {
     const page = await mountSuspended(PrivacyPolicyPage)
     const memberArea = readText(findSection(page.element, 'Mitgliederbereich'))
@@ -305,7 +326,7 @@ describe('privacy policy', () => {
     const page = await mountSuspended(PrivacyPolicyPage)
 
     expect(findSection(page.element, 'Stand').querySelector('time')?.getAttribute('datetime')).toBe(
-      '2026-12-23',
+      '2026-12-24',
     )
   })
 })

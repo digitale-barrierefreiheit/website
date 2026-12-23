@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
- * Processing of personal data in the member area, which Microsoft runs in Microsoft 365: the
- * sign-in, its protection, the retention of logs and accounts, and the privacy statement of
- * Microsoft, which applies to the sign-in.
+ * Processing of personal data in the member area, which comprises every page that members sign in
+ * to, in Microsoft 365 or at Azure Static Web Apps: the sign-in with its cookies, its protection, the
+ * retention of logs and accounts, and the privacy statement of Microsoft, which applies to the
+ * sign-in.
  */
 import LinkList from '~/components/patterns/LinkList.vue'
 </script>
@@ -11,11 +12,21 @@ import LinkList from '~/components/patterns/LinkList.vue'
   <section>
     <h2>Mitgliederbereich</h2>
     <p>
-      Der Link &bdquo;Login&ldquo; f&uuml;hrt zu unserem Mitgliederbereich in Microsoft 365
-      (SharePoint Online). Seine Inhalte verarbeitet Microsoft in unserem Auftrag in Rechenzentren
-      in der Europ&auml;ischen Union. Wenn du dich anmeldest, verarbeitet Microsoft deine
-      Anmeldedaten, etwa deinen Namen, deine E-Mail-Adresse und Angaben zu deinem Ger&auml;t.
-      Rechtsgrundlage ist deine Mitgliedschaft (Artikel 6 Absatz 1 Buchstabe b DSGVO).
+      Zum Mitgliederbereich geh&ouml;ren alle unsere Seiten, auf denen du dich mit deinem Konto vom
+      Verein anmeldest. Der Link &bdquo;Login&ldquo; f&uuml;hrt zu Microsoft 365 (SharePoint
+      Online). Die Inhalte dort verarbeitet Microsoft in unserem Auftrag in Rechenzentren in der
+      Europ&auml;ischen Union.
+    </p>
+    <p>
+      Andere Seiten im Mitgliederbereich liegen wie unsere Website bei Azure Static Web Apps. Auch
+      f&uuml;r sie gilt der Abschnitt &bdquo;Besuch der Website&ldquo;. Dazu kommen nur Cookies
+      f&uuml;r die Anmeldung. Sie gelten h&ouml;chstens acht Stunden. Ohne sie funktioniert die
+      Anmeldung nicht (&sect;&nbsp;25 Absatz 2 Nummer 2 TDDDG).
+    </p>
+    <p>
+      Wenn du dich anmeldest, verarbeitet Microsoft deine Anmeldedaten, etwa deinen Namen, deine
+      E-Mail-Adresse und Angaben zu deinem Ger&auml;t. Rechtsgrundlage ist deine Mitgliedschaft
+      (Artikel 6 Absatz 1 Buchstabe b DSGVO).
     </p>
     <p>
       F&uuml;r die Anmeldung in zwei Schritten speichern wir, womit du sie best&auml;tigst, etwa

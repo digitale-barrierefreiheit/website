@@ -7,6 +7,6 @@
 <template>
   <section>
     <h2>Stand</h2>
-    <p><time datetime="2026-12-23">23. Dezember 2026</time></p>
+    <p><time datetime="2026-12-24">24. Dezember 2026</time></p>
   </section>
 </template>
