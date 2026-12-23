@@ -1,9 +1,9 @@
 /**
  * Checks the privacy policy: it gives only the information that Art. 13 GDPR requires, such as the
- * controller, the data protection officer, the processing when the website is visited, when people
- * contact the association or become members, and the rights of the data subjects, presents the
- * right to object separately, as Art. 21 (4) GDPR requires, and states the date of its version,
- * without a lead or an introduction.
+ * controller, the data protection officer, the processing when the website or the design manual is
+ * visited, when people contact the association, become members or donate, and the rights of the
+ * data subjects, presents the right to object separately, as Art. 21 (4) GDPR requires, and states
+ * the date of its version, without a lead or an introduction.
  *
  * @module
  */
@@ -19,9 +19,11 @@ const SECTIONS = [
   'Verantwortlicher',
   'Datenschutzbeauftragter',
   'Besuch der Website',
+  'Gestaltungshandbuch',
   'Kontaktaufnahme',
   'Mitgliedschaft',
   'Mitgliederbereich',
+  'Spenden',
   'Soziale Netzwerke und App-Stores',
   'Deine Rechte',
   'Stand',
@@ -77,6 +79,31 @@ describe('privacy policy', () => {
     expect(visit).toContain('Microsoft Ireland Operations Limited')
     expect(visit).toContain('Artikel 28 DSGVO')
     expect(visit).toContain('setzt keine Cookies')
+  })
+
+  it('names the host of the design manual and what it stores', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const manual = readText(findSection(page.element, 'Gestaltungshandbuch'))
+
+    expect(manual).toContain('GitHub Pages, einem Dienst der GitHub, Inc. in den USA')
+    expect(manual).toContain('speichert GitHub deine IP-Adresse aus Sicherheitsgründen')
+  })
+
+  it('names the legal basis for hosting the design manual in the USA', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const manual = findSection(page.element, 'Gestaltungshandbuch')
+
+    expect(readText(manual)).toContain('(Artikel 6 Absatz 1 Buchstabe f DSGVO)')
+    expect(readText(manual.querySelector('[lang="en"]'))).toBe('Data Privacy Framework')
+    expect(readText(manual)).toContain('zertifiziert (Artikel 45 DSGVO)')
+  })
+
+  it('states that only the browser stores the color scheme of the design manual', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Gestaltungshandbuch'))).toContain(
+      'Ob du die helle oder die dunkle Darstellung wählst, speichert nur dein Browser.',
+    )
   })
 
   it('names the processors that handle messages, calls and letters', async () => {
@@ -197,6 +224,66 @@ describe('privacy policy', () => {
     expect(memberArea).toContain('Die Protokolle löschen wir nach höchstens zwölf Monaten')
     expect(memberArea).toContain('sperren wir dein Konto sofort')
     expect(memberArea).toContain('löschen es in der Regel nach spätestens zwölf Monaten')
+  })
+
+  it('names the data of donors', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const donations = readText(findSection(page.element, 'Spenden'))
+
+    expect(donations).toContain(
+      'deinen Namen, deine Bankverbindung, den Betrag, das Datum und den Verwendungszweck',
+    )
+    expect(donations).toContain('Für eine Zuwendungsbestätigung brauchen wir auch deine Anschrift.')
+  })
+
+  it('names the legal bases for processing donations', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const donations = readText(findSection(page.element, 'Spenden'))
+
+    expect(donations).toContain('Abwicklung deiner Spende (Artikel 6 Absatz 1 Buchstabe b DSGVO)')
+    expect(donations).toContain(
+      '(Artikel 6 Absatz 1 Buchstabe c DSGVO, § 50 Einkommensteuer-Durchführungsverordnung, §§ 63 und 147 Abgabenordnung)',
+    )
+  })
+
+  it('names the recipients of the data of donors', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const donations = readText(findSection(page.element, 'Spenden'))
+
+    expect(donations).toContain('unsere Bank und, wenn es sie verlangt, das Finanzamt')
+    expect(donations).toContain(
+      'bei Microsoft, das sie in unserem Auftrag verarbeitet (Artikel 28 DSGVO)',
+    )
+  })
+
+  it('states how long the association keeps the data of donors', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const donations = readText(findSection(page.element, 'Spenden'))
+
+    expect(donations).toContain(
+      'bewahren wir zehn Jahre auf, Belege acht Jahre, steuerlich wichtige Briefe und E-Mails sechs Jahre',
+    )
+    expect(donations).toContain(
+      'drei Jahre nach dem Ende des Jahres, in dem du zuletzt gespendet oder uns geschrieben hast',
+    )
+  })
+
+  it('names the providers that collect the data for the statistics of X and YouTube', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const networks = readText(findSection(page.element, 'Soziale Netzwerke und App-Stores'))
+
+    expect(networks).toContain('Auch X und YouTube zeigen uns Statistiken zu unseren Profilen')
+    expect(networks).toContain('die X Internet Unlimited Company und die Google Ireland Limited')
+  })
+
+  it('states what the association sees in the statistics of X and YouTube and why', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const networks = readText(findSection(page.element, 'Soziale Netzwerke und App-Stores'))
+
+    expect(networks).toContain('Wir sehen darin nur zusammengefasste Zahlen.')
+    expect(networks).toContain(
+      'unsere Öffentlichkeitsarbeit zu verbessern (Artikel 6 Absatz 1 Buchstabe f DSGVO)',
+    )
   })
 
   it('explains the right to object under a heading of its own', async () => {
