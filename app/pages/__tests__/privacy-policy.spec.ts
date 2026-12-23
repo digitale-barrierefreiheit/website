@@ -79,6 +79,40 @@ describe('privacy policy', () => {
     expect(visit).toContain('setzt keine Cookies')
   })
 
+  it('names the processors that handle messages, calls and letters', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const contact = readText(findSection(page.element, 'Kontaktaufnahme'))
+
+    expect(contact).toContain('Für E-Mail und Telefon nutzen wir Dienste von Microsoft.')
+    expect(contact).toContain('letterei.de Postdienste GmbH (onlinebrief24.de)')
+    expect(contact).toContain('in unserem Auftrag (Artikel 28 DSGVO)')
+  })
+
+  it('names the telephone provider as responsible for the connection data itself', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Kontaktaufnahme'))).toContain(
+      'Unser Telefonanbieter ist für die Verbindungsdaten selbst verantwortlich.',
+    )
+  })
+
+  it('names the safeguards for contact data outside the European Union', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const contact = findSection(page.element, 'Kontaktaufnahme')
+
+    expect(readText(contact.querySelector('[lang="en"]'))).toBe('Data Privacy Framework')
+    expect(readText(contact)).toContain('Standardvertragsklauseln der Europäischen Kommission')
+  })
+
+  it('states how long the association keeps messages, call data and voice messages', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const contact = readText(findSection(page.element, 'Kontaktaufnahme'))
+
+    expect(contact).toContain('Das prüfen wir spätestens nach drei Jahren.')
+    expect(contact).toContain('in der Regel nach spätestens zwölf Monaten')
+    expect(contact).toContain('Sprachnachrichten nach spätestens 90 Tagen')
+  })
+
   it('names where the association stores the data of its members', async () => {
     const page = await mountSuspended(PrivacyPolicyPage)
     const membership = readText(findSection(page.element, 'Mitgliedschaft'))
@@ -87,12 +121,82 @@ describe('privacy policy', () => {
     expect(membership).toContain('in der Europäischen Union')
   })
 
+  it('states when the association reviews the contact data of former members', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Mitgliedschaft'))).toContain(
+      'spätestens drei Jahre nach dem Ende des Jahres, in dem du austrittst',
+    )
+  })
+
+  it('names the data of former members that the association keeps and the legal basis', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const membership = readText(findSection(page.element, 'Mitgliedschaft'))
+
+    expect(membership).toContain('Dauerhaft behalten wir nur deinen Namen')
+    expect(membership).toContain(
+      'die Geschichte des Vereins zu dokumentieren (Artikel 6 Absatz 1 Buchstabe f DSGVO)',
+    )
+  })
+
+  it('names every purpose of the health data', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Mitgliedschaft'))).toContain(
+      'um deine Interessen zu vertreten, barrierearm mit dir zu kommunizieren und dich zu unterstützen',
+    )
+  })
+
+  it('states how the health data are stored and who has access', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const membership = readText(findSection(page.element, 'Mitgliedschaft'))
+
+    expect(membership).toContain('Wir speichern sie getrennt von deinen übrigen Daten.')
+    expect(membership).toContain('Zugriff hat nur, wer sie für diese Aufgaben braucht.')
+  })
+
+  it('deletes the health data after a withdrawal and at the end of the membership', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Mitgliedschaft'))).toContain(
+      'Dann löschen wir diese Angaben. Das tun wir auch, wenn deine Mitgliedschaft endet.',
+    )
+  })
+
+  it('states that a withdrawal leaves the data for the membership untouched', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+
+    expect(readText(findSection(page.element, 'Mitgliedschaft'))).toContain(
+      'verarbeiten wir nach einem Widerruf weiter (Artikel 6 Absatz 1 Buchstabe b DSGVO)',
+    )
+  })
+
   it('processes health data only with consent, which can be withdrawn', async () => {
     const page = await mountSuspended(PrivacyPolicyPage)
     const membership = readText(findSection(page.element, 'Mitgliedschaft'))
 
     expect(membership).toContain('Artikel 9 Absatz 2 Buchstabe a DSGVO')
     expect(membership).toContain('mit Wirkung für die Zukunft widerrufen')
+  })
+
+  it('names the data that protect the sign-in and the legal basis', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const memberArea = readText(findSection(page.element, 'Mitgliederbereich'))
+
+    expect(memberArea).toContain('Für die Anmeldung in zwei Schritten speichern wir')
+    expect(memberArea).toContain('mit Zeitpunkt, IP-Adresse und Gerät')
+    expect(memberArea).toContain(
+      'Das ist unser berechtigtes Interesse (Artikel 6 Absatz 1 Buchstabe f DSGVO).',
+    )
+  })
+
+  it('states how long the association keeps sign-in logs and accounts', async () => {
+    const page = await mountSuspended(PrivacyPolicyPage)
+    const memberArea = readText(findSection(page.element, 'Mitgliederbereich'))
+
+    expect(memberArea).toContain('Die Protokolle löschen wir nach höchstens zwölf Monaten')
+    expect(memberArea).toContain('sperren wir dein Konto sofort')
+    expect(memberArea).toContain('löschen es in der Regel nach spätestens zwölf Monaten')
   })
 
   it('explains the right to object under a heading of its own', async () => {
@@ -114,7 +218,7 @@ describe('privacy policy', () => {
     const page = await mountSuspended(PrivacyPolicyPage)
 
     expect(findSection(page.element, 'Stand').querySelector('time')?.getAttribute('datetime')).toBe(
-      '2026-12-15',
+      '2026-12-23',
     )
   })
 })
