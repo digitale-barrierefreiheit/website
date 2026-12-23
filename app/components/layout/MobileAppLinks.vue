@@ -15,7 +15,7 @@ import googlePlayBadge from '~/assets/images/google-play-badge_de.png'
     <h2>Unsere App</h2>
     <ul>
       <li>
-        <a href="https://apps.apple.com/us/app/digitale-barrierefreiheit/id6839176255">
+        <a href="https://apps.apple.com/de/app/digitale-barrierefreiheit/id6839176255">
           <img
             :src="appStoreBadge"
             alt="Laden im App Store"
