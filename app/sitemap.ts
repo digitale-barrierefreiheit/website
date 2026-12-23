@@ -7,15 +7,20 @@
 import { HOME_PAGE, PAGE_NAMES } from './breadcrumbs'
 
 /**
- * Page in the sitemap with the pages directly below it.
+ * Page in the sitemap with the pages directly below it, or a chapter that has pages below it but no
+ * page of its own.
  */
 export interface SitemapPage {
-  /** Short name of the page. */
+  /** Short name of the page or the chapter. */
   name: string
-  /** Path of the page. */
-  path: string
-  /** Pages directly below the page, in the order of {@link PAGE_NAMES}. */
-  subpages: SitemapPage[]
+  /** Path of the page, or its address on another domain. A chapter has none. */
+  path?: string
+  /** Language of the name as a language tag, if it is not German. */
+  lang?: string
+  /** What the page is about and who can open it, if its name does not say so. */
+  description?: string
+  /** Pages directly below the page, in their order. */
+  subpages?: SitemapPage[]
 }
 
 /**

@@ -85,6 +85,9 @@ app/
   navigation.ts             Entries of the primary navigation
   breadcrumbs.ts            Short names of all pages for the breadcrumb trails and the sitemap
   sitemap.ts                Tree of all pages for the sitemap, built from breadcrumbs.ts
+  portals.ts                Portals of the association beside the website with their pages, which the
+                            sitemap lists as well: the manual of the design system, the ISMS and the
+                            architecture documentation
   site.ts                   Name and canonical domain of the website, canonical and absolute URLs
   structured-data.ts        JSON-LD about the association, the website and breadcrumb trails
   error-names.ts            Names of errors that the error page shows
@@ -101,6 +104,7 @@ app/
                             images of a page
   __tests__/file-links.ts   Shared end-to-end assertion that a link to a file states its format and
                             size
+  __tests__/sitemap-xml.ts  Reader of the sitemap for search engines
   __tests__/pdf-objects.ts  Reader of the objects of PDF files, with which the tests check their
                             title, language, tags and form fields
   __tests__/pdf-documents.ts
@@ -175,7 +179,8 @@ The association wants to be found first when people in Germany search for digita
 - Every page calls `usePageMetadata` with its title and a description of its own of 50 to 160 characters, in German and addressing readers with "du". It sets the canonical link and the preview of shared links (Open Graph) with the image `app/assets/images/share-preview.jpg` and its text alternative.
 - Structured data is written in JSON-LD with `useStructuredData` and the functions of `app/structured-data.ts`, never as microdata. The details of the association there agree with the provider identification in the footer and in the legal notice (`ProviderIdentification.vue`) and with the social media links in the footer; a change to one needs the same change to the others.
 - Search engines such as Google also read pages with their scripts. A page therefore states the same metadata and structured data before and after its scripts run, and following a link in the browser replaces them completely with those of the page it leads to. Their addresses come from `toCanonicalUrl` and `toAbsoluteUrl` in `app/site.ts`, never from the host that serves the page: in the browser, an imported image has an absolute address on that host, e.g. a preview environment, which `toAbsoluteUrl` moves to `SITE_ORIGIN`.
-- `public/sitemap.xml`, the sitemap for search engines, lists the canonical address of every page in the order of `TEST_URLS`, then in alphabetical order the pages of the manual of the association's design system (https://design.digitale-barrierefreiheit.org). `scripts/website-sitemap.mjs` in the repository of the design system writes them; run it whenever a page of the manual is added, moved or removed. Search engines accept these pages here, because the `robots.txt` of the manual names this sitemap. The sitemap for visitors (`/sitemap`) builds itself from `app/breadcrumbs.ts` and lists the pages of the website only.
+- `public/sitemap.xml`, the sitemap for search engines, lists the canonical address of every page in the order of `TEST_URLS`, then the sign-in pages of the portals for members, the only pages there that everybody can open, then in alphabetical order the pages of the manual of the association's design system (https://design.digitale-barrierefreiheit.org). `scripts/website-sitemap.mjs` in the repository of the design system writes the pages of the manual; run it whenever one is added, moved or removed. Search engines accept pages on another domain here only if the `robots.txt` of that domain names this sitemap, as that of the manual does.
+- The sitemap for visitors (`/sitemap`) builds itself from `app/breadcrumbs.ts`, which names the pages of the website, and `app/portals.ts`, which names the portals of the association beside it. The manual is listed there with all its pages, in the order and under the names of its own navigation; change them whenever `public/sitemap.xml` changes. `app/__tests__/portals.spec.ts` finds pages that are missing or gone.
 - Internal links lead directly to canonical addresses. When a page moves, its old address redirects permanently (status 301) to the new one, both in `nitro.azure.config.routes` for Azure and in `nitro.routeRules` for other servers, as `/accessibility` does.
 - Decisions with legal or organizational consequences stay with the association, e.g. which contact details are public, whether the association states its tax-exempt status in structured data, and whether `robots.txt` admits crawlers that train AI models.
 

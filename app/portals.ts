@@ -1,0 +1,113 @@
+/**
+ * Portals of the association beside the website, which have addresses of their own: the manual of
+ * its design system, its information security management system (ISMS) and its architecture
+ * documentation. The sitemap for visitors lists them with their pages.
+ *
+ * @module
+ */
+import type { SitemapPage } from './sitemap'
+
+/**
+ * Address of the manual of the design system.
+ */
+const MANUAL_ORIGIN = 'https://design.digitale-barrierefreiheit.org'
+
+/**
+ * Address of the information security management system.
+ */
+const ISMS_ORIGIN = 'https://security.digitale-barrierefreiheit.org'
+
+/**
+ * Manual of the design system with all its pages, in the order and under the names of its own
+ * navigation. Only the component Link says that it is one, because a link with the text "Link" would
+ * tell nobody where it leads.
+ */
+const DESIGN_SYSTEM: SitemapPage = {
+  name: 'Design-System',
+  path: `${MANUAL_ORIGIN}/`,
+  description: 'So gestalten wir Websites, Apps und Dokumente. Alle können es lesen.',
+  subpages: [
+    { name: 'Haltung und Prinzipien', path: `${MANUAL_ORIGIN}/marke/prinzipien` },
+    {
+      name: 'Marke',
+      subpages: [
+        { name: 'Logo', path: `${MANUAL_ORIGIN}/marke/logo` },
+        { name: 'Farben', path: `${MANUAL_ORIGIN}/marke/farben` },
+        { name: 'Typografie', path: `${MANUAL_ORIGIN}/marke/typografie` },
+        { name: 'Motive aus dem Logo', path: `${MANUAL_ORIGIN}/marke/motive` },
+        { name: 'Symbole', path: `${MANUAL_ORIGIN}/marke/symbole` },
+        { name: 'Sprache und Ton', path: `${MANUAL_ORIGIN}/marke/sprache` },
+      ],
+    },
+    {
+      name: 'Digitale Gestaltung',
+      subpages: [
+        { name: 'Bausteine für Seiten', path: `${MANUAL_ORIGIN}/digital/bausteine` },
+        { name: 'Design-Tokens', path: `${MANUAL_ORIGIN}/digital/tokens` },
+        { name: 'Android-Apps', path: `${MANUAL_ORIGIN}/digital/android` },
+      ],
+    },
+    {
+      name: 'Komponenten',
+      path: `${MANUAL_ORIGIN}/komponenten/`,
+      subpages: [
+        { name: 'Card', path: `${MANUAL_ORIGIN}/komponenten/card`, lang: 'en' },
+        { name: 'Notice', path: `${MANUAL_ORIGIN}/komponenten/notice`, lang: 'en' },
+        { name: 'Error Summary', path: `${MANUAL_ORIGIN}/komponenten/error-summary`, lang: 'en' },
+        { name: 'Disclosure', path: `${MANUAL_ORIGIN}/komponenten/disclosure`, lang: 'en' },
+        { name: 'Accordion', path: `${MANUAL_ORIGIN}/komponenten/accordion`, lang: 'en' },
+        { name: 'Komponente Link', path: `${MANUAL_ORIGIN}/komponenten/link` },
+        { name: 'Navigation', path: `${MANUAL_ORIGIN}/komponenten/navigation` },
+        { name: 'Breadcrumbs', path: `${MANUAL_ORIGIN}/komponenten/breadcrumbs`, lang: 'en' },
+        { name: 'Button', path: `${MANUAL_ORIGIN}/komponenten/button` },
+        { name: 'Text Field', path: `${MANUAL_ORIGIN}/komponenten/text-field`, lang: 'en' },
+        { name: 'Text Area', path: `${MANUAL_ORIGIN}/komponenten/text-area`, lang: 'en' },
+        { name: 'Switch', path: `${MANUAL_ORIGIN}/komponenten/switch`, lang: 'en' },
+        { name: 'Checkbox', path: `${MANUAL_ORIGIN}/komponenten/checkbox` },
+        { name: 'Toggle Button', path: `${MANUAL_ORIGIN}/komponenten/toggle-button`, lang: 'en' },
+        {
+          name: 'Segmented Button',
+          path: `${MANUAL_ORIGIN}/komponenten/segmented-button`,
+          lang: 'en',
+        },
+        { name: 'Radio Button', path: `${MANUAL_ORIGIN}/komponenten/radio-button`, lang: 'en' },
+        { name: 'Dropdown', path: `${MANUAL_ORIGIN}/komponenten/dropdown` },
+      ],
+    },
+    { name: 'Lizenzen', path: `${MANUAL_ORIGIN}/lizenzen` },
+  ],
+}
+
+/**
+ * Information security management system with its registers. It starts with the page on which members
+ * sign in, because everybody can open that one.
+ */
+const ISMS: SitemapPage = {
+  name: 'Informationssicherheits-Management-System (ISMS)',
+  path: `${ISMS_ORIGIN}/anmeldung`,
+  description:
+    'So gehen wir sicher mit Daten, Geräten und Diensten um. Die Seiten sind nur für Mitglieder. Du meldest dich mit deinem Konto vom Verein an.',
+  subpages: [
+    {
+      name: 'Verzeichnis der Verarbeitungstätigkeiten',
+      path: `${ISMS_ORIGIN}/verarbeitungstaetigkeiten`,
+    },
+    { name: 'Aufbewahrungs- und Löschregeln', path: `${ISMS_ORIGIN}/loeschregeln` },
+    { name: 'Interessenabwägungen', path: `${ISMS_ORIGIN}/interessenabwaegungen` },
+  ],
+}
+
+/**
+ * Architecture documentation, which only its start page represents here.
+ */
+const ARCHITECTURE_DOCUMENTATION: SitemapPage = {
+  name: 'Architekturdokumentation',
+  path: 'https://architecture.digitale-barrierefreiheit.org/',
+  description:
+    'So sind unsere technischen Systeme aufgebaut. Die Seiten sind auf Englisch und nur für Mitglieder. Du meldest dich mit deinem Konto vom Verein an.',
+}
+
+/**
+ * All portals in the order in which the sitemap for visitors lists them.
+ */
+export const PORTALS: readonly SitemapPage[] = [DESIGN_SYSTEM, ISMS, ARCHITECTURE_DOCUMENTATION]
