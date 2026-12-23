@@ -9,9 +9,11 @@ import Heading from '~/components/content/privacy-policy/Heading.vue'
 import Controller from '~/components/content/privacy-policy/Controller.vue'
 import DataProtectionOfficer from '~/components/content/privacy-policy/DataProtectionOfficer.vue'
 import WebsiteVisit from '~/components/content/privacy-policy/WebsiteVisit.vue'
+import DesignManual from '~/components/content/privacy-policy/DesignManual.vue'
 import Contact from '~/components/content/privacy-policy/Contact.vue'
 import Membership from '~/components/content/privacy-policy/Membership.vue'
 import MemberArea from '~/components/content/privacy-policy/MemberArea.vue'
+import Donations from '~/components/content/privacy-policy/Donations.vue'
 import ExternalLinks from '~/components/content/privacy-policy/ExternalLinks.vue'
 import DataSubjectRights from '~/components/content/privacy-policy/DataSubjectRights.vue'
 import RevisionDate from '~/components/content/privacy-policy/RevisionDate.vue'
@@ -30,9 +32,11 @@ usePageMetadata({
       <Controller />
       <DataProtectionOfficer />
       <WebsiteVisit />
+      <DesignManual />
       <Contact />
       <Membership />
       <MemberArea />
+      <Donations />
       <ExternalLinks />
       <DataSubjectRights />
       <RevisionDate />

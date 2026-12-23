@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * Links to the profiles of the association in social networks and to its app in the app stores,
- * with the privacy policies of their providers, and the joint controllership with LinkedIn for the
- * statistics of the page of the association.
+ * with the privacy policies of their providers, the joint controllership with LinkedIn for the
+ * statistics of the page of the association, and the statistics of its profiles on X and YouTube.
  */
 import LinkList from '~/components/patterns/LinkList.vue'
 </script>
@@ -47,5 +47,12 @@ import LinkList from '~/components/patterns/LinkList.vue'
         >
       </li>
     </LinkList>
+    <p>
+      Auch X und YouTube zeigen uns Statistiken zu unseren Profilen, zum Beispiel wie oft ein
+      Beitrag angesehen wurde. Wir sehen darin nur zusammengefasste Zahlen. Sie helfen uns, unsere
+      &Ouml;ffentlichkeitsarbeit zu verbessern (Artikel 6 Absatz 1 Buchstabe f DSGVO). Die Daten
+      daf&uuml;r erheben die X Internet Unlimited Company und die Google Ireland Limited, beide in
+      Dublin, Irland. Deine Rechte kannst du bei uns und bei den Anbietern geltend machen.
+    </p>
   </section>
 </template>
