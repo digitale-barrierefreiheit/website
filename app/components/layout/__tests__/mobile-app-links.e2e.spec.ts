@@ -30,7 +30,7 @@ const GOOGLE_PLAY_BADGE_TEXT = 'Jetzt bei Google Play'
 const APP_STORES = [
   {
     badgeText: APP_STORE_BADGE_TEXT,
-    url: 'https://apps.apple.com/us/app/digitale-barrierefreiheit/id6839176255',
+    url: 'https://apps.apple.com/de/app/digitale-barrierefreiheit/id6839176255',
   },
   {
     badgeText: GOOGLE_PLAY_BADGE_TEXT,
