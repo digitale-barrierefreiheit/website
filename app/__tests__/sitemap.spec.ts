@@ -14,8 +14,8 @@ import { TEST_URLS } from './routes'
  * @param page - Page of the sitemap.
  * @returns The path of the page, followed by the paths of the pages below it.
  */
-function listPaths(page: SitemapPage): string[] {
-  return [page.path, ...page.subpages.flatMap(listPaths)]
+function listPaths({ path, subpages }: SitemapPage): (string | undefined)[] {
+  return [path, ...(subpages ?? []).flatMap(listPaths)]
 }
 
 /**
@@ -29,7 +29,7 @@ function findPage(page: SitemapPage, path: string): SitemapPage | undefined {
   if (page.path === path) {
     return page
   }
-  return page.subpages.map((subpage) => findPage(subpage, path)).find(Boolean)
+  return page.subpages?.map((subpage) => findPage(subpage, path)).find(Boolean)
 }
 
 /**
@@ -39,7 +39,7 @@ function findPage(page: SitemapPage, path: string): SitemapPage | undefined {
  * @returns Short names of the pages directly below the page, in the order of the sitemap.
  */
 function nameSubpages(path: string): string[] {
-  return findPage(buildSitemap(), path)?.subpages.map(({ name }) => name) ?? []
+  return findPage(buildSitemap(), path)?.subpages?.map(({ name }) => name) ?? []
 }
 
 describe('buildSitemap', () => {

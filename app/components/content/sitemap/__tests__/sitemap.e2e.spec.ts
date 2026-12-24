@@ -1,7 +1,7 @@
 /**
  * Checks the layout of the sitemap of the built site: its entries are targets of at least 44 × 44
- * CSS pixels and follow each other without further gaps, also between the levels of the tree, so
- * that the list reads as one compact overview.
+ * CSS pixels. Those of the website follow each other without further gaps, also between the levels
+ * of the tree, so that the list reads as one compact overview.
  *
  * @module
  */
@@ -35,4 +35,17 @@ test('the entries of the sitemap follow each other without gaps between their ta
   })
 
   expect(gaps.filter((gap) => gap > LARGEST_GAP)).toEqual([])
+})
+
+test('the entries of the portals are targets of at least 44 × 44 CSS pixels', async ({ page }) => {
+  await page.goto('/sitemap')
+  const links = await page
+    .getByRole('navigation', { name: 'Interne Portale und Dokumente' })
+    .getByRole('link')
+    .all()
+
+  expect(links.length).toBeGreaterThan(1)
+  for (const link of links) {
+    await expectEnhancedTargetSize(link)
+  }
 })
