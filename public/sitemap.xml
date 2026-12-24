@@ -49,7 +49,13 @@
     <loc>https://design.digitale-barrierefreiheit.org/digital/bausteine</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/digital/praesentationen</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/digital/tokens</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/digital/vortraege</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/</loc>
@@ -88,6 +94,9 @@
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/notice</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/pagination</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/radio-button</loc>
   </url>
   <url>
@@ -95,6 +104,9 @@
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/switch</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/tabs</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/text-area</loc>
