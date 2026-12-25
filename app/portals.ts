@@ -47,6 +47,7 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Android-Apps', path: `${MANUAL_ORIGIN}/digital/android` },
         { name: 'Präsentationen', path: `${MANUAL_ORIGIN}/digital/praesentationen` },
         { name: 'Vorträge', path: `${MANUAL_ORIGIN}/digital/vortraege` },
+        { name: 'LaTeX-Vorlage', path: `${MANUAL_ORIGIN}/digital/latex` },
       ],
     },
     {
