@@ -82,6 +82,9 @@
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/checkbox</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/data-table</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/dialog</loc>
   </url>
   <url>
@@ -115,6 +118,9 @@
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/segmented-button</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/selection-list</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/switch</loc>
   </url>
   <url>
@@ -131,6 +137,9 @@
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/tooltip</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/tree</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/lizenzen</loc>
