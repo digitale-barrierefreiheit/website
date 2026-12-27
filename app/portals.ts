@@ -97,6 +97,10 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Tree', path: `${MANUAL_ORIGIN}/komponenten/tree`, lang: 'en' },
       ],
     },
+    {
+      name: 'Praxisbeispiele',
+      subpages: [{ name: 'Intranet mit SharePoint', path: `${MANUAL_ORIGIN}/praxis/intranet` }],
+    },
     { name: 'Lizenzen', path: `${MANUAL_ORIGIN}/lizenzen` },
   ],
 }
