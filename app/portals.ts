@@ -37,6 +37,8 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Motive aus dem Logo', path: `${MANUAL_ORIGIN}/marke/motive` },
         { name: 'Symbole', path: `${MANUAL_ORIGIN}/marke/symbole` },
         { name: 'Bilder', path: `${MANUAL_ORIGIN}/marke/bilder` },
+        { name: 'Klang', path: `${MANUAL_ORIGIN}/marke/klang` },
+        { name: 'Gesprochene Texte', path: `${MANUAL_ORIGIN}/marke/gesprochene-texte` },
         { name: 'Sprache und Ton', path: `${MANUAL_ORIGIN}/marke/sprache` },
       ],
     },
