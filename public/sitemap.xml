@@ -88,7 +88,13 @@
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/checkbox</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/collection</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/data-table</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/description-list</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/dialog</loc>
@@ -101,6 +107,12 @@
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/error-summary</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/footer</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/header</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/link</loc>
@@ -158,6 +170,36 @@
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/tree</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/app-auf-dem-smartphone</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/app-im-browser</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/beitraege</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/formular-in-schritten</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/landingpage</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/newsletter</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/projekte</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/termine</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/layouts/website</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/lizenzen</loc>

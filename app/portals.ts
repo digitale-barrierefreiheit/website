@@ -20,7 +20,8 @@ const ISMS_ORIGIN = 'https://security.digitale-barrierefreiheit.org'
 /**
  * Manual of the design system with all its pages, in the order and under the names of its own
  * navigation. Only the component Link says that it is one, because a link with the text "Link" would
- * tell nobody where it leads.
+ * tell nobody where it leads, and so do the layouts that visitors would take for pages of the
+ * association, such as "Termine".
  */
 const DESIGN_SYSTEM: SitemapPage = {
   name: 'Design-System',
@@ -58,6 +59,12 @@ const DESIGN_SYSTEM: SitemapPage = {
       path: `${MANUAL_ORIGIN}/komponenten/`,
       subpages: [
         { name: 'Card', path: `${MANUAL_ORIGIN}/komponenten/card`, lang: 'en' },
+        { name: 'Collection', path: `${MANUAL_ORIGIN}/komponenten/collection`, lang: 'en' },
+        {
+          name: 'Description List',
+          path: `${MANUAL_ORIGIN}/komponenten/description-list`,
+          lang: 'en',
+        },
         { name: 'Notice', path: `${MANUAL_ORIGIN}/komponenten/notice`, lang: 'en' },
         { name: 'Error Summary', path: `${MANUAL_ORIGIN}/komponenten/error-summary`, lang: 'en' },
         { name: 'Progress', path: `${MANUAL_ORIGIN}/komponenten/progress`, lang: 'en' },
@@ -89,6 +96,8 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Radio Button', path: `${MANUAL_ORIGIN}/komponenten/radio-button`, lang: 'en' },
         { name: 'Dropdown', path: `${MANUAL_ORIGIN}/komponenten/dropdown` },
         { name: 'Selection List', path: `${MANUAL_ORIGIN}/komponenten/selection-list`, lang: 'en' },
+        { name: 'Header', path: `${MANUAL_ORIGIN}/komponenten/header`, lang: 'en' },
+        { name: 'Footer', path: `${MANUAL_ORIGIN}/komponenten/footer`, lang: 'en' },
         { name: 'Ribbon', path: `${MANUAL_ORIGIN}/komponenten/ribbon`, lang: 'en' },
         {
           name: 'Rich Text Editor',
@@ -97,6 +106,24 @@ const DESIGN_SYSTEM: SitemapPage = {
         },
         { name: 'Data Table', path: `${MANUAL_ORIGIN}/komponenten/data-table`, lang: 'en' },
         { name: 'Tree', path: `${MANUAL_ORIGIN}/komponenten/tree`, lang: 'en' },
+      ],
+    },
+    {
+      name: 'Layouts',
+      path: `${MANUAL_ORIGIN}/layouts/`,
+      subpages: [
+        { name: 'Rahmen einer Website', path: `${MANUAL_ORIGIN}/layouts/website` },
+        { name: 'Landingpages', path: `${MANUAL_ORIGIN}/layouts/landingpage` },
+        { name: 'Layout für Beiträge', path: `${MANUAL_ORIGIN}/layouts/beitraege` },
+        { name: 'Layout für Termine', path: `${MANUAL_ORIGIN}/layouts/termine` },
+        { name: 'Layout für Projekte', path: `${MANUAL_ORIGIN}/layouts/projekte` },
+        { name: 'Layout für Newsletter', path: `${MANUAL_ORIGIN}/layouts/newsletter` },
+        { name: 'Formular in Schritten', path: `${MANUAL_ORIGIN}/layouts/formular-in-schritten` },
+        { name: 'Layout für Apps im Browser', path: `${MANUAL_ORIGIN}/layouts/app-im-browser` },
+        {
+          name: 'Layout für Apps auf dem Smartphone',
+          path: `${MANUAL_ORIGIN}/layouts/app-auf-dem-smartphone`,
+        },
       ],
     },
     {
