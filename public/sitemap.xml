@@ -88,6 +88,9 @@
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/checkbox</loc>
   </url>
   <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/code-field</loc>
+  </url>
+  <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/collection</loc>
   </url>
   <url>
@@ -125,6 +128,9 @@
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/pagination</loc>
+  </url>
+  <url>
+    <loc>https://design.digitale-barrierefreiheit.org/komponenten/password-field</loc>
   </url>
   <url>
     <loc>https://design.digitale-barrierefreiheit.org/komponenten/popover</loc>

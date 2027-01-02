@@ -85,6 +85,8 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Toolbar', path: `${MANUAL_ORIGIN}/komponenten/toolbar` },
         { name: 'Text Field', path: `${MANUAL_ORIGIN}/komponenten/text-field`, lang: 'en' },
         { name: 'Text Area', path: `${MANUAL_ORIGIN}/komponenten/text-area`, lang: 'en' },
+        { name: 'Password Field', path: `${MANUAL_ORIGIN}/komponenten/password-field`, lang: 'en' },
+        { name: 'Code Field', path: `${MANUAL_ORIGIN}/komponenten/code-field`, lang: 'en' },
         { name: 'Switch', path: `${MANUAL_ORIGIN}/komponenten/switch`, lang: 'en' },
         { name: 'Checkbox', path: `${MANUAL_ORIGIN}/komponenten/checkbox` },
         { name: 'Toggle Button', path: `${MANUAL_ORIGIN}/komponenten/toggle-button`, lang: 'en' },
