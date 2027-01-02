@@ -100,6 +100,7 @@ const DESIGN_SYSTEM: SitemapPage = {
         { name: 'Selection List', path: `${MANUAL_ORIGIN}/komponenten/selection-list`, lang: 'en' },
         { name: 'Header', path: `${MANUAL_ORIGIN}/komponenten/header`, lang: 'en' },
         { name: 'Footer', path: `${MANUAL_ORIGIN}/komponenten/footer`, lang: 'en' },
+        { name: 'App Frame', path: `${MANUAL_ORIGIN}/komponenten/app-frame`, lang: 'en' },
         { name: 'Ribbon', path: `${MANUAL_ORIGIN}/komponenten/ribbon`, lang: 'en' },
         {
           name: 'Rich Text Editor',
